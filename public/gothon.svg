@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="36 26 934 296" width="934" height="296">
+  <defs>
+    <style>
+      .white-shape { fill: #FFFFFF; fill-rule: evenodd; }
+    </style>
+  </defs>
+
+  <!-- === LETTER g === -->
+  <!-- Outer bowl and inner cutout -->
+  <path class="white-shape" d="
+    M 120.0 90.0
+    A 80.0 80.0 0 1 1 40.0 170.0
+    A 80.0 80.0 0 0 1 120.0 90.0 Z
+    M 120.0 126.0
+    A 44.0 44.0 0 1 0 164.0 170.0
+    A 44.0 44.0 0 0 0 120.0 126.0 Z
+  " />
+  <!-- g concentric ring -->
+  <path class="white-shape" d="
+    M 120.0 143.0
+    A 27.0 27.0 0 1 1 93.0 170.0
+    A 27.0 27.0 0 0 1 120.0 143.0 Z
+    M 120.0 156.0
+    A 14.0 14.0 0 1 0 134.0 170.0
+    A 14.0 14.0 0 0 0 120.0 156.0 Z
+  " />
+  <!-- g descender hook: Avant Garde smooth circular curve -->
+  <path class="white-shape" d="
+    M 164.0 170.0
+    L 200.0 170.0
+    L 200.0 248
+    C 200.0 296, 164.0 318, 120.0 318
+    C 74.0 318, 38.0 296, 38.0 266
+    L 74.0 266
+    C 74.0 278, 94.0 286, 120.0 286
+    C 146.0 286, 164.0 272, 164.0 244
+    Z
+  " />
+
+  <!-- === FIRST LETTER o === -->
+  <!-- Outer circle and inner cutout -->
+  <path class="white-shape" d="
+    M 296.0 90.0
+    A 80.0 80.0 0 1 1 216.0 170.0
+    A 80.0 80.0 0 0 1 296.0 90.0 Z
+    M 296.0 126.0
+    A 44.0 44.0 0 1 0 340.0 170.0
+    A 44.0 44.0 0 0 0 296.0 126.0 Z
+  " />
+  <!-- o1 concentric ring -->
+  <path class="white-shape" d="
+    M 296.0 143.0
+    A 27.0 27.0 0 1 1 269.0 170.0
+    A 27.0 27.0 0 0 1 296.0 143.0 Z
+    M 296.0 156.0
+    A 14.0 14.0 0 1 0 310.0 170.0
+    A 14.0 14.0 0 0 0 296.0 156.0 Z
+  " />
+
+  <!-- === LETTER t === -->
+  <!-- Detached square dot floating at ascender height -->
+  <rect class="white-shape" x="432.0" y="30" width="36.0" height="36.0" />
+  <!-- Stem from under crossbar to baseline -->
+  <rect class="white-shape" x="432.0" y="90" width="36.0" height="160" />
+  <!-- Crossbar extending left and bridging right into h -->
+  <rect class="white-shape" x="404.0" y="90" width="144.0" height="36.0" />
+
+  <!-- === LETTER h === -->
+  <!-- Left tall ascender stem -->
+  <rect class="white-shape" x="512.0" y="30" width="36.0" height="220" />
+  <!-- Arch & right stem -->
+  <path class="white-shape" d="
+    M 548.0 126
+    C 562.0 94, 592.0 90, 602.0 90
+    C 628.0 90, 638.0 112, 638.0 144
+    L 638.0 250
+    L 602.0 250
+    L 602.0 148
+    C 602.0 126, 622.0 122, 602.0 122
+    C 586.0 122, 548.0 134, 548.0 156
+    Z
+  " />
+
+  <!-- === SECOND LETTER o === -->
+  <!-- Outer circle and inner cutout -->
+  <path class="white-shape" d="
+    M 740.0 90.0
+    A 80.0 80.0 0 1 1 660.0 170.0
+    A 80.0 80.0 0 0 1 740.0 90.0 Z
+    M 740.0 126.0
+    A 44.0 44.0 0 1 0 784.0 170.0
+    A 44.0 44.0 0 0 0 740.0 126.0 Z
+  " />
+  <!-- Compass / Navigation arrow inside counter pointing northeast (45 deg) -->
+  <path class="white-shape" d="
+    M 767.0 143.0
+    L 746.0 192.0
+    L 734.0 177.0
+    L 718.0 164.0
+    Z
+  " />
+
+  <!-- === LETTER n === -->
+  <!-- Left vertical stem -->
+  <rect class="white-shape" x="840.0" y="90" width="36.0" height="160" />
+  <!-- Arch & right stem -->
+  <path class="white-shape" d="
+    M 876.0 126
+    C 890.0 94, 920.0 90, 930.0 90
+    C 956.0 90, 966.0 112, 966.0 144
+    L 966.0 250
+    L 930.0 250
+    L 930.0 148
+    C 930.0 126, 950.0 122, 930.0 122
+    C 914.0 122, 876.0 134, 876.0 156
+    Z
+  " />
+</svg>
