@@ -106,35 +106,33 @@ export async function fetchDepartments(): Promise<string[]> {
     const { data, error } = await supabase
       .from('departments')
       .select('name, display_order')
-      .order('display_order', { ascending: true, nullsFirst: false });
+      .order('display_order', { ascending: true });
 
     if (!error && data && data.length > 0) {
-      const names = data.map((d: { name: string }) => d.name);
-      try {
-        localStorage.setItem(LOCAL_STORAGE_DEPARTMENTS_KEY, JSON.stringify(names));
-      } catch {
-        // ignore
+      // Check if all display_orders are 0 (uninitialized)
+      const hasCustomOrder = data.some((d: any) => typeof d.display_order === 'number' && d.display_order > 0);
+
+      if (hasCustomOrder) {
+        // Sorted by positive display_order from Supabase
+        const sorted = [...data].sort((a: any, b: any) => {
+          const ordA = (a.display_order !== null && a.display_order !== undefined && a.display_order > 0) ? a.display_order : 9999;
+          const ordB = (b.display_order !== null && b.display_order !== undefined && b.display_order > 0) ? b.display_order : 9999;
+          return ordA - ordB;
+        });
+        const names = sorted.map((d: { name: string }) => d.name);
+        try {
+          localStorage.setItem(LOCAL_STORAGE_DEPARTMENTS_KEY, JSON.stringify(names));
+        } catch {}
+        return names;
       }
-      return names;
-    }
-  } catch {
-    // ignore
-  }
 
-  // 2. Try Supabase fallback without display_order column (if column not added yet)
-  try {
-    const { data, error } = await supabase
-      .from('departments')
-      .select('name');
-
-    if (!error && data && data.length > 0) {
-      const dbNames = data.map((d: { name: string }) => d.name);
-      // Check local storage to see if the user sorted them
+      // If all rows have display_order = 0, check localStorage to see if admin arranged them locally
       try {
         const local = localStorage.getItem(LOCAL_STORAGE_DEPARTMENTS_KEY);
         if (local) {
           const parsed = JSON.parse(local);
           if (Array.isArray(parsed) && parsed.length > 0) {
+            const dbNames = data.map((d: { name: string }) => d.name);
             const ordered = parsed.filter((p: string) => dbNames.includes(p));
             dbNames.forEach((name: string) => {
               if (!ordered.includes(name)) ordered.push(name);
@@ -145,13 +143,15 @@ export async function fetchDepartments(): Promise<string[]> {
       } catch {
         // ignore
       }
-      return dbNames;
+
+      const names = data.map((d: { name: string }) => d.name);
+      return names;
     }
   } catch {
     // ignore
   }
 
-  // 3. Fallback to localStorage
+  // 2. Fallback to localStorage
   try {
     const local = localStorage.getItem(LOCAL_STORAGE_DEPARTMENTS_KEY);
     if (local) {
@@ -182,16 +182,16 @@ export async function saveDepartment(name: string): Promise<string[]> {
 
   // Try saving to Supabase with display_order
   try {
-    await supabase.from('departments').upsert(
-      { name: trimmed, display_order: updated.length },
-      { onConflict: 'name' }
-    );
-  } catch {
-    try {
-      await supabase.from('departments').upsert({ name: trimmed }, { onConflict: 'name' });
-    } catch {
-      // ignore if table doesn't exist yet
+    const newOrder = updated.length;
+    // Check if row already exists
+    const { data: existing } = await supabase.from('departments').select('id').eq('name', trimmed);
+    if (existing && existing.length > 0) {
+      await supabase.from('departments').update({ display_order: newOrder }).eq('name', trimmed);
+    } else {
+      await supabase.from('departments').insert({ name: trimmed, display_order: newOrder });
     }
+  } catch {
+    // ignore
   }
 
   return updated;
@@ -205,20 +205,32 @@ export async function reorderDepartments(orderedDepartments: string[]): Promise<
     // ignore
   }
 
-  // Update in Supabase departments table if available
-  try {
-    const promises = orderedDepartments.map((name, index) =>
-      supabase
+  // Update in Supabase departments table
+  const updatePromises = orderedDepartments.map(async (name, index) => {
+    const display_order = index + 1;
+    // 1. Try update by name
+    const { data, error } = await supabase
+      .from('departments')
+      .update({ display_order })
+      .eq('name', name)
+      .select();
+
+    if (error) {
+      throw error;
+    }
+
+    // 2. If no existing row was updated (data is empty array), insert it
+    if (!data || data.length === 0) {
+      const { error: insertErr } = await supabase
         .from('departments')
-        .upsert(
-          { name, display_order: index + 1 },
-          { onConflict: 'name' }
-        )
-    );
-    await Promise.all(promises);
-  } catch (err) {
-    console.warn('Could not update display_order in departments table in Supabase:', err);
-  }
+        .insert({ name, display_order });
+      if (insertErr) {
+        throw insertErr;
+      }
+    }
+  });
+
+  await Promise.all(updatePromises);
 
   return orderedDepartments;
 }

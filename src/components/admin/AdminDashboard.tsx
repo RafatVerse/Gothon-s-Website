@@ -141,8 +141,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       await reorderDepartments(newDepartments);
       showToast('success', 'Department order updated successfully.');
     } catch (err: any) {
-      showToast('error', 'Failed to save department order.');
-      loadData();
+      console.error('Reorder error:', err);
+      showToast('error', err?.message ? `Failed to sync database: ${err.message}` : 'Failed to save department order.');
     }
   };
 

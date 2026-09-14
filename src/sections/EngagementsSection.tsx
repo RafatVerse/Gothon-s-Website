@@ -125,12 +125,6 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
       aria-labelledby="engagements-heading"
       className="relative w-full bg-[#08080a] text-[#f5f5f7] py-24 sm:py-28 md:py-32 lg:py-36 px-6 sm:px-10 lg:px-16 border-t border-white/[0.05] overflow-hidden"
     >
-      {/* Subtle atmospheric ambient glow */}
-      <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[550px] h-[350px] bg-[#7c5cfc]/[0.025] blur-[120px] rounded-full pointer-events-none"
-        aria-hidden="true"
-      />
-
       <div className="relative max-w-7xl mx-auto flex flex-col">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 sm:mb-16 md:mb-20">

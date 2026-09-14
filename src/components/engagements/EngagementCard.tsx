@@ -41,20 +41,34 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       aria-label={`Explore ${data.name} engagement`}
-      className={`group relative flex flex-col justify-between p-7 sm:p-8 md:p-10 rounded-2xl transition-all duration-500 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] ${
+      className={`group relative flex flex-col justify-between p-7 sm:p-8 md:p-10 rounded-2xl transition-all duration-500 cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] ${
         isGrowth
-          ? 'bg-gradient-to-b from-[#1c1833] via-[#161326] to-[#120f20] border border-[#7c5cfc]/50 hover:border-[#7c5cfc]/80 shadow-[0_16px_45px_-12px_rgba(124,92,252,0.28)] hover:shadow-[0_24px_55px_-10px_rgba(124,92,252,0.38)]'
+          ? 'bg-gradient-to-b from-[#241f3f]/90 via-[#1c1832]/85 to-[#131122]/90 backdrop-blur-xl border border-[#7c5cfc]/45 hover:border-[#9d84ff]/75 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8),inset_0_1px_1px_0_rgba(255,255,255,0.22)]'
           : 'bg-gradient-to-b from-[#181a26] via-[#141620] to-[#0f1118] border border-white/[0.16] hover:border-white/[0.32] shadow-[0_16px_45px_-15px_rgba(0,0,0,0.7)] hover:shadow-[0_24px_55px_-12px_rgba(0,0,0,0.85)]'
       } hover:-translate-y-1.5 ${
         isActive
-          ? 'opacity-100 scale-100 border-white/[0.3]'
+          ? 'opacity-100 scale-100 border-[#9d84ff]/60'
           : 'opacity-85 sm:opacity-100'
       } ${className}`}
     >
-      {/* Top edge specular highlight for crisp card separation */}
+      {/* Internal accent luminescence and glass reflection for Growth card (strictly contained inside the card) */}
+      {isGrowth && (
+        <>
+          <div
+            className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-[#7c5cfc]/20 rounded-full blur-3xl pointer-events-none"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-white/[0.06] via-transparent to-black/20 pointer-events-none rounded-2xl"
+            aria-hidden="true"
+          />
+        </>
+      )}
+
+      {/* Top edge specular highlight for crisp glass separation */}
       {isGrowth ? (
         <div
-          className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#9d84ff] to-transparent pointer-events-none"
+          className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#c4b5fd]/80 to-transparent pointer-events-none"
           aria-hidden="true"
         />
       ) : (
