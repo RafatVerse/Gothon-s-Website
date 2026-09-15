@@ -2,9 +2,15 @@ import React, { useEffect, useState } from 'react';
 
 interface NavigationProps {
   onContactClick?: () => void;
+  onNavigateHome?: () => void;
+  onNavigateContact?: () => void;
 }
 
-export const Navigation: React.FC<NavigationProps> = ({ onContactClick }) => {
+export const Navigation: React.FC<NavigationProps> = ({
+  onContactClick,
+  onNavigateHome,
+  onNavigateContact,
+}) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -17,6 +23,14 @@ export const Navigation: React.FC<NavigationProps> = ({ onContactClick }) => {
 
   const scrollToAbout = (e: React.MouseEvent) => {
     e.preventDefault();
+    if (window.location.pathname !== '/') {
+      onNavigateHome?.();
+      setTimeout(() => {
+        const aboutEl = document.getElementById('about');
+        if (aboutEl) aboutEl.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+      return;
+    }
     const aboutEl = document.getElementById('about');
     if (aboutEl) {
       aboutEl.scrollIntoView({ behavior: 'smooth' });
@@ -25,6 +39,14 @@ export const Navigation: React.FC<NavigationProps> = ({ onContactClick }) => {
 
   const scrollToTeam = (e: React.MouseEvent) => {
     e.preventDefault();
+    if (window.location.pathname !== '/') {
+      onNavigateHome?.();
+      setTimeout(() => {
+        const teamEl = document.getElementById('team');
+        if (teamEl) teamEl.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+      return;
+    }
     const teamEl = document.getElementById('team');
     if (teamEl) {
       teamEl.scrollIntoView({ behavior: 'smooth' });
@@ -42,10 +64,17 @@ export const Navigation: React.FC<NavigationProps> = ({ onContactClick }) => {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         {/* Quiet Studio Discipline Marker — Note: Gothon Logo is reserved solely for Hero as mandated */}
-        <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#9496a4] font-medium">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigateHome ? onNavigateHome() : window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#9496a4] hover:text-white font-medium transition-colors cursor-pointer"
+        >
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#7c5cfc] animate-pulse" />
           <span>Creative Practice</span>
-        </div>
+        </button>
 
         {/* Minimal Navigation & Action */}
         <nav className="flex items-center space-x-6 sm:space-x-8 text-sm">
@@ -66,6 +95,17 @@ export const Navigation: React.FC<NavigationProps> = ({ onContactClick }) => {
           >
             Team
           </a>
+
+          {onNavigateContact && (
+            <button
+              id="nav-contact-page-link"
+              type="button"
+              onClick={onNavigateContact}
+              className="text-[#9496a4] hover:text-[#f5f5f7] transition-colors duration-200 tracking-wide text-xs uppercase cursor-pointer"
+            >
+              Contact
+            </button>
+          )}
 
           <button
             id="nav-inquire-btn"

@@ -49,7 +49,7 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
         {submitted ? (
           <div className="py-12 text-center">
             <div className="w-2 h-2 rounded-full bg-[#7c5cfc] mx-auto mb-4 animate-ping" />
-            <h3 className="text-xl font-bold uppercase tracking-tight text-[#f5f5f7]">
+            <h3 className="text-xl font-bold tracking-tight text-[#f5f5f7]">
               Transmission Received
             </h3>
             <p className="text-sm text-[#9496a4] mt-2">
@@ -58,19 +58,19 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
           </div>
         ) : (
           <div>
-            <div className="text-xs uppercase tracking-[0.25em] text-[#7c5cfc] font-medium mb-3">
+            <div className="text-xs text-[#7c5cfc] font-medium mb-3">
               Direct Inquiry
             </div>
-            <h3 className="text-2xl font-bold uppercase tracking-tight leading-snug">
+            <h3 className="text-2xl font-bold tracking-tight leading-snug">
               Initiate Project Dialogue
             </h3>
-            <p className="text-xs text-[#9496a4] mt-2 mb-6">
+            <p className="text-sm text-[#9496a4] mt-2 mb-6">
               Partner with Gothon for brand architecture, design systems, and digital execution.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#9496a4] mb-1.5 font-medium">
+                <label className="block text-sm font-medium text-[#e4e4e7] mb-1.5">
                   Work Email
                 </label>
                 <input
@@ -84,7 +84,7 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
               </div>
 
               <div>
-                <label className="block text-[11px] uppercase tracking-wider text-[#9496a4] mb-1.5 font-medium">
+                <label className="block text-sm font-medium text-[#e4e4e7] mb-1.5">
                   Project Scope & Trajectory
                 </label>
                 <textarea
@@ -99,7 +99,7 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
               <div className="pt-2">
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold bg-[#7c5cfc] hover:bg-[#6c48f9] text-white transition-all duration-300 shadow-lg cursor-pointer"
+                  className="w-full py-3 rounded-full text-sm font-medium bg-[#7c5cfc] hover:bg-[#6c48f9] text-white transition-all duration-300 shadow-lg cursor-pointer"
                 >
                   Submit Inquiry
                 </button>

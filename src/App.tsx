@@ -7,8 +7,11 @@ import { ProcessSection } from './sections/ProcessSection';
 import { WhyGothonSection } from './sections/WhyGothonSection';
 import { TeamSection } from './sections/TeamSection';
 import { EngagementsSection } from './sections/EngagementsSection';
+import { FinalCTASection } from './sections/FinalCTASection';
+import { Footer } from './components/Footer';
 import { ProjectInquiryModal } from './components/ProjectInquiryModal';
 import { AdminPage } from './pages/AdminPage';
+import { ContactPage } from './pages/ContactPage';
 import { Shield } from 'lucide-react';
 
 export default function App() {
@@ -38,10 +41,24 @@ export default function App() {
     return <AdminPage onExitToSite={() => navigateTo('/')} />;
   }
 
+  // If path is /contact, render dedicated Contact Page
+  if (currentPath === '/contact') {
+    return (
+      <ContactPage
+        onNavigateHome={() => navigateTo('/')}
+        onOpenAdmin={() => navigateTo('/admin')}
+      />
+    );
+  }
+
   return (
     <div className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#7c5cfc]/30 selection:text-white">
-      {/* Minimal, visually quiet navigation without logo */}
-      <Navigation onContactClick={() => setIsInquiryOpen(true)} />
+      {/* Minimal, visually quiet navigation */}
+      <Navigation
+        onContactClick={() => navigateTo('/contact')}
+        onNavigateContact={() => navigateTo('/contact')}
+        onNavigateHome={() => navigateTo('/')}
+      />
 
       {/* Main Experience: Storytelling Hero pinned with scroll progress */}
       <main id="main-content" className="relative w-full">
@@ -63,7 +80,16 @@ export default function App() {
         <TeamSection />
 
         {/* Engagement Models Teaser */}
-        <EngagementsSection onExploreEngagement={() => setIsInquiryOpen(true)} />
+        <EngagementsSection onExploreEngagement={() => navigateTo('/contact')} />
+
+        {/* Final CTA (Homepage Exclusive) */}
+        <FinalCTASection onBookMeeting={() => navigateTo('/contact')} />
+
+        {/* Dedicated Universal Footer */}
+        <Footer
+          onNavigateHome={() => navigateTo('/')}
+          onNavigateContact={() => navigateTo('/contact')}
+        />
       </main>
 
       {/* Minimal Project Inquiry Modal triggered by navigation action */}
