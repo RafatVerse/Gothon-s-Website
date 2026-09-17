@@ -83,7 +83,7 @@ export default function App() {
         <EngagementsSection onExploreEngagement={() => navigateTo('/contact')} />
 
         {/* Final CTA (Homepage Exclusive) */}
-        <FinalCTASection onBookMeeting={() => navigateTo('/contact')} />
+        <FinalCTASection onContactClick={() => navigateTo('/contact')} />
 
         {/* Dedicated Universal Footer */}
         <Footer

@@ -451,7 +451,7 @@ export async function saveAdminAuthConfig(config: AdminAuthConfig): Promise<void
 }
 
 // -------------------------------------------------------------
-// Client Inquiries Data Access (Backend-Ready)
+// Client Inquiries Data Access (Supabase + Gmail SMTP Integrated)
 // -------------------------------------------------------------
 
 export async function submitInquiry(inquiry: {
@@ -460,9 +460,32 @@ export async function submitInquiry(inquiry: {
   company?: string;
   service: string;
   message: string;
-}): Promise<{ success: boolean; error?: string }> {
+}): Promise<{ success: boolean; emailDelivered?: boolean; error?: string }> {
+  let emailDispatched = false;
+
+  // 1. Dispatch Email via Backend Gmail SMTP (/api/send-inquiry)
   try {
-    // 1. Save to Supabase 'inquiries' table if available
+    const emailRes = await fetch('/api/send-inquiry', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(inquiry),
+    });
+
+    const emailData = await emailRes.json().catch(() => null);
+
+    if (emailRes.ok && emailData?.success) {
+      emailDispatched = true;
+    } else {
+      console.warn('Backend SMTP returned warning:', emailData?.error);
+    }
+  } catch (netErr) {
+    console.warn('Could not contact /api/send-inquiry endpoint:', netErr);
+  }
+
+  // 2. Save to Supabase 'inquiries' table as reliable storage & audit log
+  try {
     const { error } = await supabase.from('inquiries').insert([
       {
         name: inquiry.name,
@@ -475,8 +498,8 @@ export async function submitInquiry(inquiry: {
     ]);
 
     if (error) {
-      console.info('Supabase inquiry insert note (inquiries table may be added in backend phase):', error.message);
-      // Fallback cache so user inquiry is never lost in development/preview
+      console.info('Supabase inquiry insert note:', error.message);
+      // Fallback cache so user inquiry is never lost
       try {
         const stored = JSON.parse(localStorage.getItem('gothon_cached_inquiries') || '[]');
         stored.push({ ...inquiry, id: Date.now().toString(), created_at: new Date().toISOString() });
@@ -486,14 +509,14 @@ export async function submitInquiry(inquiry: {
       }
     }
 
-    return { success: true };
+    return { success: true, emailDelivered: emailDispatched };
   } catch (err: any) {
     console.warn('Inquiry submission fallback storage used:', err);
     try {
       const stored = JSON.parse(localStorage.getItem('gothon_cached_inquiries') || '[]');
       stored.push({ ...inquiry, id: Date.now().toString(), created_at: new Date().toISOString() });
       localStorage.setItem('gothon_cached_inquiries', JSON.stringify(stored));
-      return { success: true };
+      return { success: true, emailDelivered: emailDispatched };
     } catch {
       return { success: false, error: 'Could not record inquiry. Please try again.' };
     }

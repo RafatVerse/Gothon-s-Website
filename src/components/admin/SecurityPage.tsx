@@ -200,7 +200,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                 required
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
-                placeholder="e.g. 1234"
+                placeholder="Enter authorization PIN"
                 className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl px-4 py-3 text-base tracking-widest text-white outline-none font-semibold transition-colors"
               />
               <span className="text-[11px] text-[#71717a] block">

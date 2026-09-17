@@ -2,15 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import {
   ArrowRight,
-  Calendar,
-  Clock,
   CheckCircle2,
   ChevronDown,
-  ExternalLink,
   Shield,
   Loader2,
   AlertCircle,
-  Sparkles,
+  Mail,
+  Building2,
+  Clock,
 } from 'lucide-react';
 import { GOTHON_SERVICES } from '../types/contact';
 import { submitInquiry } from '../lib/supabase';
@@ -22,14 +21,7 @@ interface ContactPageProps {
   onOpenAdmin?: () => void;
 }
 
-// Configurable Booking Provider URL (e.g., Cal.com, Calendly, or custom booking URL)
-// Easily configured via import.meta.env.VITE_BOOKING_URL or studio config
-const CONFIGURED_BOOKING_URL = import.meta.env.VITE_BOOKING_URL || '';
-
 export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpenAdmin }) => {
-  // Booking modal / drawer state (when no external URL is set, provides clean interactive scheduling preview)
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-
   // Inquiry Form State
   const [formValues, setFormValues] = useState({
     name: '',
@@ -124,7 +116,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
         );
       }
 
-      // 5. Booking & Form coordinated actions
+      // 5. Contact actions & Inquiry form entrance
       if (contactActionsRef.current) {
         tl.fromTo(
           contactActionsRef.current,
@@ -189,15 +181,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
     }
   };
 
-  const handleBookMeetingClick = () => {
-    if (CONFIGURED_BOOKING_URL) {
-      window.open(CONFIGURED_BOOKING_URL, '_blank', 'noopener,noreferrer');
-    } else {
-      // Open scheduling interface sheet/modal
-      setIsBookingModalOpen(true);
-    }
-  };
-
   return (
     <div
       ref={pageContainerRef}
@@ -250,7 +233,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                   ref={heroTextRef}
                   className="text-base sm:text-lg md:text-xl text-[#9496a4] max-w-2xl font-normal leading-relaxed"
                 >
-                  Tell us what you’re building, where you want to go, and how we can help. Choose to schedule a conversation directly or send an inquiry.
+                  Tell us what you’re building, where you want to go, and how we can help. Send us your inquiry and our team will get back to you within 24 hours.
                 </p>
               </div>
 
@@ -307,13 +290,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
           </div>
 
           {/* =========================================================================
-              2. CONTACT ACTIONS: TWO CLEAR PATHS (Book a Meeting VS Send an Inquiry)
+              2. CONTACT ACTIONS: INQUIRY SUBMISSION
               ========================================================================= */}
           <div ref={contactActionsRef} className="pt-14 sm:pt-16 md:pt-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
               
               {/* =====================================================================
-                  PATH 1: BOOK A MEETING (Primary Conversion Path - 5 cols on lg)
+                  LEFT COLUMN: STUDIO INFO & RESPONSE COMMITMENT (5 cols on lg)
                   ===================================================================== */}
               <div className="lg:col-span-5 flex flex-col justify-between p-8 sm:p-10 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden group">
                 {/* Ambient corner light */}
@@ -328,56 +311,50 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 <div className="relative z-10">
                   {/* Primary Eyebrow */}
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7c5cfc]/10 border border-[#7c5cfc]/30 text-xs sm:text-sm font-medium text-[#9d84ff] mb-6">
-                    <Sparkles className="w-3.5 h-3.5 text-[#7c5cfc]" />
-                    <span>Direct Access</span>
+                    <Mail className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                    <span>Direct Communication</span>
                   </div>
 
                   <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#f5f5f7] mb-3">
-                    Book a Meeting
+                    Let’s Discuss Your Vision
                   </h2>
 
                   <p className="text-sm sm:text-base text-[#9496a4] leading-relaxed mb-8">
-                    Have a project in mind? Choose a time that works for you and let’s talk directly with our leadership and strategy team.
+                    Have a project in mind or need engineering and product design expertise? Send us the details and our team will get back to you promptly.
                   </p>
 
-                  {/* Highlights list for booking expectations */}
-                  <div className="space-y-3.5 mb-10 pt-4 border-t border-white/[0.06]">
+                  {/* Highlights list */}
+                  <div className="space-y-3.5 mb-8 pt-4 border-t border-white/[0.06]">
                     <div className="flex items-center gap-3 text-xs sm:text-sm text-[#a1a1aa]">
                       <Clock className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
-                      <span>30-minute introductory discovery session</span>
+                      <span>Guaranteed response within 24 hours</span>
                     </div>
                     <div className="flex items-center gap-3 text-xs sm:text-sm text-[#a1a1aa]">
-                      <Calendar className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
-                      <span>Direct calendar sync across all time zones</span>
+                      <Building2 className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+                      <span>Reviewed directly by our strategy & tech leads</span>
                     </div>
                     <div className="flex items-center gap-3 text-xs sm:text-sm text-[#a1a1aa]">
                       <Shield className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
-                      <span>No pitch decks or pressure — pure strategic alignment</span>
+                      <span>Strict confidentiality and NDA compliance</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Primary Action Button */}
-                <div className="relative z-10 pt-2">
-                  <button
-                    id="contact-book-meeting-primary-btn"
-                    type="button"
-                    onClick={handleBookMeetingClick}
-                    className="w-full group/btn inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-[#7c5cfc] text-white font-medium text-sm sm:text-base tracking-wide transition-all duration-300 hover:bg-[#6e4ce0] active:scale-[0.98] shadow-[0_8px_30px_-8px_rgba(124,92,252,0.5)] hover:shadow-[0_12px_40px_-6px_rgba(124,92,252,0.7)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer select-none"
-                    aria-label="Book a Meeting with Gothon"
-                  >
-                    <span>Book a Meeting</span>
-                    <ArrowRight className="w-4 h-4 text-white group-hover/btn:translate-x-1 transition-transform duration-300" />
-                  </button>
-
-                  <p className="mt-3 text-center text-xs text-[#71717a]">
-                    Video link provided automatically upon confirmation.
+                <div className="relative z-10 pt-4 border-t border-white/[0.06]">
+                  <p className="text-xs text-[#71717a] leading-relaxed">
+                    Prefer direct email? You can also reach our leadership desk directly at{' '}
+                    <a
+                      href="mailto:uo6214000@gmail.com"
+                      className="text-[#9d84ff] hover:underline"
+                    >
+                      uo6214000@gmail.com
+                    </a>
                   </p>
                 </div>
               </div>
 
               {/* =====================================================================
-                  PATH 2: SEND AN INQUIRY (Focused, Minimal Form - 7 cols on lg)
+                  RIGHT COLUMN: SEND AN INQUIRY (7 cols on lg)
                   ===================================================================== */}
               <div className="lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
                 <div className="mb-6 sm:mb-8">
@@ -401,10 +378,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-[#f5f5f7] mb-2">
-                      Inquiry Received
+                      Inquiry Received & Confirmed
                     </h3>
                     <p className="text-sm sm:text-base text-[#9496a4] max-w-md mx-auto leading-relaxed mb-6">
-                      Thanks — your inquiry is now with the Gothon team. We will review your project details and reach out shortly.
+                      Thanks — your inquiry is now with the Gothon team. We have sent a confirmation email to <strong className="text-white font-medium">{formValues.email}</strong>, and our leadership will review your project details and reach out within 24 hours.
                     </p>
                     <button
                       type="button"
@@ -596,77 +573,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
           </div>
         </div>
       </main>
-
-      {/* =========================================================================
-          SCHEDULING PROVIDER MODAL / DRAWER (Modular Architecture)
-          Ready to hook into Cal.com / Calendly embed without altering layout
-          ========================================================================= */}
-      {isBookingModalOpen && (
-        <div
-          id="booking-modal-overlay"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md transition-opacity duration-300"
-          onClick={() => setIsBookingModalOpen(false)}
-        >
-          <div
-            id="booking-modal-card"
-            className="relative w-full max-w-xl bg-[#0e0f15] border border-white/[0.1] rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl text-[#f5f5f7] overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header */}
-            <div className="flex items-center justify-between pb-6 border-b border-white/[0.07]">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#7c5cfc]/20 border border-[#7c5cfc]/40 flex items-center justify-center text-[#7c5cfc]">
-                  <Calendar className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-white">Schedule Strategic Discovery</h3>
-                  <p className="text-xs text-[#9496a4]">30 mins • Google Meet / Zoom</p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsBookingModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-[#9496a4] hover:text-white transition-colors cursor-pointer"
-                aria-label="Close scheduler"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Provider Integration Surface */}
-            <div className="py-8">
-              <div className="p-6 rounded-xl bg-white/[0.02] border border-dashed border-white/[0.12] text-center space-y-3">
-                <div className="w-2 h-2 rounded-full bg-[#7c5cfc] animate-ping mx-auto" />
-                <h4 className="text-base font-semibold text-white">Scheduling Provider Ready</h4>
-                <p className="text-xs sm:text-sm text-[#9496a4] max-w-md mx-auto leading-relaxed">
-                  Connect your Cal.com, Calendly, or Google Calendar account. The provider embeds right here to handle real-time timezones and calendar availability seamlessly.
-                </p>
-                <div className="pt-2">
-                  <a
-                    href="mailto:contact@gothon.agency?subject=Booking%20Meeting%20with%20Gothon"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#7c5cfc] text-xs font-medium text-white hover:bg-[#6e4ce0] transition-colors"
-                  >
-                    <span>Request Meeting via Email</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#71717a]">
-              <span>Gothon Strategy Leadership</span>
-              <button
-                type="button"
-                onClick={() => setIsBookingModalOpen(false)}
-                className="hover:text-white transition-colors cursor-pointer"
-              >
-                Close window
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Dedicated Universal Footer */}
       <Footer

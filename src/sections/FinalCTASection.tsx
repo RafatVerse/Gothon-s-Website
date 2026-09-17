@@ -6,10 +6,10 @@ import { ArrowRight } from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger);
 
 interface FinalCTASectionProps {
-  onBookMeeting?: () => void;
+  onContactClick?: () => void;
 }
 
-export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onBookMeeting }) => {
+export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const ctaContainerRef = useRef<HTMLDivElement>(null);
   const ctaHeadingLineRef = useRef<HTMLHeadingElement>(null);
@@ -153,13 +153,13 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onBookMeeting 
               {/* Primary Action Button */}
               <button
                 ref={ctaButtonRef}
-                id="cta-book-meeting-btn"
+                id="cta-contact-btn"
                 type="button"
-                onClick={onBookMeeting}
+                onClick={onContactClick}
                 className="group relative inline-flex items-center gap-3 px-7 sm:px-8 py-4 rounded-full bg-[#7c5cfc] text-white font-medium text-sm sm:text-base tracking-wide transition-all duration-300 hover:bg-[#6e4ce0] active:scale-[0.98] shadow-[0_8px_30px_-8px_rgba(124,92,252,0.5)] hover:shadow-[0_12px_40px_-6px_rgba(124,92,252,0.65)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer select-none will-change-transform"
-                aria-label="Book a Meeting with Gothon"
+                aria-label="Get in Touch with Gothon"
               >
-                <span className="relative z-10 font-medium">Book a Meeting</span>
+                <span className="relative z-10 font-medium">Get in Touch</span>
                 <ArrowRight className="w-4 h-4 text-white/90 group-hover:text-white group-hover:translate-x-1 transition-transform duration-300" />
               </button>
             </div>

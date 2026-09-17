@@ -26,6 +26,7 @@ import {
   ChevronRight,
   Filter,
   Layers,
+  Sliders,
 } from 'lucide-react';
 import { TeamMember, AdminAuthConfig } from '../../types/team';
 import {
@@ -45,6 +46,7 @@ import {
 import { MemberFormPage } from './MemberFormPage';
 import { SecurityPage } from './SecurityPage';
 import { DepartmentPage } from './DepartmentPage';
+import { SettingsPage } from './SettingsPage';
 
 interface AdminDashboardProps {
   onLogout: () => void;
@@ -62,8 +64,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [filterTab, setFilterTab] = useState<'all' | 'active' | 'hidden'>('all');
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // Active View: 'list' for main dashboard roster, 'member-form' for dedicated add/edit page, 'departments' for dedicated department management page, 'security' for dedicated security center page
-  const [activeView, setActiveView] = useState<'list' | 'member-form' | 'departments' | 'security'>('list');
+  // Active View: 'list' for main dashboard roster, 'member-form' for dedicated add/edit page, 'departments' for dedicated department management page, 'security' for dedicated security center page, 'settings' for dedicated settings & SMTP page
+  const [activeView, setActiveView] = useState<'list' | 'member-form' | 'departments' | 'security' | 'settings'>('list');
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null);
   const [adminConfig, setAdminConfig] = useState<AdminAuthConfig>({
     pin: '1234',
@@ -297,6 +299,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     );
   }
 
+  if (activeView === 'settings') {
+    return (
+      <SettingsPage
+        onBack={() => setActiveView('list')}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#7c5cfc]/30 selection:text-white">
       {/* Toast Notification */}
@@ -331,6 +341,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
 
         <div className="flex items-center gap-2.5">
+          {/* Settings & Configuration Button */}
+          <button
+            type="button"
+            onClick={() => setActiveView('settings')}
+            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#c4c6d0] hover:text-white transition-all cursor-pointer"
+            title="Site Settings & SMTP Gateway"
+          >
+            <Sliders className="w-3.5 h-3.5 text-[#7c5cfc]" />
+            <span className="hidden sm:inline">Settings</span>
+          </button>
+
           {/* Security & MFA Button */}
           <button
             type="button"
@@ -451,13 +472,25 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
           </button>
 
-          <div className="p-4 rounded-xl bg-[#0d0e14] border border-white/[0.06]">
-            <span className="text-xs font-medium text-[#71717a]">Photo Storage</span>
-            <div className="mt-1 flex items-center gap-2">
-              <Database className="w-4 h-4 text-[#7c5cfc]" />
-              <span className="text-sm font-medium text-white">team-photos</span>
+          {/* Settings & Integrations Card */}
+          <button
+            type="button"
+            onClick={() => setActiveView('settings')}
+            className="p-4 rounded-xl bg-[#0d0e14] border border-white/[0.06] hover:border-[#7c5cfc]/50 hover:bg-[#12131c] transition-all cursor-pointer group text-left relative overflow-hidden"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-[#71717a] group-hover:text-[#c4b5fd] transition-colors">Site Settings</span>
+              <Sliders className="w-3.5 h-3.5 text-[#7c5cfc]" />
             </div>
-          </div>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-2xl font-bold text-white group-hover:text-[#c4b5fd]">SMTP</span>
+              <span className="text-xs text-emerald-400 font-medium">Gateway</span>
+            </div>
+            <div className="mt-1 text-[11px] text-[#7c5cfc] font-semibold flex items-center gap-1">
+              <span>Configure & Test</span>
+              <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </button>
         </div>
 
         {/* Filter Tabs & Search Bar */}
