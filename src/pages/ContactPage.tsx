@@ -578,6 +578,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
       <Footer
         onNavigateHome={onNavigateHome}
         onNavigateContact={() => window.scrollTo({ top: 400, behavior: 'smooth' })}
+        onNavigateAdmin={onOpenAdmin}
       />
 
       {/* Admin Quick Access */}

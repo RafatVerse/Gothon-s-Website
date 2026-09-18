@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 export interface FooterProps {
   onNavigateHome?: () => void;
   onNavigateContact?: () => void;
+  onNavigateAdmin?: () => void;
 }
 
 // Navigation links matching the real site sections
@@ -38,7 +39,7 @@ const SOCIAL_LINKS = [
   },
 ];
 
-export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContact }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContact, onNavigateAdmin }) => {
   const footerSurfaceRef = useRef<HTMLElement>(null);
   const brandColRef = useRef<HTMLDivElement>(null);
   const navColRef = useRef<HTMLDivElement>(null);
@@ -254,8 +255,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContac
           ref={bottomBarRef}
           className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717a]"
         >
-          <p className="order-2 sm:order-1 font-normal">
-            © {new Date().getFullYear()} Gothon. All rights reserved.
+          <p className="order-2 sm:order-1 font-normal flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onNavigateAdmin}
+              className="hover:text-[#9b9cae] transition-colors cursor-pointer text-left focus:outline-none"
+              title="Studio Portal"
+            >
+              © {new Date().getFullYear()} Gothon. All rights reserved.
+            </button>
           </p>
 
           <div className="order-1 sm:order-2 flex items-center gap-6">

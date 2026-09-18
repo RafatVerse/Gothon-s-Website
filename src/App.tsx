@@ -14,35 +14,95 @@ import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
 import { Shield } from 'lucide-react';
 
+// Helper to safely resolve current route from pathname, hash, or query params
+function getEffectiveRoute(): 'admin' | 'contact' | 'home' {
+  const pathname = (window.location.pathname || '').replace(/\/+$/, '').toLowerCase();
+  const hash = (window.location.hash || '').toLowerCase();
+  const search = (window.location.search || '').toLowerCase();
+
+  // 1. Direct pathname matches (e.g. /admin, /admin/, /contact)
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return 'admin';
+  }
+  if (pathname === '/contact' || pathname.startsWith('/contact/')) {
+    return 'contact';
+  }
+
+  // 2. Hash-based fallbacks (e.g. #admin, #/admin) - works on ANY static host without rewrites
+  if (
+    hash === '#admin' ||
+    hash === '#/admin' ||
+    hash.startsWith('#admin') ||
+    hash.startsWith('#/admin')
+  ) {
+    return 'admin';
+  }
+  if (
+    hash === '#contact' ||
+    hash === '#/contact' ||
+    hash.startsWith('#contact') ||
+    hash.startsWith('#/contact')
+  ) {
+    return 'contact';
+  }
+
+  // 3. Query param fallbacks (e.g. ?admin, ?page=admin)
+  if (search.includes('admin') || search.includes('page=admin')) {
+    return 'admin';
+  }
+  if (search.includes('contact') || search.includes('page=contact')) {
+    return 'contact';
+  }
+
+  return 'home';
+}
+
 export default function App() {
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
-  const [currentPath, setCurrentPath] = useState<string>(() => {
-    return window.location.pathname;
+  const [currentRoute, setCurrentRoute] = useState<'admin' | 'contact' | 'home'>(() => {
+    return getEffectiveRoute();
   });
 
-  // Sync with browser navigation
+  // Sync with browser navigation & URL changes (both history popstate & hashchange)
   useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPath(window.location.pathname);
+    const handleUrlChange = () => {
+      setCurrentRoute(getEffectiveRoute());
     };
 
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('popstate', handleUrlChange);
+    window.addEventListener('hashchange', handleUrlChange);
+    return () => {
+      window.removeEventListener('popstate', handleUrlChange);
+      window.removeEventListener('hashchange', handleUrlChange);
+    };
+  }, []);
+
+  // Global secret shortcut for admin: Ctrl+Shift+A or Cmd+Shift+A
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        navigateTo('/admin');
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   const navigateTo = (path: string) => {
     window.history.pushState({}, '', path);
-    setCurrentPath(path);
+    setCurrentRoute(getEffectiveRoute());
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   // If path is /admin, render dedicated Admin Panel
-  if (currentPath === '/admin') {
+  if (currentRoute === 'admin') {
     return <AdminPage onExitToSite={() => navigateTo('/')} />;
   }
 
   // If path is /contact, render dedicated Contact Page
-  if (currentPath === '/contact') {
+  if (currentRoute === 'contact') {
     return (
       <ContactPage
         onNavigateHome={() => navigateTo('/')}
@@ -89,6 +149,7 @@ export default function App() {
         <Footer
           onNavigateHome={() => navigateTo('/')}
           onNavigateContact={() => navigateTo('/contact')}
+          onNavigateAdmin={() => navigateTo('/admin')}
         />
       </main>
 

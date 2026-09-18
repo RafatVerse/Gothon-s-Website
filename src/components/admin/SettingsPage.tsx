@@ -10,13 +10,11 @@ import {
   EyeOff,
   Copy,
   Check,
-  Server,
   ShieldCheck,
   HelpCircle,
   Phone,
   Globe,
   Sliders,
-  ExternalLink,
   Sparkles,
   Lock,
   Clock,
@@ -221,28 +219,29 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
       )}
 
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-[#0a0b10]/90 backdrop-blur-xl border-b border-white/[0.06] px-6 sm:px-10 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-4">
+      <header className="sticky top-0 z-40 bg-[#0a0b10]/95 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-8 py-3.5 flex items-center justify-between relative">
+        <div className="flex items-center z-10">
           <button
             type="button"
             onClick={onBack}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#9b9cae] hover:text-white transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#9b9cae] hover:text-white transition-all cursor-pointer whitespace-nowrap"
           >
             <ChevronLeft className="w-4 h-4" />
-            <span>Dashboard</span>
+            <span>Back</span>
           </button>
-
-          <div className="h-4 w-[1px] bg-white/[0.08] hidden sm:block" />
-
-          <div className="flex items-center gap-2 text-xs text-[#9b9cae]">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="font-semibold text-white">System Settings</span>
-          </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <span className="text-xs text-[#71717a] hidden md:inline">
-            Gothon Studio Infrastructure
+        {/* Center Title */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-none max-w-[50%] sm:max-w-[65%]">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+          <span className="text-xs sm:text-sm font-semibold text-white tracking-tight truncate whitespace-nowrap">
+            System Settings
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 z-10">
+          <span className="text-[11px] text-[#71717a] font-medium hidden sm:inline">
+            Gothon Studio
           </span>
         </div>
       </header>
@@ -338,21 +337,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
         {activeTab === 'smtp' && (
           <div className="space-y-8 animate-fadeIn">
             {/* Quick Status Bar */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
-                <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
-                  <span className="font-medium">Gateway Protocol</span>
-                  <Server className="w-4 h-4 text-[#7c5cfc]" />
-                </div>
-                <div className="text-base font-bold text-white flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span>Google Gmail SMTP</span>
-                </div>
-                <p className="text-xs text-[#9b9cae] mt-1 font-mono">
-                  smtp.gmail.com:465 (SSL)
-                </p>
-              </div>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
                 <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
                   <span className="font-medium">Active Dispatcher</span>
@@ -378,36 +363,6 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                   Receives instant notification upon transmission
                 </p>
               </div>
-            </div>
-
-            {/* Google App Password Informational Helper */}
-            <div className="p-6 rounded-2xl bg-gradient-to-r from-[#141226] to-[#0c0d12] border border-[#7c5cfc]/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#a78bfa]">
-                  <Lock className="w-3.5 h-3.5" />
-                  <span>Google Gmail App Password Guide</span>
-                </div>
-                <p className="text-xs text-[#9496a4] max-w-2xl leading-relaxed">
-                  Gmail requires a <strong>16-character App Password</strong> rather than your standard account password. To generate one: Go to your{' '}
-                  <a
-                    href="https://myaccount.google.com/apppasswords"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#9d84ff] underline inline-flex items-center gap-0.5 hover:text-white"
-                  >
-                    Google Account Security <ExternalLink className="w-3 h-3 ml-0.5" />
-                  </a>{' '}
-                  &rarr; 2-Step Verification &rarr; <strong>App passwords</strong>.
-                </p>
-              </div>
-              <a
-                href="https://myaccount.google.com/apppasswords"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-xs font-medium text-white transition-all whitespace-nowrap cursor-pointer"
-              >
-                Open Google Security
-              </a>
             </div>
 
             {/* Main SMTP Configuration Form */}
@@ -659,17 +614,6 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                       </p>
                     </div>
                   )}
-                </div>
-
-                {/* Secure Storage Note */}
-                <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/[0.05] text-xs text-[#71717a] space-y-2">
-                  <div className="flex items-center gap-2 text-[#9b9cae] font-medium">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    <span>Production Ready Dispatch System</span>
-                  </div>
-                  <p className="leading-relaxed">
-                    Credentials are saved persistently on the server and initialized on demand. Client contact submissions trigger instant dual notification to both you and the sender.
-                  </p>
                 </div>
               </div>
             </div>

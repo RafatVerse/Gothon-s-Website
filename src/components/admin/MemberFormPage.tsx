@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
+  ChevronLeft,
   Upload,
   User,
   Check,
@@ -228,31 +229,37 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
   return (
     <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#7c5cfc]/30 selection:text-white">
       {/* Top Header Bar */}
-      <header className="sticky top-0 z-40 bg-[#0a0b10]/95 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-8 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-40 bg-[#0a0b10]/95 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-8 py-3.5 flex items-center justify-between relative">
+        <div className="flex items-center z-10">
           <button
             type="button"
             onClick={onBack}
-            className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#9b9cae] hover:text-white transition-all cursor-pointer"
-            title="Close"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#9b9cae] hover:text-white transition-all cursor-pointer whitespace-nowrap"
           >
-            <X className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4" />
+            <span>Back</span>
           </button>
-
-          <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-            {member ? 'Edit Member' : 'Add New Member'}
-          </h2>
         </div>
 
-        <button
-          type="button"
-          onClick={handleSubmit}
-          disabled={saving || uploading}
-          className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] text-white text-xs font-semibold transition-all cursor-pointer shadow-lg shadow-[#7c5cfc]/25 hover:shadow-[#7c5cfc]/40 disabled:opacity-50"
-        >
-          <Check className="w-4 h-4" />
-          <span>{saving ? 'Saving...' : 'Save'}</span>
-        </button>
+        {/* Center Title */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-none max-w-[50%] sm:max-w-[65%]">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+          <span className="text-xs sm:text-sm font-semibold text-white tracking-tight truncate whitespace-nowrap">
+            {member ? 'Edit Member' : 'Add New Member'}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 z-10">
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={saving || uploading}
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] text-white text-xs font-semibold transition-all cursor-pointer shadow-md shadow-[#7c5cfc]/25 hover:shadow-[#7c5cfc]/40 disabled:opacity-50 whitespace-nowrap"
+          >
+            <Check className="w-3.5 h-3.5" />
+            <span>{saving ? 'Saving...' : 'Save'}</span>
+          </button>
+        </div>
       </header>
 
       {/* Main Content Area: 2 Columns on large screens */}

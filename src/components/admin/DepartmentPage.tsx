@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  ChevronLeft,
   X,
   Layers,
   Plus,
@@ -152,25 +153,29 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
   return (
     <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#7c5cfc]/30 selection:text-white">
       {/* Top Header Bar */}
-      <header className="sticky top-0 z-40 bg-[#0a0b10]/95 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-8 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-40 bg-[#0a0b10]/95 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-8 py-3.5 flex items-center justify-between relative">
+        <div className="flex items-center z-10">
           <button
             type="button"
             onClick={onBack}
-            className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#9b9cae] hover:text-white transition-all cursor-pointer"
-            title="Close"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#9b9cae] hover:text-white transition-all cursor-pointer whitespace-nowrap"
           >
-            <X className="w-5 h-5" />
+            <ChevronLeft className="w-4 h-4" />
+            <span>Back</span>
           </button>
-
-          <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-            Department Management
-          </h2>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#7c5cfc]/15 text-[#c4b5fd] border border-[#7c5cfc]/20">
-            {departments.length} {departments.length === 1 ? 'Department' : 'Departments'}
+        {/* Center Title */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-none max-w-[50%] sm:max-w-[65%]">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+          <span className="text-xs sm:text-sm font-semibold text-white tracking-tight truncate whitespace-nowrap">
+            Department Management
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 z-10">
+          <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#7c5cfc]/15 text-[#c4b5fd] border border-[#7c5cfc]/20 whitespace-nowrap">
+            {departments.length} {departments.length === 1 ? 'Dept' : 'Depts'}
           </span>
         </div>
       </header>
