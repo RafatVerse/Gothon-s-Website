@@ -205,6 +205,27 @@ app.get('/api/contact-info', (_req, res) => {
   });
 });
 
+function cleanSocialUrl(url: string, platform?: string): string {
+  if (!url || typeof url !== 'string') return '';
+  let cleaned = url.trim().replace(/^["'<\(\[]+|["'>\)\]]+$/g, '').trim();
+  if (!cleaned) return '';
+  if (cleaned.startsWith('@')) {
+    const handle = cleaned.slice(1).trim();
+    if (platform === 'instagram') return `https://instagram.com/${handle}`;
+    if (platform === 'facebook') return `https://facebook.com/${handle}`;
+    if (platform === 'linkedin') return `https://linkedin.com/company/${handle}`;
+    return `https://${handle}`;
+  }
+  if (/^https?:\/\//i.test(cleaned)) return cleaned;
+  if (cleaned.startsWith('//')) return `https:${cleaned}`;
+  if (!cleaned.includes('/') && !cleaned.includes('.') && platform) {
+    if (platform === 'instagram') return `https://instagram.com/${cleaned}`;
+    if (platform === 'facebook') return `https://facebook.com/${cleaned}`;
+    if (platform === 'linkedin') return `https://linkedin.com/company/${cleaned}`;
+  }
+  return `https://${cleaned}`;
+}
+
 // POST /api/contact-info: save studio contact details
 app.post('/api/contact-info', (req, res) => {
   const { primaryPhone, secondaryPhone, email, address, socialLinks } = req.body;
@@ -215,9 +236,9 @@ app.post('/api/contact-info', (req, res) => {
     email: typeof email === 'string' && email.trim() ? email.trim() : 'contact@gothon.agency',
     address: typeof address === 'string' && address.trim() ? address.trim() : 'Dhaka, Bangladesh',
     socialLinks: {
-      instagram: typeof socialLinks?.instagram === 'string' ? socialLinks.instagram.trim() : '',
-      facebook: typeof socialLinks?.facebook === 'string' ? socialLinks.facebook.trim() : '',
-      linkedin: typeof socialLinks?.linkedin === 'string' ? socialLinks.linkedin.trim() : '',
+      instagram: cleanSocialUrl(typeof socialLinks?.instagram === 'string' ? socialLinks.instagram : '', 'instagram'),
+      facebook: cleanSocialUrl(typeof socialLinks?.facebook === 'string' ? socialLinks.facebook : '', 'facebook'),
+      linkedin: cleanSocialUrl(typeof socialLinks?.linkedin === 'string' ? socialLinks.linkedin : '', 'linkedin'),
     },
     updatedAt: new Date().toISOString(),
   };

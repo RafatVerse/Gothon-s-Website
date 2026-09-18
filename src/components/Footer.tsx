@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { GothonLogo } from './GothonLogo';
-import { useContactInfo } from '../lib/contact';
+import { useContactInfo, normalizeSocialUrl } from '../lib/contact';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -207,7 +207,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContac
                   <li className="flex items-start gap-2.5">
                     <Phone className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
                     <a
-                      href={`tel:${contactInfo.primaryPhone.replace(/\s+/g, '')}`}
+                      href={`tel:${contactInfo.primaryPhone.replace(/[^\d+]/g, '')}`}
                       className="hover:text-white transition-colors duration-200"
                     >
                       {contactInfo.primaryPhone}
@@ -218,7 +218,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContac
                   <li className="flex items-start gap-2.5">
                     <Phone className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
                     <a
-                      href={`tel:${contactInfo.secondaryPhone.replace(/\s+/g, '')}`}
+                      href={`tel:${contactInfo.secondaryPhone.replace(/[^\d+]/g, '')}`}
                       className="hover:text-white transition-colors duration-200"
                     >
                       {contactInfo.secondaryPhone}
@@ -236,11 +236,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContac
 
             {/* Social Channels */}
             {(() => {
-              const activeSocials = [
-                { name: 'Instagram', href: contactInfo.socialLinks?.instagram },
-                { name: 'LinkedIn', href: contactInfo.socialLinks?.linkedin },
-                { name: 'Facebook', href: contactInfo.socialLinks?.facebook },
-              ].filter((item) => Boolean(item.href && item.href.trim()));
+              const rawSocials = [
+                {
+                  name: 'Instagram',
+                  raw: contactInfo.socialLinks?.instagram,
+                  href: normalizeSocialUrl(contactInfo.socialLinks?.instagram || '', 'instagram'),
+                },
+                {
+                  name: 'LinkedIn',
+                  raw: contactInfo.socialLinks?.linkedin,
+                  href: normalizeSocialUrl(contactInfo.socialLinks?.linkedin || '', 'linkedin'),
+                },
+                {
+                  name: 'Facebook',
+                  raw: contactInfo.socialLinks?.facebook,
+                  href: normalizeSocialUrl(contactInfo.socialLinks?.facebook || '', 'facebook'),
+                },
+              ];
+
+              const activeSocials = rawSocials.filter((item) => Boolean(item.raw && item.raw.trim() && item.href));
 
               if (activeSocials.length === 0) return null;
 

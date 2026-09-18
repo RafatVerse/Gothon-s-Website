@@ -140,3 +140,27 @@ VALUES
         true
     )
 ON CONFLICT DO NOTHING;
+
+-- -------------------------------------------------------------------------
+-- 6. Site Settings & Contact Info Table (Optional dedicated settings table)
+-- -------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.site_settings (
+    key TEXT PRIMARY KEY,
+    value JSONB NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public can view site settings" ON public.site_settings;
+DROP POLICY IF EXISTS "Allow anon operations on site settings" ON public.site_settings;
+
+CREATE POLICY "Public can view site settings"
+    ON public.site_settings FOR SELECT
+    USING (true);
+
+CREATE POLICY "Allow anon operations on site settings"
+    ON public.site_settings FOR ALL
+    USING (true)
+    WITH CHECK (true);
+

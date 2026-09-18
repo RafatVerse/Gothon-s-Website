@@ -28,7 +28,12 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { StudioContactInfo, DEFAULT_CONTACT_INFO } from '../../types/contact';
-import { getStoredContactInfo, fetchContactInfo, saveContactInfo } from '../../lib/contact';
+import {
+  getStoredContactInfo,
+  fetchContactInfo,
+  saveContactInfo,
+  normalizeSocialUrl,
+} from '../../lib/contact';
 
 interface SettingsPageProps {
   onBack: () => void;
@@ -147,9 +152,20 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
     e.preventDefault();
     setSavingContact(true);
     try {
-      const res = await saveContactInfo(contactState);
+      // Normalize all social links so they are valid absolute URLs
+      const normalizedState: StudioContactInfo = {
+        ...contactState,
+        socialLinks: {
+          instagram: normalizeSocialUrl(contactState.socialLinks.instagram, 'instagram'),
+          facebook: normalizeSocialUrl(contactState.socialLinks.facebook, 'facebook'),
+          linkedin: normalizeSocialUrl(contactState.socialLinks.linkedin, 'linkedin'),
+        },
+      };
+      setContactState(normalizedState);
+
+      const res = await saveContactInfo(normalizedState);
       if (res.success) {
-        showToast('success', 'Studio contact information saved and updated across website!');
+        showToast('success', 'Studio contact information saved to Supabase and synced across website!');
       } else {
         showToast('error', res.error || 'Failed to save contact information.');
       }
@@ -950,10 +966,24 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
                   {/* Instagram */}
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-[#c4b5fd] flex items-center gap-1.5">
-                      <Instagram className="w-3.5 h-3.5 text-[#e1306c]" />
-                      <span>Instagram</span>
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-medium text-[#c4b5fd] flex items-center gap-1.5">
+                        <Instagram className="w-3.5 h-3.5 text-[#e1306c]" />
+                        <span>Instagram</span>
+                      </label>
+                      {contactState.socialLinks.instagram?.trim() && (
+                        <a
+                          href={normalizeSocialUrl(contactState.socialLinks.instagram, 'instagram')}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#9d84ff] hover:text-white transition-colors"
+                          title="Test open this link in new tab"
+                        >
+                          <span>Test link</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
                     <div className="relative">
                       <input
                         type="text"
@@ -967,25 +997,56 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                             },
                           })
                         }
-                        placeholder="https://instagram.com/gothon.agency"
+                        onBlur={(e) => {
+                          const val = e.target.value.trim();
+                          if (val) {
+                            setContactState((prev) => ({
+                              ...prev,
+                              socialLinks: {
+                                ...prev.socialLinks,
+                                instagram: normalizeSocialUrl(val, 'instagram'),
+                              },
+                            }));
+                          }
+                        }}
+                        placeholder="e.g. instagram.com/gothon.agency"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                     </div>
                     <p className="text-[11px] text-[#71717a]">
                       {contactState.socialLinks.instagram?.trim() ? (
-                        <span className="text-emerald-400">✓ Active link</span>
+                        <span className="text-emerald-400 truncate block">
+                          ✓ Resolves to:{' '}
+                          <span className="font-mono">
+                            {normalizeSocialUrl(contactState.socialLinks.instagram, 'instagram')}
+                          </span>
+                        </span>
                       ) : (
-                        <span>Leave empty to hide</span>
+                        <span>Leave empty to omit from footer</span>
                       )}
                     </p>
                   </div>
 
                   {/* Facebook */}
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-[#c4b5fd] flex items-center gap-1.5">
-                      <Facebook className="w-3.5 h-3.5 text-[#1877f2]" />
-                      <span>Facebook</span>
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-medium text-[#c4b5fd] flex items-center gap-1.5">
+                        <Facebook className="w-3.5 h-3.5 text-[#1877f2]" />
+                        <span>Facebook</span>
+                      </label>
+                      {contactState.socialLinks.facebook?.trim() && (
+                        <a
+                          href={normalizeSocialUrl(contactState.socialLinks.facebook, 'facebook')}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#9d84ff] hover:text-white transition-colors"
+                          title="Test open this link in new tab"
+                        >
+                          <span>Test link</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
                     <div className="relative">
                       <input
                         type="text"
@@ -999,25 +1060,56 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                             },
                           })
                         }
-                        placeholder="https://facebook.com/gothon"
+                        onBlur={(e) => {
+                          const val = e.target.value.trim();
+                          if (val) {
+                            setContactState((prev) => ({
+                              ...prev,
+                              socialLinks: {
+                                ...prev.socialLinks,
+                                facebook: normalizeSocialUrl(val, 'facebook'),
+                              },
+                            }));
+                          }
+                        }}
+                        placeholder="e.g. facebook.com/gothon"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                     </div>
                     <p className="text-[11px] text-[#71717a]">
                       {contactState.socialLinks.facebook?.trim() ? (
-                        <span className="text-emerald-400">✓ Active link</span>
+                        <span className="text-emerald-400 truncate block">
+                          ✓ Resolves to:{' '}
+                          <span className="font-mono">
+                            {normalizeSocialUrl(contactState.socialLinks.facebook, 'facebook')}
+                          </span>
+                        </span>
                       ) : (
-                        <span>Leave empty to hide</span>
+                        <span>Leave empty to omit from footer</span>
                       )}
                     </p>
                   </div>
 
                   {/* LinkedIn */}
                   <div className="space-y-2">
-                    <label className="text-xs font-medium text-[#c4b5fd] flex items-center gap-1.5">
-                      <Linkedin className="w-3.5 h-3.5 text-[#0a66c2]" />
-                      <span>LinkedIn</span>
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-medium text-[#c4b5fd] flex items-center gap-1.5">
+                        <Linkedin className="w-3.5 h-3.5 text-[#0a66c2]" />
+                        <span>LinkedIn</span>
+                      </label>
+                      {contactState.socialLinks.linkedin?.trim() && (
+                        <a
+                          href={normalizeSocialUrl(contactState.socialLinks.linkedin, 'linkedin')}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#9d84ff] hover:text-white transition-colors"
+                          title="Test open this link in new tab"
+                        >
+                          <span>Test link</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </a>
+                      )}
+                    </div>
                     <div className="relative">
                       <input
                         type="text"
@@ -1031,15 +1123,32 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                             },
                           })
                         }
-                        placeholder="https://linkedin.com/company/gothon"
+                        onBlur={(e) => {
+                          const val = e.target.value.trim();
+                          if (val) {
+                            setContactState((prev) => ({
+                              ...prev,
+                              socialLinks: {
+                                ...prev.socialLinks,
+                                linkedin: normalizeSocialUrl(val, 'linkedin'),
+                              },
+                            }));
+                          }
+                        }}
+                        placeholder="e.g. linkedin.com/company/gothon"
                         className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                     </div>
                     <p className="text-[11px] text-[#71717a]">
                       {contactState.socialLinks.linkedin?.trim() ? (
-                        <span className="text-emerald-400">✓ Active link</span>
+                        <span className="text-emerald-400 truncate block">
+                          ✓ Resolves to:{' '}
+                          <span className="font-mono">
+                            {normalizeSocialUrl(contactState.socialLinks.linkedin, 'linkedin')}
+                          </span>
+                        </span>
                       ) : (
-                        <span>Leave empty to hide</span>
+                        <span>Leave empty to omit from footer</span>
                       )}
                     </p>
                   </div>

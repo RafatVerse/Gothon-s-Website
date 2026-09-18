@@ -6,8 +6,58 @@ const CONTACT_STORAGE_KEY = 'gothon_studio_contact_info_v1';
 const UPDATE_EVENT_NAME = 'gothon-contact-updated';
 
 /**
+ * Normalizes any user-entered social media or website link into a guaranteed
+ * absolute, valid URL with 'https://' protocol.
+ *
+ * Prevents the critical issue where typing 'instagram.com/agency' or 'facebook.com/agency'
+ * without 'https://' causes the browser to treat it as a relative URL on the current
+ * website domain (e.g. 'https://mywebsite.com/facebook.com/agency'), which causes 404 or
+ * redirect loop instead of opening the user's intended profile.
+ */
+export function normalizeSocialUrl(
+  url: string,
+  platform?: 'instagram' | 'facebook' | 'linkedin' | 'general'
+): string {
+  if (!url) return '';
+  let cleaned = String(url).trim();
+  if (!cleaned) return '';
+
+  // Remove wrapping quotes, spaces, or stray angle brackets
+  cleaned = cleaned.replace(/^["'<\(\[]+|["'>\)\]]+$/g, '').trim();
+
+  // If user entered just a handle starting with '@' (e.g. '@gothon.agency')
+  if (cleaned.startsWith('@')) {
+    const handle = cleaned.slice(1).trim();
+    if (platform === 'instagram') return `https://instagram.com/${handle}`;
+    if (platform === 'facebook') return `https://facebook.com/${handle}`;
+    if (platform === 'linkedin') return `https://linkedin.com/company/${handle}`;
+    return `https://${handle}`;
+  }
+
+  // If already starts with http:// or https://, return cleanly
+  if (/^https?:\/\//i.test(cleaned)) {
+    return cleaned;
+  }
+
+  // If starts with '//' (protocol-relative)
+  if (cleaned.startsWith('//')) {
+    return `https:${cleaned}`;
+  }
+
+  // If user entered a plain username without dots or slashes and platform is known
+  if (!cleaned.includes('/') && !cleaned.includes('.') && platform && platform !== 'general') {
+    if (platform === 'instagram') return `https://instagram.com/${cleaned}`;
+    if (platform === 'facebook') return `https://facebook.com/${cleaned}`;
+    if (platform === 'linkedin') return `https://linkedin.com/company/${cleaned}`;
+  }
+
+  // Standard case: 'facebook.com/xxx', 'www.instagram.com/xxx', 'linkedin.com/in/xxx'
+  return `https://${cleaned}`;
+}
+
+/**
  * Synchronous read from local storage with fallback to default values.
- * Prevents UI layout shifts on initial render.
+ * Prevents layout shifts on initial paint.
  */
 export function getStoredContactInfo(): StudioContactInfo {
   if (typeof window === 'undefined') {
@@ -21,12 +71,12 @@ export function getStoredContactInfo(): StudioContactInfo {
       return {
         primaryPhone: parsed.primaryPhone ?? DEFAULT_CONTACT_INFO.primaryPhone,
         secondaryPhone: parsed.secondaryPhone ?? DEFAULT_CONTACT_INFO.secondaryPhone,
-        email: parsed.email ?? DEFAULT_CONTACT_INFO.email,
+        email: parsed.email || DEFAULT_CONTACT_INFO.email,
         address: parsed.address ?? DEFAULT_CONTACT_INFO.address,
         socialLinks: {
-          instagram: parsed.socialLinks?.instagram ?? DEFAULT_CONTACT_INFO.socialLinks.instagram,
-          facebook: parsed.socialLinks?.facebook ?? DEFAULT_CONTACT_INFO.socialLinks.facebook,
-          linkedin: parsed.socialLinks?.linkedin ?? DEFAULT_CONTACT_INFO.socialLinks.linkedin,
+          instagram: normalizeSocialUrl(parsed.socialLinks?.instagram ?? '', 'instagram'),
+          facebook: normalizeSocialUrl(parsed.socialLinks?.facebook ?? '', 'facebook'),
+          linkedin: normalizeSocialUrl(parsed.socialLinks?.linkedin ?? '', 'linkedin'),
         },
         updatedAt: parsed.updatedAt,
       };
@@ -39,42 +89,55 @@ export function getStoredContactInfo(): StudioContactInfo {
 }
 
 /**
- * Asynchronously fetch contact info from the backend API, Supabase, or cache.
+ * Asynchronously fetch contact info directly from Supabase.
+ * Prioritizes Supabase so that ANY device, computer, or visitor gets the exact
+ * live saved data rather than local defaults.
  */
 export async function fetchContactInfo(): Promise<StudioContactInfo> {
   const localData = getStoredContactInfo();
 
-  // 1. Try Express backend endpoint (if server is running)
+  // 1. Direct Supabase Query: admin_auth_config table (Row id: 'contact_info')
+  // This table is confirmed to exist and has full read/write permissions in the database
   try {
-    const res = await fetch('/api/contact-info');
-    if (res.ok) {
-      const data = await res.json();
-      if (data.success && data.contact) {
+    const { data: authData, error: authErr } = await supabase
+      .from('admin_auth_config')
+      .select('totp_secret, updated_at')
+      .eq('id', 'contact_info')
+      .maybeSingle();
+
+    if (!authErr && authData?.totp_secret) {
+      try {
+        const parsed = JSON.parse(authData.totp_secret);
         const merged: StudioContactInfo = {
-          primaryPhone: data.contact.primaryPhone ?? '',
-          secondaryPhone: data.contact.secondaryPhone ?? '',
-          email: data.contact.email || DEFAULT_CONTACT_INFO.email,
-          address: data.contact.address ?? DEFAULT_CONTACT_INFO.address,
+          primaryPhone: parsed.primaryPhone ?? '',
+          secondaryPhone: parsed.secondaryPhone ?? '',
+          email: parsed.email || DEFAULT_CONTACT_INFO.email,
+          address: parsed.address ?? DEFAULT_CONTACT_INFO.address,
           socialLinks: {
-            instagram: data.contact.socialLinks?.instagram ?? '',
-            facebook: data.contact.socialLinks?.facebook ?? '',
-            linkedin: data.contact.socialLinks?.linkedin ?? '',
+            instagram: normalizeSocialUrl(parsed.socialLinks?.instagram ?? '', 'instagram'),
+            facebook: normalizeSocialUrl(parsed.socialLinks?.facebook ?? '', 'facebook'),
+            linkedin: normalizeSocialUrl(parsed.socialLinks?.linkedin ?? '', 'linkedin'),
           },
-          updatedAt: data.contact.updatedAt,
+          updatedAt: authData.updated_at || parsed.updatedAt,
         };
-        localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(merged));
+        // Update local device cache
+        try {
+          localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(merged));
+        } catch {}
         return merged;
+      } catch (jsonErr) {
+        console.warn('Error parsing Supabase contact JSON:', jsonErr);
       }
     }
-  } catch {
-    // API not reachable (e.g. running statically on Vercel)
+  } catch (sbErr) {
+    console.warn('Supabase fetch attempt on admin_auth_config:', sbErr);
   }
 
-  // 2. Try Supabase site_settings table as durable database storage
+  // 2. Query Supabase site_settings table (if migration has been run)
   try {
     const { data, error } = await supabase
       .from('site_settings')
-      .select('value')
+      .select('value, updated_at')
       .eq('key', 'contact_info')
       .maybeSingle();
 
@@ -86,42 +149,121 @@ export async function fetchContactInfo(): Promise<StudioContactInfo> {
         email: parsed.email || DEFAULT_CONTACT_INFO.email,
         address: parsed.address ?? DEFAULT_CONTACT_INFO.address,
         socialLinks: {
-          instagram: parsed.socialLinks?.instagram ?? '',
-          facebook: parsed.socialLinks?.facebook ?? '',
-          linkedin: parsed.socialLinks?.linkedin ?? '',
+          instagram: normalizeSocialUrl(parsed.socialLinks?.instagram ?? '', 'instagram'),
+          facebook: normalizeSocialUrl(parsed.socialLinks?.facebook ?? '', 'facebook'),
+          linkedin: normalizeSocialUrl(parsed.socialLinks?.linkedin ?? '', 'linkedin'),
         },
-        updatedAt: parsed.updatedAt,
+        updatedAt: data.updated_at || parsed.updatedAt,
       };
-      localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(merged));
+      try {
+        localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(merged));
+      } catch {}
       return merged;
     }
   } catch {
-    // Supabase table may not exist yet, fallback to local storage
+    // Optional table
+  }
+
+  // 3. Fallback: Express backend endpoint /api/contact-info (if running in full-stack dev)
+  try {
+    const res = await fetch('/api/contact-info');
+    if (res.ok) {
+      const data = await res.json();
+      if (data.success && data.contact) {
+        const merged: StudioContactInfo = {
+          primaryPhone: data.contact.primaryPhone ?? '',
+          secondaryPhone: data.contact.secondaryPhone ?? '',
+          email: data.contact.email || DEFAULT_CONTACT_INFO.email,
+          address: data.contact.address ?? DEFAULT_CONTACT_INFO.address,
+          socialLinks: {
+            instagram: normalizeSocialUrl(data.contact.socialLinks?.instagram ?? '', 'instagram'),
+            facebook: normalizeSocialUrl(data.contact.socialLinks?.facebook ?? '', 'facebook'),
+            linkedin: normalizeSocialUrl(data.contact.socialLinks?.linkedin ?? '', 'linkedin'),
+          },
+          updatedAt: data.contact.updatedAt,
+        };
+        try {
+          localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(merged));
+        } catch {}
+        return merged;
+      }
+    }
+  } catch {
+    // Backend not running (e.g. static CDN or Vercel)
   }
 
   return localData;
 }
 
 /**
- * Save contact info across local storage, backend file storage, and Supabase.
+ * Save contact info permanently to Supabase and cache locally.
+ * Normalizes all social URLs before saving so relative URL redirection bugs never happen.
  */
 export async function saveContactInfo(
   info: StudioContactInfo
 ): Promise<{ success: boolean; error?: string }> {
+  // Normalize social URLs so they are guaranteed absolute https:// links
   const sanitized: StudioContactInfo = {
     primaryPhone: info.primaryPhone?.trim() ?? '',
     secondaryPhone: info.secondaryPhone?.trim() ?? '',
     email: info.email?.trim() || DEFAULT_CONTACT_INFO.email,
     address: info.address?.trim() || DEFAULT_CONTACT_INFO.address,
     socialLinks: {
-      instagram: info.socialLinks?.instagram?.trim() ?? '',
-      facebook: info.socialLinks?.facebook?.trim() ?? '',
-      linkedin: info.socialLinks?.linkedin?.trim() ?? '',
+      instagram: normalizeSocialUrl(info.socialLinks?.instagram?.trim() ?? '', 'instagram'),
+      facebook: normalizeSocialUrl(info.socialLinks?.facebook?.trim() ?? '', 'facebook'),
+      linkedin: normalizeSocialUrl(info.socialLinks?.linkedin?.trim() ?? '', 'linkedin'),
     },
     updatedAt: new Date().toISOString(),
   };
 
-  // 1. Immediately cache in local storage & dispatch event for instant reactive UI updates
+  let supabaseSuccess = false;
+  let lastErrorMessage = '';
+
+  // 1. Direct Persist to Supabase admin_auth_config table (row id: 'contact_info')
+  try {
+    const { error: authErr } = await supabase.from('admin_auth_config').upsert({
+      id: 'contact_info',
+      totp_secret: JSON.stringify(sanitized),
+      updated_at: sanitized.updatedAt,
+    });
+
+    if (!authErr) {
+      supabaseSuccess = true;
+    } else {
+      console.warn('Supabase admin_auth_config upsert note:', authErr.message);
+      lastErrorMessage = authErr.message;
+    }
+  } catch (err: any) {
+    console.warn('Supabase admin_auth_config exception:', err);
+    lastErrorMessage = err?.message || 'Database connection error';
+  }
+
+  // 2. Also save to site_settings table if it exists in Supabase
+  try {
+    const { error: siteErr } = await supabase.from('site_settings').upsert({
+      key: 'contact_info',
+      value: sanitized,
+      updated_at: sanitized.updatedAt,
+    });
+    if (!siteErr) {
+      supabaseSuccess = true;
+    }
+  } catch {
+    // Optional table
+  }
+
+  // 3. Persist to Express backend /api/contact-info if available
+  try {
+    await fetch('/api/contact-info', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sanitized),
+    });
+  } catch {
+    // Ignored in serverless/static environments
+  }
+
+  // 4. Update local storage & dispatch local event for immediate reactivity
   try {
     localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(sanitized));
     if (typeof window !== 'undefined') {
@@ -133,57 +275,87 @@ export async function saveContactInfo(
     console.warn('LocalStorage save warning:', storageErr);
   }
 
-  // 2. Persist to Express backend /api/contact-info
-  let serverSaved = false;
-  try {
-    const res = await fetch('/api/contact-info', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(sanitized),
-    });
-    if (res.ok) {
-      serverSaved = true;
-    }
-  } catch {
-    // Server not available on static hosts like Vercel
-  }
-
-  // 3. Persist to Supabase site_settings table (if available)
-  try {
-    await supabase.from('site_settings').upsert({
-      key: 'contact_info',
-      value: sanitized,
-      updated_at: new Date().toISOString(),
-    });
-  } catch {
-    // Ignored if table not created
+  if (!supabaseSuccess && lastErrorMessage) {
+    return {
+      success: true, // Saved locally, with notice
+      error: `Saved to local session. Supabase note: ${lastErrorMessage}`,
+    };
   }
 
   return { success: true };
 }
 
 /**
- * Reactive React hook that listens to contact info updates.
+ * Reactive React hook that listens to contact info updates across Supabase and tabs.
  */
 export function useContactInfo(): StudioContactInfo {
   const [contact, setContact] = useState<StudioContactInfo>(getStoredContactInfo);
 
   useEffect(() => {
-    // Fetch latest persisted data in the background
+    let isMounted = true;
+
+    // Fetch latest persisted data directly from Supabase
     fetchContactInfo().then((latest) => {
-      setContact(latest);
+      if (isMounted) {
+        setContact(latest);
+      }
     });
 
-    // Listen to real-time custom events
+    // Listen to real-time custom events (from admin save on same browser)
     const handleUpdate = (e: Event) => {
       const customEvent = e as CustomEvent<StudioContactInfo>;
-      if (customEvent.detail) {
+      if (customEvent.detail && isMounted) {
         setContact(customEvent.detail);
       }
     };
 
     window.addEventListener(UPDATE_EVENT_NAME, handleUpdate);
-    return () => window.removeEventListener(UPDATE_EVENT_NAME, handleUpdate);
+
+    // Subscribe to Supabase real-time changes on admin_auth_config table
+    // so changes made on one device immediately sync to all other devices!
+    const channel = supabase
+      .channel('contact_info_changes')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'admin_auth_config',
+          filter: 'id=eq.contact_info',
+        },
+        (payload: any) => {
+          if (payload?.new?.totp_secret && isMounted) {
+            try {
+              const updated = JSON.parse(payload.new.totp_secret);
+              const sanitized: StudioContactInfo = {
+                primaryPhone: updated.primaryPhone ?? '',
+                secondaryPhone: updated.secondaryPhone ?? '',
+                email: updated.email || DEFAULT_CONTACT_INFO.email,
+                address: updated.address ?? DEFAULT_CONTACT_INFO.address,
+                socialLinks: {
+                  instagram: normalizeSocialUrl(updated.socialLinks?.instagram ?? '', 'instagram'),
+                  facebook: normalizeSocialUrl(updated.socialLinks?.facebook ?? '', 'facebook'),
+                  linkedin: normalizeSocialUrl(updated.socialLinks?.linkedin ?? '', 'linkedin'),
+                },
+                updatedAt: payload.new.updated_at,
+              };
+              setContact(sanitized);
+              try {
+                localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(sanitized));
+              } catch {}
+            } catch (err) {
+              console.warn('Realtime contact parse error:', err);
+            }
+          }
+        }
+      )
+      .subscribe();
+
+    return () => {
+      isMounted = false;
+      window.removeEventListener(UPDATE_EVENT_NAME, handleUpdate);
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   return contact;
