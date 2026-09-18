@@ -88,6 +88,88 @@ export function getStoredContactInfo(): StudioContactInfo {
   return DEFAULT_CONTACT_INFO;
 }
 
+export const SITE_SETTINGS_SQL = `-- =========================================================================
+-- GOTHON STUDIO: CREATE SITE_SETTINGS TABLE
+-- Run this in your Supabase Project -> SQL Editor -> New Query -> Run
+-- =========================================================================
+
+CREATE TABLE IF NOT EXISTS public.site_settings (
+    key TEXT PRIMARY KEY,
+    value JSONB NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public can view site settings" ON public.site_settings;
+DROP POLICY IF EXISTS "Allow anon operations on site settings" ON public.site_settings;
+
+CREATE POLICY "Public can view site settings"
+    ON public.site_settings FOR SELECT
+    USING (true);
+
+CREATE POLICY "Allow anon operations on site settings"
+    ON public.site_settings FOR ALL
+    USING (true)
+    WITH CHECK (true);
+
+-- Enable Realtime updates
+ALTER PUBLICATION supabase_realtime ADD TABLE public.site_settings;
+
+-- Seed initial contact information if not exists
+INSERT INTO public.site_settings (key, value)
+VALUES (
+    'contact_info',
+    '{
+        "primaryPhone": "+880 1819-000000",
+        "secondaryPhone": "",
+        "email": "contact@gothon.agency",
+        "address": "Dhaka, Bangladesh",
+        "socialLinks": {
+            "instagram": "https://instagram.com/gothon.agency",
+            "facebook": "https://facebook.com/gothon",
+            "linkedin": "https://linkedin.com/company/gothon"
+        }
+    }'::jsonb
+)
+ON CONFLICT (key) DO NOTHING;
+`;
+
+/**
+ * Check whether the site_settings table is created and accessible in Supabase
+ */
+export async function checkSiteSettingsTableStatus(): Promise<{
+  connected: boolean;
+  tableExists: boolean;
+  error?: string;
+}> {
+  try {
+    const { error } = await supabase
+      .from('site_settings')
+      .select('key')
+      .limit(1);
+
+    if (error) {
+      return {
+        connected: true,
+        tableExists: false,
+        error: error.message,
+      };
+    }
+
+    return {
+      connected: true,
+      tableExists: true,
+    };
+  } catch (err: any) {
+    return {
+      connected: false,
+      tableExists: false,
+      error: err?.message || 'Database connection error',
+    };
+  }
+}
+
 /**
  * Asynchronously fetch contact info directly from Supabase.
  * Prioritizes Supabase so that ANY device, computer, or visitor gets the exact
@@ -96,18 +178,17 @@ export function getStoredContactInfo(): StudioContactInfo {
 export async function fetchContactInfo(): Promise<StudioContactInfo> {
   const localData = getStoredContactInfo();
 
-  // 1. Direct Supabase Query: admin_auth_config table (Row id: 'contact_info')
-  // This table is confirmed to exist and has full read/write permissions in the database
+  // 1. PRIMARY: Supabase site_settings table (Key: 'contact_info')
   try {
-    const { data: authData, error: authErr } = await supabase
-      .from('admin_auth_config')
-      .select('totp_secret, updated_at')
-      .eq('id', 'contact_info')
+    const { data: siteData, error: siteErr } = await supabase
+      .from('site_settings')
+      .select('value, updated_at')
+      .eq('key', 'contact_info')
       .maybeSingle();
 
-    if (!authErr && authData?.totp_secret) {
-      try {
-        const parsed = JSON.parse(authData.totp_secret);
+    if (!siteErr && siteData?.value) {
+      const parsed = typeof siteData.value === 'string' ? JSON.parse(siteData.value) : siteData.value;
+      if (parsed && typeof parsed === 'object') {
         const merged: StudioContactInfo = {
           primaryPhone: parsed.primaryPhone ?? '',
           secondaryPhone: parsed.secondaryPhone ?? '',
@@ -118,50 +199,53 @@ export async function fetchContactInfo(): Promise<StudioContactInfo> {
             facebook: normalizeSocialUrl(parsed.socialLinks?.facebook ?? '', 'facebook'),
             linkedin: normalizeSocialUrl(parsed.socialLinks?.linkedin ?? '', 'linkedin'),
           },
-          updatedAt: authData.updated_at || parsed.updatedAt,
+          updatedAt: siteData.updated_at || parsed.updatedAt || new Date().toISOString(),
         };
-        // Update local device cache
         try {
           localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(merged));
         } catch {}
         return merged;
+      }
+    }
+  } catch (err) {
+    console.info('Supabase site_settings table fetch check:', err);
+  }
+
+  // 2. FALLBACK: admin_auth_config table (Row id: 'contact_info')
+  try {
+    const { data: authData, error: authErr } = await supabase
+      .from('admin_auth_config')
+      .select('totp_secret, updated_at')
+      .eq('id', 'contact_info')
+      .maybeSingle();
+
+    if (!authErr && authData?.totp_secret) {
+      try {
+        const parsed = JSON.parse(authData.totp_secret);
+        if (parsed && typeof parsed === 'object' && (parsed.email || parsed.socialLinks || parsed.primaryPhone || parsed.address)) {
+          const merged: StudioContactInfo = {
+            primaryPhone: parsed.primaryPhone ?? '',
+            secondaryPhone: parsed.secondaryPhone ?? '',
+            email: parsed.email || DEFAULT_CONTACT_INFO.email,
+            address: parsed.address ?? DEFAULT_CONTACT_INFO.address,
+            socialLinks: {
+              instagram: normalizeSocialUrl(parsed.socialLinks?.instagram ?? '', 'instagram'),
+              facebook: normalizeSocialUrl(parsed.socialLinks?.facebook ?? '', 'facebook'),
+              linkedin: normalizeSocialUrl(parsed.socialLinks?.linkedin ?? '', 'linkedin'),
+            },
+            updatedAt: authData.updated_at || parsed.updatedAt || new Date().toISOString(),
+          };
+          try {
+            localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(merged));
+          } catch {}
+          return merged;
+        }
       } catch (jsonErr) {
-        console.warn('Error parsing Supabase contact JSON:', jsonErr);
+        console.warn('Error parsing Supabase fallback contact JSON:', jsonErr);
       }
     }
   } catch (sbErr) {
     console.warn('Supabase fetch attempt on admin_auth_config:', sbErr);
-  }
-
-  // 2. Query Supabase site_settings table (if migration has been run)
-  try {
-    const { data, error } = await supabase
-      .from('site_settings')
-      .select('value, updated_at')
-      .eq('key', 'contact_info')
-      .maybeSingle();
-
-    if (!error && data?.value) {
-      const parsed = typeof data.value === 'string' ? JSON.parse(data.value) : data.value;
-      const merged: StudioContactInfo = {
-        primaryPhone: parsed.primaryPhone ?? '',
-        secondaryPhone: parsed.secondaryPhone ?? '',
-        email: parsed.email || DEFAULT_CONTACT_INFO.email,
-        address: parsed.address ?? DEFAULT_CONTACT_INFO.address,
-        socialLinks: {
-          instagram: normalizeSocialUrl(parsed.socialLinks?.instagram ?? '', 'instagram'),
-          facebook: normalizeSocialUrl(parsed.socialLinks?.facebook ?? '', 'facebook'),
-          linkedin: normalizeSocialUrl(parsed.socialLinks?.linkedin ?? '', 'linkedin'),
-        },
-        updatedAt: data.updated_at || parsed.updatedAt,
-      };
-      try {
-        localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(merged));
-      } catch {}
-      return merged;
-    }
-  } catch {
-    // Optional table
   }
 
   // 3. Fallback: Express backend endpoint /api/contact-info (if running in full-stack dev)
@@ -201,7 +285,12 @@ export async function fetchContactInfo(): Promise<StudioContactInfo> {
  */
 export async function saveContactInfo(
   info: StudioContactInfo
-): Promise<{ success: boolean; error?: string }> {
+): Promise<{
+  success: boolean;
+  error?: string;
+  savedToSiteSettings?: boolean;
+  savedToFallback?: boolean;
+}> {
   // Normalize social URLs so they are guaranteed absolute https:// links
   const sanitized: StudioContactInfo = {
     primaryPhone: info.primaryPhone?.trim() ?? '',
@@ -216,40 +305,49 @@ export async function saveContactInfo(
     updatedAt: new Date().toISOString(),
   };
 
-  let supabaseSuccess = false;
-  let lastErrorMessage = '';
+  let savedToSiteSettings = false;
+  let savedToFallback = false;
+  let siteSettingsError = '';
+  let fallbackError = '';
 
-  // 1. Direct Persist to Supabase admin_auth_config table (row id: 'contact_info')
-  try {
-    const { error: authErr } = await supabase.from('admin_auth_config').upsert({
-      id: 'contact_info',
-      totp_secret: JSON.stringify(sanitized),
-      updated_at: sanitized.updatedAt,
-    });
-
-    if (!authErr) {
-      supabaseSuccess = true;
-    } else {
-      console.warn('Supabase admin_auth_config upsert note:', authErr.message);
-      lastErrorMessage = authErr.message;
-    }
-  } catch (err: any) {
-    console.warn('Supabase admin_auth_config exception:', err);
-    lastErrorMessage = err?.message || 'Database connection error';
-  }
-
-  // 2. Also save to site_settings table if it exists in Supabase
+  // 1. PRIMARY: Supabase site_settings table (key: 'contact_info')
   try {
     const { error: siteErr } = await supabase.from('site_settings').upsert({
       key: 'contact_info',
       value: sanitized,
       updated_at: sanitized.updatedAt,
     });
+
     if (!siteErr) {
-      supabaseSuccess = true;
+      savedToSiteSettings = true;
+    } else {
+      siteSettingsError = siteErr.message;
+      console.info('Supabase site_settings save note:', siteErr.message);
     }
-  } catch {
-    // Optional table
+  } catch (err: any) {
+    siteSettingsError = err?.message || 'Database error';
+    console.info('site_settings exception:', err);
+  }
+
+  // 2. FALLBACK / BACKUP: admin_auth_config table (id: 'contact_info')
+  try {
+    const { error: authErr } = await supabase.from('admin_auth_config').upsert({
+      id: 'contact_info',
+      pin: '1234',
+      mfa_enabled: false,
+      totp_secret: JSON.stringify(sanitized),
+      updated_at: sanitized.updatedAt,
+    });
+
+    if (!authErr) {
+      savedToFallback = true;
+    } else {
+      fallbackError = authErr.message;
+      console.warn('Supabase admin_auth_config upsert note:', authErr.message);
+    }
+  } catch (err: any) {
+    fallbackError = err?.message || 'Database connection error';
+    console.warn('admin_auth_config exception:', err);
   }
 
   // 3. Persist to Express backend /api/contact-info if available
@@ -263,7 +361,17 @@ export async function saveContactInfo(
     // Ignored in serverless/static environments
   }
 
-  // 4. Update local storage & dispatch local event for immediate reactivity
+  // If BOTH database saves failed, explicitly report failure to the user
+  if (!savedToSiteSettings && !savedToFallback) {
+    return {
+      success: false,
+      savedToSiteSettings: false,
+      savedToFallback: false,
+      error: `Could not save to Supabase: ${siteSettingsError || fallbackError}. Please run the SQL migration in Supabase SQL Editor.`,
+    };
+  }
+
+  // 4. Update local storage & dispatch local event for immediate reactivity on this device
   try {
     localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(sanitized));
     if (typeof window !== 'undefined') {
@@ -275,14 +383,12 @@ export async function saveContactInfo(
     console.warn('LocalStorage save warning:', storageErr);
   }
 
-  if (!supabaseSuccess && lastErrorMessage) {
-    return {
-      success: true, // Saved locally, with notice
-      error: `Saved to local session. Supabase note: ${lastErrorMessage}`,
-    };
-  }
-
-  return { success: true };
+  return {
+    success: true,
+    savedToSiteSettings,
+    savedToFallback,
+    error: !savedToSiteSettings ? siteSettingsError : undefined,
+  };
 }
 
 /**
@@ -311,22 +417,23 @@ export function useContactInfo(): StudioContactInfo {
 
     window.addEventListener(UPDATE_EVENT_NAME, handleUpdate);
 
-    // Subscribe to Supabase real-time changes on admin_auth_config table
-    // so changes made on one device immediately sync to all other devices!
-    const channel = supabase
-      .channel('contact_info_changes')
+    // Subscribe to Supabase real-time changes on site_settings table
+    const siteSettingsChannel = supabase
+      .channel('site_settings_contact_changes')
       .on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
-          table: 'admin_auth_config',
-          filter: 'id=eq.contact_info',
+          table: 'site_settings',
+          filter: 'key=eq.contact_info',
         },
         (payload: any) => {
-          if (payload?.new?.totp_secret && isMounted) {
+          if (payload?.new?.value && isMounted) {
             try {
-              const updated = JSON.parse(payload.new.totp_secret);
+              const updated = typeof payload.new.value === 'string'
+                ? JSON.parse(payload.new.value)
+                : payload.new.value;
               const sanitized: StudioContactInfo = {
                 primaryPhone: updated.primaryPhone ?? '',
                 secondaryPhone: updated.secondaryPhone ?? '',
@@ -344,6 +451,47 @@ export function useContactInfo(): StudioContactInfo {
                 localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(sanitized));
               } catch {}
             } catch (err) {
+              console.warn('Realtime site_settings contact parse error:', err);
+            }
+          }
+        }
+      )
+      .subscribe();
+
+    // Also subscribe to fallback changes on admin_auth_config table
+    const authChannel = supabase
+      .channel('contact_info_changes')
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'admin_auth_config',
+          filter: 'id=eq.contact_info',
+        },
+        (payload: any) => {
+          if (payload?.new?.totp_secret && isMounted) {
+            try {
+              const updated = JSON.parse(payload.new.totp_secret);
+              if (updated && (updated.email || updated.socialLinks || updated.primaryPhone)) {
+                const sanitized: StudioContactInfo = {
+                  primaryPhone: updated.primaryPhone ?? '',
+                  secondaryPhone: updated.secondaryPhone ?? '',
+                  email: updated.email || DEFAULT_CONTACT_INFO.email,
+                  address: updated.address ?? DEFAULT_CONTACT_INFO.address,
+                  socialLinks: {
+                    instagram: normalizeSocialUrl(updated.socialLinks?.instagram ?? '', 'instagram'),
+                    facebook: normalizeSocialUrl(updated.socialLinks?.facebook ?? '', 'facebook'),
+                    linkedin: normalizeSocialUrl(updated.socialLinks?.linkedin ?? '', 'linkedin'),
+                  },
+                  updatedAt: payload.new.updated_at,
+                };
+                setContact(sanitized);
+                try {
+                  localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(sanitized));
+                } catch {}
+              }
+            } catch (err) {
               console.warn('Realtime contact parse error:', err);
             }
           }
@@ -354,7 +502,8 @@ export function useContactInfo(): StudioContactInfo {
     return () => {
       isMounted = false;
       window.removeEventListener(UPDATE_EVENT_NAME, handleUpdate);
-      supabase.removeChannel(channel);
+      supabase.removeChannel(siteSettingsChannel);
+      supabase.removeChannel(authChannel);
     };
   }, []);
 

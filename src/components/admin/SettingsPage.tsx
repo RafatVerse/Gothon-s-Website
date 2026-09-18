@@ -33,6 +33,8 @@ import {
   fetchContactInfo,
   saveContactInfo,
   normalizeSocialUrl,
+  checkSiteSettingsTableStatus,
+  SITE_SETTINGS_SQL,
 } from '../../lib/contact';
 
 interface SettingsPageProps {
@@ -83,6 +85,19 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
   const [savingContact, setSavingContact] = useState(false);
   const [loadingContact, setLoadingContact] = useState(true);
 
+  // Supabase Table Status State
+  const [dbStatus, setDbStatus] = useState<{
+    connected: boolean;
+    tableExists: boolean;
+    checking: boolean;
+    error?: string;
+  }>({
+    connected: false,
+    tableExists: false,
+    checking: true,
+  });
+  const [showSqlPreview, setShowSqlPreview] = useState(false);
+
   const [testResult, setTestResult] = useState<{
     success: boolean;
     message: string;
@@ -93,6 +108,27 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
   const showToast = (type: 'success' | 'error' | 'info', message: string) => {
     setToast({ type, message });
     setTimeout(() => setToast(null), 4000);
+  };
+
+  // Check Supabase Database Status for site_settings table
+  const checkDbStatus = async () => {
+    setDbStatus((prev) => ({ ...prev, checking: true }));
+    try {
+      const status = await checkSiteSettingsTableStatus();
+      setDbStatus({
+        connected: status.connected,
+        tableExists: status.tableExists,
+        checking: false,
+        error: status.error,
+      });
+    } catch (err: any) {
+      setDbStatus({
+        connected: false,
+        tableExists: false,
+        checking: false,
+        error: err?.message || 'Connection check failed',
+      });
+    }
   };
 
   // Fetch current SMTP configuration
@@ -139,6 +175,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
   useEffect(() => {
     fetchConfig();
     loadContactInfo();
+    checkDbStatus();
   }, []);
 
   const handleCopy = (text: string, key: string) => {
@@ -165,9 +202,14 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
 
       const res = await saveContactInfo(normalizedState);
       if (res.success) {
-        showToast('success', 'Studio contact information saved to Supabase and synced across website!');
+        if (res.savedToSiteSettings) {
+          showToast('success', 'Studio contact information saved to Supabase site_settings and synchronized live!');
+        } else {
+          showToast('success', 'Saved to database! Note: Run the SQL migration in Supabase to activate official site_settings table.');
+        }
+        await checkDbStatus();
       } else {
-        showToast('error', res.error || 'Failed to save contact information.');
+        showToast('error', res.error || 'Failed to save contact information to database.');
       }
     } catch (err: any) {
       showToast('error', err?.message || 'Error saving contact information.');
@@ -690,6 +732,123 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
             ========================================================================= */}
         {activeTab === 'contact' && (
           <div className="space-y-8 animate-fadeIn">
+            {/* Supabase Database Connection & Migration Status Card */}
+            <div className="p-6 rounded-3xl bg-[#0c0d12] border border-white/[0.08] transition-all">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-start gap-3.5">
+                  <div
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 ${
+                      dbStatus.checking
+                        ? 'bg-white/[0.05] text-[#9b9cae]'
+                        : dbStatus.tableExists
+                        ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
+                        : 'bg-amber-500/10 border border-amber-500/20 text-amber-400'
+                    }`}
+                  >
+                    {dbStatus.checking ? (
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                    ) : dbStatus.tableExists ? (
+                      <CheckCircle2 className="w-5 h-5" />
+                    ) : (
+                      <AlertCircle className="w-5 h-5" />
+                    )}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-sm sm:text-base font-semibold text-white">
+                        {dbStatus.checking
+                          ? 'Checking Supabase Connection...'
+                          : dbStatus.tableExists
+                          ? 'Supabase Database Connected (site_settings Active)'
+                          : 'Supabase SQL Setup Needed (site_settings table)'}
+                      </h3>
+                      <span
+                        className={`text-[10px] uppercase font-mono px-2 py-0.5 rounded-full ${
+                          dbStatus.tableExists
+                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                            : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                        }`}
+                      >
+                        {dbStatus.tableExists ? 'Cloud Synced' : 'Action Required'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#9496a4] mt-1 leading-relaxed max-w-2xl">
+                      {dbStatus.tableExists
+                        ? 'Your contact information and social links are directly saved to the official Supabase site_settings table and broadcast live across all devices.'
+                        : 'To store contact details permanently in your own Supabase database across all devices, run this quick SQL snippet once in your Supabase SQL Editor.'}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Status Action Buttons */}
+                <div className="flex items-center flex-wrap gap-2.5 self-start md:self-auto">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleCopy(SITE_SETTINGS_SQL, 'sql-migration');
+                      showToast('success', 'SQL script copied to clipboard! Paste it into Supabase SQL Editor.');
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-[#7c5cfc]/10 hover:bg-[#7c5cfc]/20 border border-[#7c5cfc]/30 text-xs font-semibold text-[#c4b5fd] hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
+                  >
+                    {copiedKey === 'sql-migration' ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="text-emerald-300">Copied SQL!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy SQL for Supabase</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowSqlPreview(!showSqlPreview)}
+                    className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#9b9cae] hover:text-white transition-all cursor-pointer"
+                  >
+                    {showSqlPreview ? 'Hide SQL' : 'View SQL'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={checkDbStatus}
+                    disabled={dbStatus.checking}
+                    className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#9b9cae] hover:text-white transition-all cursor-pointer disabled:opacity-50"
+                    title="Test Supabase database connection"
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${dbStatus.checking ? 'animate-spin' : ''}`} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Collapsible SQL Script Preview */}
+              {showSqlPreview && (
+                <div className="mt-4 pt-4 border-t border-white/[0.06]">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[11px] font-mono text-[#71717a] uppercase tracking-wider">
+                      Run this in: Supabase Dashboard &gt; SQL Editor &gt; New Query &gt; Run
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleCopy(SITE_SETTINGS_SQL, 'sql-migration-box');
+                        showToast('success', 'SQL script copied to clipboard!');
+                      }}
+                      className="text-xs text-[#7c5cfc] hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <Copy className="w-3 h-3" />
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <pre className="p-4 rounded-xl bg-[#08090d] border border-white/[0.06] text-xs font-mono text-[#c4b5fd] overflow-x-auto max-h-60 selection:bg-[#7c5cfc]/30">
+                    {SITE_SETTINGS_SQL}
+                  </pre>
+                </div>
+              )}
+            </div>
+
             {/* Quick Status Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Card 1: Email */}

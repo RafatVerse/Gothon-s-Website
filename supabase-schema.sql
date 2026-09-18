@@ -142,7 +142,7 @@ VALUES
 ON CONFLICT DO NOTHING;
 
 -- -------------------------------------------------------------------------
--- 6. Site Settings & Contact Info Table (Optional dedicated settings table)
+-- 6. Site Settings & Contact Info Table (Public Cloud Persistence)
 -- -------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.site_settings (
     key TEXT PRIMARY KEY,
@@ -163,4 +163,26 @@ CREATE POLICY "Allow anon operations on site settings"
     ON public.site_settings FOR ALL
     USING (true)
     WITH CHECK (true);
+
+-- Enable Realtime broadcast across all browsers
+ALTER PUBLICATION supabase_realtime ADD TABLE public.site_settings;
+
+-- Seed default contact record if not already present
+INSERT INTO public.site_settings (key, value)
+VALUES (
+    'contact_info',
+    '{
+        "primaryPhone": "+880 1819-000000",
+        "secondaryPhone": "",
+        "email": "contact@gothon.agency",
+        "address": "Dhaka, Bangladesh",
+        "socialLinks": {
+            "instagram": "https://instagram.com/gothon.agency",
+            "facebook": "https://facebook.com/gothon",
+            "linkedin": "https://linkedin.com/company/gothon"
+        }
+    }'::jsonb
+)
+ON CONFLICT (key) DO NOTHING;
+
 
