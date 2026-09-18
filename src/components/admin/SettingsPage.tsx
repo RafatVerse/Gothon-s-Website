@@ -20,7 +20,15 @@ import {
   Clock,
   MessageSquare,
   Building,
+  MapPin,
+  Instagram,
+  Facebook,
+  Linkedin,
+  RotateCcw,
+  ArrowUpRight,
 } from 'lucide-react';
+import { StudioContactInfo, DEFAULT_CONTACT_INFO } from '../../types/contact';
+import { getStoredContactInfo, fetchContactInfo, saveContactInfo } from '../../lib/contact';
 
 interface SettingsPageProps {
   onBack: () => void;
@@ -65,6 +73,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
     message: string;
   } | null>(null);
 
+  // Contact Information Form State
+  const [contactState, setContactState] = useState<StudioContactInfo>(getStoredContactInfo());
+  const [savingContact, setSavingContact] = useState(false);
+  const [loadingContact, setLoadingContact] = useState(true);
+
   const [testResult, setTestResult] = useState<{
     success: boolean;
     message: string;
@@ -105,14 +118,52 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
     }
   };
 
+  // Fetch current Contact Information
+  const loadContactInfo = async () => {
+    setLoadingContact(true);
+    try {
+      const info = await fetchContactInfo();
+      setContactState(info);
+    } catch (err) {
+      console.warn('Could not load contact info:', err);
+    } finally {
+      setLoadingContact(false);
+    }
+  };
+
   useEffect(() => {
     fetchConfig();
+    loadContactInfo();
   }, []);
 
   const handleCopy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 2000);
+  };
+
+  // Save Contact Information
+  const handleSaveContact = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingContact(true);
+    try {
+      const res = await saveContactInfo(contactState);
+      if (res.success) {
+        showToast('success', 'Studio contact information saved and updated across website!');
+      } else {
+        showToast('error', res.error || 'Failed to save contact information.');
+      }
+    } catch (err: any) {
+      showToast('error', err?.message || 'Error saving contact information.');
+    } finally {
+      setSavingContact(false);
+    }
+  };
+
+  // Reset Contact Information to Defaults
+  const handleResetContact = () => {
+    setContactState({ ...DEFAULT_CONTACT_INFO });
+    showToast('info', 'Contact fields reset to default studio parameters.');
   };
 
   // Save SMTP Settings
@@ -279,7 +330,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           </button>
 
-          {/* Tab 2: Contact Information (In Development) */}
+          {/* Tab 2: Contact Information (Active) */}
           <button
             type="button"
             onClick={() => setActiveTab('contact')}
@@ -291,9 +342,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
           >
             <Phone className="w-4 h-4" />
             <span>Contact Details</span>
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              In Development
-            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           </button>
 
           {/* Tab 3: FAQ Management (In Development) */}
@@ -621,44 +670,507 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
         )}
 
         {/* =========================================================================
-            TAB 2: CONTACT INFORMATION (In Development)
+            TAB 2: CONTACT INFORMATION (Active & Fully Functional)
             ========================================================================= */}
         {activeTab === 'contact' && (
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#0c0d12] border border-white/[0.08] text-center space-y-6 animate-fadeIn">
-            <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mx-auto">
-              <Phone className="w-8 h-8" />
-            </div>
-
-            <div className="max-w-md mx-auto space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs font-semibold text-amber-300">
-                <Clock className="w-3.5 h-3.5" />
-                <span>Under Active Development</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white">
-                Contact Details Management
-              </h2>
-              <p className="text-xs sm:text-sm text-[#9b9cae] leading-relaxed">
-                Soon you will be able to manage your agency headquarters address, direct telephone lines, official WhatsApp routing, and business hours directly from this panel without editing code.
-              </p>
-            </div>
-
-            {/* Upcoming Features Preview */}
-            <div className="max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 text-left">
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                <Building className="w-4 h-4 text-[#7c5cfc] mb-1.5" />
-                <h4 className="text-xs font-semibold text-white">Studio Address</h4>
-                <p className="text-[11px] text-[#71717a] mt-0.5">
-                  Update primary location & Google Maps pin
+          <div className="space-y-8 animate-fadeIn">
+            {/* Quick Status Bar */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {/* Card 1: Email */}
+              <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
+                <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
+                  <span className="font-medium">Studio Email</span>
+                  <Mail className="w-4 h-4 text-[#7c5cfc]" />
+                </div>
+                <div className="text-sm font-semibold text-white truncate" title={contactState.email}>
+                  {contactState.email || 'None set'}
+                </div>
+                <p className="text-[11px] text-[#9b9cae] mt-1">
+                  Footer & client inquiry links
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                <MessageSquare className="w-4 h-4 text-[#7c5cfc] mb-1.5" />
-                <h4 className="text-xs font-semibold text-white">WhatsApp Line</h4>
-                <p className="text-[11px] text-[#71717a] mt-0.5">
-                  Direct client messaging link & fallback phone
+
+              {/* Card 2: Phone 1 */}
+              <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
+                <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
+                  <span className="font-medium">Phone 1 (Primary)</span>
+                  <Phone className="w-4 h-4 text-[#7c5cfc]" />
+                </div>
+                <div className="text-sm font-semibold text-white truncate">
+                  {contactState.primaryPhone?.trim() ? (
+                    contactState.primaryPhone
+                  ) : (
+                    <span className="text-[#71717a] font-normal italic">Skipped (Hidden)</span>
+                  )}
+                </div>
+                <div className="mt-1 flex items-center gap-1.5">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      contactState.primaryPhone?.trim() ? 'bg-emerald-400' : 'bg-zinc-600'
+                    }`}
+                  />
+                  <span className="text-[11px] text-[#9b9cae]">
+                    {contactState.primaryPhone?.trim() ? 'Visible on site' : 'Hidden from site'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Card 3: Phone 2 */}
+              <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
+                <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
+                  <span className="font-medium">Phone 2 (Alternate)</span>
+                  <Phone className="w-4 h-4 text-[#7c5cfc]" />
+                </div>
+                <div className="text-sm font-semibold text-white truncate">
+                  {contactState.secondaryPhone?.trim() ? (
+                    contactState.secondaryPhone
+                  ) : (
+                    <span className="text-[#71717a] font-normal italic">Skipped (Hidden)</span>
+                  )}
+                </div>
+                <div className="mt-1 flex items-center gap-1.5">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      contactState.secondaryPhone?.trim() ? 'bg-emerald-400' : 'bg-zinc-600'
+                    }`}
+                  />
+                  <span className="text-[11px] text-[#9b9cae]">
+                    {contactState.secondaryPhone?.trim() ? 'Visible on site' : 'Hidden from site'}
+                  </span>
+                </div>
+              </div>
+
+              {/* Card 4: Address */}
+              <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
+                <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
+                  <span className="font-medium">Headquarters</span>
+                  <MapPin className="w-4 h-4 text-[#7c5cfc]" />
+                </div>
+                <div className="text-sm font-semibold text-white truncate" title={contactState.address}>
+                  {contactState.address || 'None set'}
+                </div>
+                <p className="text-[11px] text-[#9b9cae] mt-1">
+                  Footer physical location
                 </p>
               </div>
             </div>
+
+            {/* Main Contact Configuration Form */}
+            <form onSubmit={handleSaveContact} className="space-y-8">
+              {/* SECTION 1: Phone Numbers (2 inputs, optional) */}
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] space-y-6">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#7c5cfc] mb-1">
+                    <Phone className="w-3.5 h-3.5" />
+                    <span>Telephone Lines</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-white">
+                    Contact Phone Numbers
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#9b9cae] mt-1">
+                    Enter up to two telephone numbers. Both are completely optional: if you enter a number, it will be clickable in the website footer. If left blank or skipped, it will automatically not be shown on the client site.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                  {/* Phone 1 */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-medium text-[#c4b5fd]">
+                        Primary Phone Number
+                      </label>
+                      <span className="text-[11px] text-[#71717a]">
+                        Optional — leave blank to hide
+                      </span>
+                    </div>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717a]">
+                        <Phone className="w-4 h-4" />
+                      </div>
+                      <input
+                        type="text"
+                        value={contactState.primaryPhone}
+                        onChange={(e) =>
+                          setContactState({ ...contactState, primaryPhone: e.target.value })
+                        }
+                        placeholder="e.g. +880 1819-000000"
+                        className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                      />
+                      {contactState.primaryPhone && (
+                        <button
+                          type="button"
+                          onClick={() => setContactState({ ...contactState, primaryPhone: '' })}
+                          className="absolute inset-y-0 right-0 pr-3 flex items-center text-xs text-[#71717a] hover:text-white cursor-pointer"
+                          title="Clear field"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-[#71717a]">
+                      {contactState.primaryPhone?.trim() ? (
+                        <span className="text-emerald-400 font-medium">
+                          ✓ Will be displayed in footer contact column
+                        </span>
+                      ) : (
+                        <span>Currently skipped: will not appear on public site</span>
+                      )}
+                    </p>
+                  </div>
+
+                  {/* Phone 2 */}
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <label className="text-xs font-medium text-[#c4b5fd]">
+                        Secondary / Alternate Phone
+                      </label>
+                      <span className="text-[11px] text-[#71717a]">
+                        Optional — leave blank to hide
+                      </span>
+                    </div>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717a]">
+                        <Phone className="w-4 h-4" />
+                      </div>
+                      <input
+                        type="text"
+                        value={contactState.secondaryPhone}
+                        onChange={(e) =>
+                          setContactState({ ...contactState, secondaryPhone: e.target.value })
+                        }
+                        placeholder="e.g. +880 1711-000000 (Optional)"
+                        className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                      />
+                      {contactState.secondaryPhone && (
+                        <button
+                          type="button"
+                          onClick={() => setContactState({ ...contactState, secondaryPhone: '' })}
+                          className="absolute inset-y-0 right-0 pr-3 flex items-center text-xs text-[#71717a] hover:text-white cursor-pointer"
+                          title="Clear field"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-[#71717a]">
+                      {contactState.secondaryPhone?.trim() ? (
+                        <span className="text-emerald-400 font-medium">
+                          ✓ Will be displayed in footer contact column
+                        </span>
+                      ) : (
+                        <span>Currently skipped: will not appear on public site</span>
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* SECTION 2: Email & Address */}
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] space-y-6">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#7c5cfc] mb-1">
+                    <Building className="w-3.5 h-3.5" />
+                    <span>Studio Identity</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-white">
+                    Public Email & Headquarters Address
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#9b9cae] mt-1">
+                    These details represent your studio's primary contact mail and geographical presence across the website footer.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                  {/* Public Email */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-medium text-[#c4b5fd]">
+                      Public Contact Email
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717a]">
+                        <Mail className="w-4 h-4" />
+                      </div>
+                      <input
+                        type="email"
+                        required
+                        value={contactState.email}
+                        onChange={(e) =>
+                          setContactState({ ...contactState, email: e.target.value })
+                        }
+                        placeholder="contact@gothon.agency"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                      />
+                    </div>
+                    <p className="text-[11px] text-[#71717a]">
+                      Used in footer mailto link and public correspondence.
+                    </p>
+                  </div>
+
+                  {/* Physical Address */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-medium text-[#c4b5fd]">
+                      Headquarters Physical Address
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#71717a]">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <input
+                        type="text"
+                        value={contactState.address}
+                        onChange={(e) =>
+                          setContactState({ ...contactState, address: e.target.value })
+                        }
+                        placeholder="Dhaka, Bangladesh"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                      />
+                    </div>
+                    <p className="text-[11px] text-[#71717a]">
+                      Displayed with the map pin icon in the footer.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* SECTION 3: Social Account Links */}
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] space-y-6">
+                <div>
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#7c5cfc] mb-1">
+                    <Globe className="w-3.5 h-3.5" />
+                    <span>Social Presence</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-white">
+                    Official Social Accounts
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#9b9cae] mt-1">
+                    Manage your Instagram, Facebook, and LinkedIn links. Any link left blank will automatically be omitted from the footer's "Connect" section.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
+                  {/* Instagram */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-medium text-[#c4b5fd] flex items-center gap-1.5">
+                      <Instagram className="w-3.5 h-3.5 text-[#e1306c]" />
+                      <span>Instagram</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={contactState.socialLinks.instagram}
+                        onChange={(e) =>
+                          setContactState({
+                            ...contactState,
+                            socialLinks: {
+                              ...contactState.socialLinks,
+                              instagram: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="https://instagram.com/gothon.agency"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                      />
+                    </div>
+                    <p className="text-[11px] text-[#71717a]">
+                      {contactState.socialLinks.instagram?.trim() ? (
+                        <span className="text-emerald-400">✓ Active link</span>
+                      ) : (
+                        <span>Leave empty to hide</span>
+                      )}
+                    </p>
+                  </div>
+
+                  {/* Facebook */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-medium text-[#c4b5fd] flex items-center gap-1.5">
+                      <Facebook className="w-3.5 h-3.5 text-[#1877f2]" />
+                      <span>Facebook</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={contactState.socialLinks.facebook}
+                        onChange={(e) =>
+                          setContactState({
+                            ...contactState,
+                            socialLinks: {
+                              ...contactState.socialLinks,
+                              facebook: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="https://facebook.com/gothon"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                      />
+                    </div>
+                    <p className="text-[11px] text-[#71717a]">
+                      {contactState.socialLinks.facebook?.trim() ? (
+                        <span className="text-emerald-400">✓ Active link</span>
+                      ) : (
+                        <span>Leave empty to hide</span>
+                      )}
+                    </p>
+                  </div>
+
+                  {/* LinkedIn */}
+                  <div className="space-y-2">
+                    <label className="text-xs font-medium text-[#c4b5fd] flex items-center gap-1.5">
+                      <Linkedin className="w-3.5 h-3.5 text-[#0a66c2]" />
+                      <span>LinkedIn</span>
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        value={contactState.socialLinks.linkedin}
+                        onChange={(e) =>
+                          setContactState({
+                            ...contactState,
+                            socialLinks: {
+                              ...contactState.socialLinks,
+                              linkedin: e.target.value,
+                            },
+                          })
+                        }
+                        placeholder="https://linkedin.com/company/gothon"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                      />
+                    </div>
+                    <p className="text-[11px] text-[#71717a]">
+                      {contactState.socialLinks.linkedin?.trim() ? (
+                        <span className="text-emerald-400">✓ Active link</span>
+                      ) : (
+                        <span>Leave empty to hide</span>
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* SECTION 4: Live Interactive Preview */}
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#08090d] border border-white/[0.06] space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#a1a1aa]">
+                    <Sparkles className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                    <span>Live Public Footer Preview</span>
+                  </div>
+                  <span className="text-[11px] text-[#71717a] font-mono">
+                    Real-time visual reflection
+                  </span>
+                </div>
+
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#0e0f15] border border-white/[0.08] max-w-lg">
+                  <h4 className="text-xs uppercase tracking-[0.2em] font-mono text-[#71717a] font-semibold mb-4">
+                    Contact
+                  </h4>
+
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-[#a1a1aa]">
+                    {/* Email */}
+                    <li className="flex items-center gap-2.5">
+                      <Mail className="w-3.5 h-3.5 text-[#7c5cfc] flex-shrink-0" />
+                      <span className="text-white font-medium">{contactState.email || 'None'}</span>
+                    </li>
+
+                    {/* Phone 1 */}
+                    {contactState.primaryPhone?.trim() ? (
+                      <li className="flex items-center gap-2.5">
+                        <Phone className="w-3.5 h-3.5 text-[#7c5cfc] flex-shrink-0" />
+                        <span className="text-[#e4e4e7]">{contactState.primaryPhone}</span>
+                      </li>
+                    ) : (
+                      <li className="flex items-center gap-2.5 text-[11px] text-[#52525b] italic">
+                        <Phone className="w-3.5 h-3.5 text-[#52525b] opacity-40 flex-shrink-0" />
+                        <span>Phone 1: Skipped (hidden from site)</span>
+                      </li>
+                    )}
+
+                    {/* Phone 2 */}
+                    {contactState.secondaryPhone?.trim() ? (
+                      <li className="flex items-center gap-2.5">
+                        <Phone className="w-3.5 h-3.5 text-[#7c5cfc] flex-shrink-0" />
+                        <span className="text-[#e4e4e7]">{contactState.secondaryPhone}</span>
+                      </li>
+                    ) : (
+                      <li className="flex items-center gap-2.5 text-[11px] text-[#52525b] italic">
+                        <Phone className="w-3.5 h-3.5 text-[#52525b] opacity-40 flex-shrink-0" />
+                        <span>Phone 2: Skipped (hidden from site)</span>
+                      </li>
+                    )}
+
+                    {/* Address */}
+                    {contactState.address?.trim() && (
+                      <li className="flex items-center gap-2.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#7c5cfc] flex-shrink-0" />
+                        <span>{contactState.address}</span>
+                      </li>
+                    )}
+                  </ul>
+
+                  {/* Connect Socials Preview */}
+                  <div className="mt-5 pt-4 border-t border-white/[0.06]">
+                    <h5 className="text-[10px] uppercase tracking-[0.2em] font-mono text-[#71717a] font-semibold mb-2.5">
+                      Connect
+                    </h5>
+                    <div className="flex flex-wrap gap-2">
+                      {contactState.socialLinks.instagram?.trim() && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[11px] text-[#a1a1aa]">
+                          Instagram
+                          <ArrowUpRight className="w-2.5 h-2.5 text-[#71717a]" />
+                        </span>
+                      )}
+                      {contactState.socialLinks.facebook?.trim() && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[11px] text-[#a1a1aa]">
+                          Facebook
+                          <ArrowUpRight className="w-2.5 h-2.5 text-[#71717a]" />
+                        </span>
+                      )}
+                      {contactState.socialLinks.linkedin?.trim() && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-[11px] text-[#a1a1aa]">
+                          LinkedIn
+                          <ArrowUpRight className="w-2.5 h-2.5 text-[#71717a]" />
+                        </span>
+                      )}
+                      {!contactState.socialLinks.instagram?.trim() &&
+                        !contactState.socialLinks.facebook?.trim() &&
+                        !contactState.socialLinks.linkedin?.trim() && (
+                          <span className="text-[11px] text-[#52525b] italic">
+                            No social channels active
+                          </span>
+                        )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Form Action Controls */}
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
+                <button
+                  type="button"
+                  onClick={handleResetContact}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] text-xs font-medium text-[#9b9cae] hover:text-white transition-all cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset to Studio Defaults</span>
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={savingContact}
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#7c5cfc] hover:bg-[#6b4bf2] text-white text-xs sm:text-sm font-semibold shadow-[0_4px_20px_-4px_rgba(124,92,252,0.5)] transition-all cursor-pointer disabled:opacity-50"
+                >
+                  {savingContact ? (
+                    <>
+                      <RefreshCw className="w-4 h-4 animate-spin" />
+                      <span>Saving Changes...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Check className="w-4 h-4" />
+                      <span>Save Contact Information</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
           </div>
         )}
 

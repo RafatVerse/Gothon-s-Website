@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { GothonLogo } from './GothonLogo';
+import { useContactInfo } from '../lib/contact';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,23 +24,8 @@ const NAV_LINKS = [
   { label: 'Contact', path: '/contact', action: 'contact' as const },
 ];
 
-// Curated Agency Social Presence (only rendered where authentic/valid)
-const SOCIAL_LINKS = [
-  {
-    name: 'Instagram',
-    href: 'https://instagram.com/gothon.agency',
-  },
-  {
-    name: 'LinkedIn',
-    href: 'https://linkedin.com/company/gothon',
-  },
-  {
-    name: 'Facebook',
-    href: 'https://facebook.com/gothon',
-  },
-];
-
 export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContact, onNavigateAdmin }) => {
+  const contactInfo = useContactInfo();
   const footerSurfaceRef = useRef<HTMLElement>(null);
   const brandColRef = useRef<HTMLDivElement>(null);
   const navColRef = useRef<HTMLDivElement>(null);
@@ -206,47 +192,81 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContac
                 Contact
               </h3>
               <ul className="space-y-3 sm:space-y-3.5 text-sm text-[#a1a1aa]">
-                <li className="flex items-start gap-2.5">
-                  <Mail className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
-                  <a
-                    href="mailto:contact@gothon.agency"
-                    className="hover:text-white transition-colors duration-200"
-                  >
-                    contact@gothon.agency
-                  </a>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Phone className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
-                  <span className="text-[#a1a1aa]">+880 1819-000000</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
-                  <span className="text-[#a1a1aa]">Dhaka, Bangladesh</span>
-                </li>
+                {contactInfo.email && (
+                  <li className="flex items-start gap-2.5">
+                    <Mail className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
+                    <a
+                      href={`mailto:${contactInfo.email}`}
+                      className="hover:text-white transition-colors duration-200"
+                    >
+                      {contactInfo.email}
+                    </a>
+                  </li>
+                )}
+                {contactInfo.primaryPhone && contactInfo.primaryPhone.trim() && (
+                  <li className="flex items-start gap-2.5">
+                    <Phone className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
+                    <a
+                      href={`tel:${contactInfo.primaryPhone.replace(/\s+/g, '')}`}
+                      className="hover:text-white transition-colors duration-200"
+                    >
+                      {contactInfo.primaryPhone}
+                    </a>
+                  </li>
+                )}
+                {contactInfo.secondaryPhone && contactInfo.secondaryPhone.trim() && (
+                  <li className="flex items-start gap-2.5">
+                    <Phone className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
+                    <a
+                      href={`tel:${contactInfo.secondaryPhone.replace(/\s+/g, '')}`}
+                      className="hover:text-white transition-colors duration-200"
+                    >
+                      {contactInfo.secondaryPhone}
+                    </a>
+                  </li>
+                )}
+                {contactInfo.address && contactInfo.address.trim() && (
+                  <li className="flex items-start gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
+                    <span className="text-[#a1a1aa]">{contactInfo.address}</span>
+                  </li>
+                )}
               </ul>
             </div>
 
             {/* Social Channels */}
-            <div className="mt-8 pt-6 border-t border-white/[0.05]">
-              <h3 className="text-xs uppercase tracking-[0.2em] font-mono text-[#71717a] font-semibold mb-3">
-                Connect
-              </h3>
-              <div className="flex flex-wrap gap-2.5">
-                {SOCIAL_LINKS.map((soc) => (
-                  <a
-                    key={soc.name}
-                    href={soc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.07] hover:border-[#7c5cfc]/40 text-xs text-[#a1a1aa] hover:text-white transition-all duration-200 group"
-                    aria-label={`Visit Gothon on ${soc.name}`}
-                  >
-                    <span>{soc.name}</span>
-                    <ArrowUpRight className="w-3 h-3 text-[#71717a] group-hover:text-[#7c5cfc] transition-colors" />
-                  </a>
-                ))}
-              </div>
-            </div>
+            {(() => {
+              const activeSocials = [
+                { name: 'Instagram', href: contactInfo.socialLinks?.instagram },
+                { name: 'LinkedIn', href: contactInfo.socialLinks?.linkedin },
+                { name: 'Facebook', href: contactInfo.socialLinks?.facebook },
+              ].filter((item) => Boolean(item.href && item.href.trim()));
+
+              if (activeSocials.length === 0) return null;
+
+              return (
+                <div className="mt-8 pt-6 border-t border-white/[0.05]">
+                  <h3 className="text-xs uppercase tracking-[0.2em] font-mono text-[#71717a] font-semibold mb-3">
+                    Connect
+                  </h3>
+                  <div className="flex flex-wrap gap-2.5">
+                    {activeSocials.map((soc) => (
+                      <a
+                        key={soc.name}
+                        href={soc.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.07] hover:border-[#7c5cfc]/40 text-xs text-[#a1a1aa] hover:text-white transition-all duration-200 group"
+                        aria-label={`Visit Gothon on ${soc.name}`}
+                      >
+                        <span>{soc.name}</span>
+                        <ArrowUpRight className="w-3 h-3 text-[#71717a] group-hover:text-[#7c5cfc] transition-colors" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </div>
 

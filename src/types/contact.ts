@@ -9,6 +9,31 @@ export interface InquirySubmission {
   created_at?: string;
 }
 
+export interface StudioContactInfo {
+  primaryPhone: string;
+  secondaryPhone: string;
+  email: string;
+  address: string;
+  socialLinks: {
+    instagram: string;
+    facebook: string;
+    linkedin: string;
+  };
+  updatedAt?: string;
+}
+
+export const DEFAULT_CONTACT_INFO: StudioContactInfo = {
+  primaryPhone: '+880 1819-000000',
+  secondaryPhone: '',
+  email: 'contact@gothon.agency',
+  address: 'Dhaka, Bangladesh',
+  socialLinks: {
+    instagram: 'https://instagram.com/gothon.agency',
+    facebook: 'https://facebook.com/gothon',
+    linkedin: 'https://linkedin.com/company/gothon',
+  },
+};
+
 export const GOTHON_SERVICES = [
   'Graphic Design',
   'Video Editing',

@@ -15,6 +15,7 @@ import { GOTHON_SERVICES } from '../types/contact';
 import { submitInquiry } from '../lib/supabase';
 import { Footer } from '../components/Footer';
 import { Navigation } from '../components/Navigation';
+import { useContactInfo } from '../lib/contact';
 
 interface ContactPageProps {
   onNavigateHome: () => void;
@@ -22,6 +23,8 @@ interface ContactPageProps {
 }
 
 export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpenAdmin }) => {
+  const contactInfo = useContactInfo();
+
   // Inquiry Form State
   const [formValues, setFormValues] = useState({
     name: '',
@@ -344,10 +347,10 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                   <p className="text-xs text-[#71717a] leading-relaxed">
                     Prefer direct email? You can also reach our leadership desk directly at{' '}
                     <a
-                      href="mailto:uo6214000@gmail.com"
+                      href={`mailto:${contactInfo.email}`}
                       className="text-[#9d84ff] hover:underline"
                     >
-                      uo6214000@gmail.com
+                      {contactInfo.email}
                     </a>
                   </p>
                 </div>

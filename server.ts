@@ -19,6 +19,7 @@ app.use(express.json());
 
 // Persistent SMTP Configuration file
 const CONFIG_FILE = path.join(process.cwd(), 'smtp-config.json');
+const CONTACT_FILE = path.join(process.cwd(), 'contact-config.json');
 
 interface SmtpSettings {
   smtpUser: string;
@@ -26,6 +27,62 @@ interface SmtpSettings {
   adminReceiver: string;
   updatedAt?: string;
 }
+
+interface ContactSettings {
+  primaryPhone: string;
+  secondaryPhone: string;
+  email: string;
+  address: string;
+  socialLinks: {
+    instagram: string;
+    facebook: string;
+    linkedin: string;
+  };
+  updatedAt?: string;
+}
+
+function loadContactSettings(): ContactSettings {
+  let settings: ContactSettings = {
+    primaryPhone: '+880 1819-000000',
+    secondaryPhone: '',
+    email: 'contact@gothon.agency',
+    address: 'Dhaka, Bangladesh',
+    socialLinks: {
+      instagram: 'https://instagram.com/gothon.agency',
+      facebook: 'https://facebook.com/gothon',
+      linkedin: 'https://linkedin.com/company/gothon',
+    },
+  };
+
+  try {
+    if (fs.existsSync(CONTACT_FILE)) {
+      const fileData = JSON.parse(fs.readFileSync(CONTACT_FILE, 'utf-8'));
+      settings = {
+        primaryPhone: fileData.primaryPhone ?? settings.primaryPhone,
+        secondaryPhone: fileData.secondaryPhone ?? settings.secondaryPhone,
+        email: fileData.email || settings.email,
+        address: fileData.address ?? settings.address,
+        socialLinks: {
+          instagram: fileData.socialLinks?.instagram ?? settings.socialLinks.instagram,
+          facebook: fileData.socialLinks?.facebook ?? settings.socialLinks.facebook,
+          linkedin: fileData.socialLinks?.linkedin ?? settings.socialLinks.linkedin,
+        },
+        updatedAt: fileData.updatedAt,
+      };
+    } else {
+      fs.writeFileSync(
+        CONTACT_FILE,
+        JSON.stringify({ ...settings, updatedAt: new Date().toISOString() }, null, 2)
+      );
+    }
+  } catch (err) {
+    console.warn('Notice: Could not access contact-config.json, using defaults:', err);
+  }
+
+  return settings;
+}
+
+let currentContact = loadContactSettings();
 
 function loadSmtpSettings(): SmtpSettings {
   let settings: SmtpSettings = {
@@ -136,6 +193,47 @@ app.post('/api/smtp-config', (req, res) => {
     return res.status(500).json({
       success: false,
       error: 'Failed to write configuration to persistent storage.',
+    });
+  }
+});
+
+// GET /api/contact-info: get current studio contact details
+app.get('/api/contact-info', (_req, res) => {
+  res.json({
+    success: true,
+    contact: currentContact,
+  });
+});
+
+// POST /api/contact-info: save studio contact details
+app.post('/api/contact-info', (req, res) => {
+  const { primaryPhone, secondaryPhone, email, address, socialLinks } = req.body;
+
+  currentContact = {
+    primaryPhone: typeof primaryPhone === 'string' ? primaryPhone.trim() : '',
+    secondaryPhone: typeof secondaryPhone === 'string' ? secondaryPhone.trim() : '',
+    email: typeof email === 'string' && email.trim() ? email.trim() : 'contact@gothon.agency',
+    address: typeof address === 'string' && address.trim() ? address.trim() : 'Dhaka, Bangladesh',
+    socialLinks: {
+      instagram: typeof socialLinks?.instagram === 'string' ? socialLinks.instagram.trim() : '',
+      facebook: typeof socialLinks?.facebook === 'string' ? socialLinks.facebook.trim() : '',
+      linkedin: typeof socialLinks?.linkedin === 'string' ? socialLinks.linkedin.trim() : '',
+    },
+    updatedAt: new Date().toISOString(),
+  };
+
+  try {
+    fs.writeFileSync(CONTACT_FILE, JSON.stringify(currentContact, null, 2));
+    return res.json({
+      success: true,
+      message: 'Contact details saved successfully.',
+      contact: currentContact,
+    });
+  } catch (err: any) {
+    console.error('Failed to write contact-config.json:', err);
+    return res.status(500).json({
+      success: false,
+      error: 'Failed to write contact details to disk.',
     });
   }
 });
