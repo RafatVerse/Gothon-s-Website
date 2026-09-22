@@ -11,12 +11,13 @@ export interface FooterProps {
   onNavigateHome?: () => void;
   onNavigateContact?: () => void;
   onNavigateAdmin?: () => void;
+  onNavigateAbout?: () => void;
 }
 
 // Navigation links matching the real site sections
 const NAV_LINKS = [
   { label: 'Home', href: '#main-content', path: '/' },
-  { label: 'About', href: '#about', path: '/' },
+  { label: 'About', path: '/about', action: 'about' as const },
   { label: 'Services', href: '#services', path: '/' },
   { label: 'Process', href: '#process', path: '/' },
   { label: 'Engagements', href: '#engagements', path: '/' },
@@ -24,7 +25,7 @@ const NAV_LINKS = [
   { label: 'Contact', path: '/contact', action: 'contact' as const },
 ];
 
-export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContact, onNavigateAdmin }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContact, onNavigateAdmin, onNavigateAbout }) => {
   const contactInfo = useContactInfo();
   const footerSurfaceRef = useRef<HTMLElement>(null);
   const brandColRef = useRef<HTMLDivElement>(null);
@@ -86,7 +87,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContac
 
   const handleNavClick = (
     e: React.MouseEvent,
-    link: { label: string; href?: string; path?: string; action?: 'contact' }
+    link: { label: string; href?: string; path?: string; action?: 'contact' | 'about' }
   ) => {
     if (link.action === 'contact' || link.label === 'Contact') {
       e.preventDefault();
@@ -94,6 +95,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigateHome, onNavigateContac
         onNavigateContact();
       } else {
         window.location.pathname = '/contact';
+      }
+      return;
+    }
+
+    if (link.action === 'about' || link.label === 'About') {
+      e.preventDefault();
+      if (window.location.pathname === '/about') {
+        scrollToTop();
+      } else if (onNavigateAbout) {
+        onNavigateAbout();
+      } else {
+        window.location.pathname = '/about';
       }
       return;
     }

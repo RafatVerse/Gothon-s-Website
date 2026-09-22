@@ -12,23 +12,27 @@ import { Footer } from './components/Footer';
 import { ProjectInquiryModal } from './components/ProjectInquiryModal';
 import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
+import { AboutPage } from './pages/AboutPage';
 import { Shield } from 'lucide-react';
 
 // Helper to safely resolve current route from pathname, hash, or query params
-function getEffectiveRoute(): 'admin' | 'contact' | 'home' {
+function getEffectiveRoute(): 'admin' | 'contact' | 'about' | 'home' {
   const pathname = (window.location.pathname || '').replace(/\/+$/, '').toLowerCase();
   const hash = (window.location.hash || '').toLowerCase();
   const search = (window.location.search || '').toLowerCase();
 
-  // 1. Direct pathname matches (e.g. /admin, /admin/, /contact)
+  // 1. Direct pathname matches (e.g. /admin, /admin/, /contact, /about)
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     return 'admin';
   }
   if (pathname === '/contact' || pathname.startsWith('/contact/')) {
     return 'contact';
   }
+  if (pathname === '/about' || pathname.startsWith('/about/')) {
+    return 'about';
+  }
 
-  // 2. Hash-based fallbacks (e.g. #admin, #/admin) - works on ANY static host without rewrites
+  // 2. Hash-based fallbacks (e.g. #admin, #contact, #/about)
   if (
     hash === '#admin' ||
     hash === '#/admin' ||
@@ -45,13 +49,23 @@ function getEffectiveRoute(): 'admin' | 'contact' | 'home' {
   ) {
     return 'contact';
   }
+  if (
+    hash === '#/about' ||
+    hash === '#about-page' ||
+    hash.startsWith('#/about')
+  ) {
+    return 'about';
+  }
 
-  // 3. Query param fallbacks (e.g. ?admin, ?page=admin)
+  // 3. Query param fallbacks (e.g. ?admin, ?contact, ?about, ?page=about)
   if (search.includes('admin') || search.includes('page=admin')) {
     return 'admin';
   }
   if (search.includes('contact') || search.includes('page=contact')) {
     return 'contact';
+  }
+  if (search.includes('about') || search.includes('page=about')) {
+    return 'about';
   }
 
   return 'home';
@@ -59,7 +73,7 @@ function getEffectiveRoute(): 'admin' | 'contact' | 'home' {
 
 export default function App() {
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
-  const [currentRoute, setCurrentRoute] = useState<'admin' | 'contact' | 'home'>(() => {
+  const [currentRoute, setCurrentRoute] = useState<'admin' | 'contact' | 'about' | 'home'>(() => {
     return getEffectiveRoute();
   });
 
@@ -107,6 +121,25 @@ export default function App() {
       <ContactPage
         onNavigateHome={() => navigateTo('/')}
         onOpenAdmin={() => navigateTo('/admin')}
+        onNavigateAbout={() => navigateTo('/about')}
+      />
+    );
+  }
+
+  // If path is /about, render dedicated About Page
+  if (currentRoute === 'about') {
+    return (
+      <AboutPage
+        onNavigateHome={() => navigateTo('/')}
+        onNavigateContact={() => navigateTo('/contact')}
+        onNavigateAdmin={() => navigateTo('/admin')}
+        onExploreServices={() => {
+          navigateTo('/');
+          setTimeout(() => {
+            const el = document.getElementById('services');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }, 150);
+        }}
       />
     );
   }
@@ -118,6 +151,7 @@ export default function App() {
         onContactClick={() => navigateTo('/contact')}
         onNavigateContact={() => navigateTo('/contact')}
         onNavigateHome={() => navigateTo('/')}
+        onNavigateAbout={() => navigateTo('/about')}
       />
 
       {/* Main Experience: Storytelling Hero pinned with scroll progress */}
@@ -125,7 +159,7 @@ export default function App() {
         <HeroSection />
 
         {/* Seamless Hero -> About Transition */}
-        <AboutSection />
+        <AboutSection onNavigateAbout={() => navigateTo('/about')} />
 
         {/* Editorial Kinetic Services */}
         <ServicesSection />
@@ -150,6 +184,7 @@ export default function App() {
           onNavigateHome={() => navigateTo('/')}
           onNavigateContact={() => navigateTo('/contact')}
           onNavigateAdmin={() => navigateTo('/admin')}
+          onNavigateAbout={() => navigateTo('/about')}
         />
       </main>
 

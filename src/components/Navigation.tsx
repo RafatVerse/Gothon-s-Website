@@ -4,12 +4,14 @@ interface NavigationProps {
   onContactClick?: () => void;
   onNavigateHome?: () => void;
   onNavigateContact?: () => void;
+  onNavigateAbout?: () => void;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({
   onContactClick,
   onNavigateHome,
   onNavigateContact,
+  onNavigateAbout,
 }) => {
   const [scrolled, setScrolled] = useState(false);
 
@@ -20,6 +22,15 @@ export const Navigation: React.FC<NavigationProps> = ({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleAboutClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (onNavigateAbout) {
+      onNavigateAbout();
+    } else {
+      scrollToAbout(e);
+    }
+  };
 
   const scrollToAbout = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -80,9 +91,9 @@ export const Navigation: React.FC<NavigationProps> = ({
         <nav className="flex items-center space-x-6 sm:space-x-8 text-sm">
           <a
             id="nav-about-link"
-            href="#about"
-            onClick={scrollToAbout}
-            className="text-[#9496a4] hover:text-[#f5f5f7] transition-colors duration-200 tracking-wide text-xs uppercase"
+            href="/about"
+            onClick={handleAboutClick}
+            className="text-[#9496a4] hover:text-[#f5f5f7] transition-colors duration-200 tracking-wide text-xs uppercase cursor-pointer"
           >
             About
           </a>

@@ -5,7 +5,11 @@ import { AboutVisual } from '../components/AboutVisual';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const AboutSection: React.FC = () => {
+interface AboutSectionProps {
+  onNavigateAbout?: () => void;
+}
+
+export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateAbout }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
   const headingLine1Ref = useRef<HTMLSpanElement>(null);
@@ -144,6 +148,12 @@ export const AboutSection: React.FC = () => {
               ref={ctaRef}
               href="/about"
               id="about-cta-link"
+              onClick={(e) => {
+                if (onNavigateAbout) {
+                  e.preventDefault();
+                  onNavigateAbout();
+                }
+              }}
               className="group inline-flex items-center gap-3 text-sm sm:text-base font-semibold tracking-wide text-[#f5f5f7] hover:text-[#7c5cfc] transition-colors duration-300 w-fit cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] py-2"
               aria-label="Discover Gothon and learn more about our strategic approach"
             >

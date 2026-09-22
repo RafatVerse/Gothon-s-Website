@@ -20,9 +20,10 @@ import { useContactInfo } from '../lib/contact';
 interface ContactPageProps {
   onNavigateHome: () => void;
   onOpenAdmin?: () => void;
+  onNavigateAbout?: () => void;
 }
 
-export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpenAdmin }) => {
+export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpenAdmin, onNavigateAbout }) => {
   const contactInfo = useContactInfo();
 
   // Inquiry Form State
@@ -193,6 +194,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
       <Navigation
         onContactClick={() => window.scrollTo({ top: 400, behavior: 'smooth' })}
         onNavigateHome={onNavigateHome}
+        onNavigateAbout={onNavigateAbout}
       />
 
       <main id="main-content" className="relative w-full pt-32 sm:pt-36 md:pt-40 pb-20 sm:pb-28">
@@ -582,6 +584,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
         onNavigateHome={onNavigateHome}
         onNavigateContact={() => window.scrollTo({ top: 400, behavior: 'smooth' })}
         onNavigateAdmin={onOpenAdmin}
+        onNavigateAbout={onNavigateAbout}
       />
 
       {/* Admin Quick Access */}
