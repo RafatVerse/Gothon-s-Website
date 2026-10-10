@@ -8,6 +8,7 @@ import {
   Loader2,
   AlertCircle,
   Mail,
+  Phone,
   Building2,
   Clock,
 } from 'lucide-react';
@@ -16,6 +17,7 @@ import { submitInquiry } from '../lib/supabase';
 import { Footer } from '../components/Footer';
 import { Navigation } from '../components/Navigation';
 import { useContactInfo } from '../lib/contact';
+import { ENABLE_INQUIRY_SUBMISSION } from '../lib/features';
 
 interface ContactPageProps {
   onNavigateHome: () => void;
@@ -43,6 +45,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [inDevelopmentNotice, setInDevelopmentNotice] = useState<string | null>(null);
 
   // Animation Refs
   const pageContainerRef = useRef<HTMLDivElement>(null);
@@ -159,8 +162,21 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+    setInDevelopmentNotice(null);
 
     if (!validateForm()) return;
+
+    // Code-controlled capability check: Client budget constraint mode
+    if (!ENABLE_INQUIRY_SUBMISSION) {
+      setIsSubmitting(true);
+      setTimeout(() => {
+        setIsSubmitting(false);
+        setInDevelopmentNotice(
+          'This feature is currently in development. Our automated inquiry pipeline is temporarily paused. Please reach out to our team directly via email or phone.'
+        );
+      }, 400);
+      return;
+    }
 
     setIsSubmitting(true);
 
@@ -408,6 +424,45 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 ) : (
                   /* Inquiry Form */
                   <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                    {/* In Development Banner */}
+                    {inDevelopmentNotice && (
+                      <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm flex items-start gap-3.5 shadow-xl shadow-amber-950/20 animate-fadeIn">
+                        <Clock className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
+                        <div className="space-y-2 flex-1">
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold text-amber-300 text-sm sm:text-base">
+                              Feature In Development
+                            </span>
+                            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                              Notice
+                            </span>
+                          </div>
+                          <p className="text-amber-200/90 leading-relaxed text-xs sm:text-sm">
+                            {inDevelopmentNotice}
+                          </p>
+                          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-medium border-t border-amber-500/20">
+                            <span className="text-[#a1a1aa]">Direct Contact:</span>
+                            <a
+                              href={`mailto:${contactInfo.email}`}
+                              className="text-white hover:text-[#7c5cfc] underline underline-offset-2 transition-colors inline-flex items-center gap-1.5"
+                            >
+                              <Mail className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                              <span>{contactInfo.email}</span>
+                            </a>
+                            {contactInfo.primaryPhone && (
+                              <a
+                                href={`tel:${contactInfo.primaryPhone.replace(/\s+/g, '')}`}
+                                className="text-white hover:text-[#7c5cfc] underline underline-offset-2 transition-colors inline-flex items-center gap-1.5"
+                              >
+                                <Phone className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                                <span>{contactInfo.primaryPhone}</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Error Banner if submission fails */}
                     {errorMessage && (
                       <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs sm:text-sm flex items-start gap-2.5">
@@ -551,7 +606,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                     </div>
 
                     {/* Submit Button */}
-                    <div className="pt-2">
+                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
                       <button
                         id="inquiry-submit-btn"
                         type="submit"
@@ -561,7 +616,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                         {isSubmitting ? (
                           <>
                             <Loader2 className="w-4 h-4 animate-spin text-white" />
-                            <span>Submitting Inquiry...</span>
+                            <span>Processing...</span>
                           </>
                         ) : (
                           <>
@@ -570,6 +625,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                           </>
                         )}
                       </button>
+
+                      {!ENABLE_INQUIRY_SUBMISSION && (
+                        <div className="inline-flex items-center gap-2 text-xs text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-3 py-2 rounded-xl">
+                          <Clock className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+                          <span>Online submission currently in development</span>
+                        </div>
+                      )}
                     </div>
                   </form>
                 )}

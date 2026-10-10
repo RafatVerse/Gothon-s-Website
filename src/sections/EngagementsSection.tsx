@@ -2,34 +2,24 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
-import { EngagementCard, EngagementData } from '../components/engagements/EngagementCard';
+import { EngagementCard } from '../components/engagements/EngagementCard';
+import {
+  ENGAGEMENTS_DATA,
+  EngagementBillingMode,
+} from '../data/engagementsData';
+
+export { ENGAGEMENTS_DATA };
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const ENGAGEMENTS_DATA: EngagementData[] = [
-  {
-    number: '01',
-    name: 'STARTER',
-    positioning: 'For businesses beginning their digital journey.',
-  },
-  {
-    number: '02',
-    name: 'GROWTH',
-    positioning: 'For businesses ready to scale.',
-  },
-  {
-    number: '03',
-    name: 'ENTERPRISE',
-    positioning: 'For comprehensive digital growth solutions.',
-  },
-];
-
 interface EngagementsSectionProps {
   onExploreEngagement?: (tier: string) => void;
+  onSeeMoreServices?: (tier: string) => void;
 }
 
 export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
   onExploreEngagement,
+  onSeeMoreServices,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -37,7 +27,11 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
   const cardsContainerRef = useRef<HTMLDivElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
 
-  const [activeMobileIndex, setActiveMobileIndex] = useState(1); // Default to GROWTH (index 1) on mobile
+  // Subtle One-time / Monthly frequency control
+  const [billingMode, setBillingMode] = useState<EngagementBillingMode>('one-time');
+
+  // Track active centered card in mobile horizontal snap carousel (default to START-UP index 1)
+  const [activeMobileIndex, setActiveMobileIndex] = useState(1);
 
   // GSAP Entrance Animation
   useEffect(() => {
@@ -126,28 +120,70 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
       className="relative w-full bg-[#08080a] text-[#f5f5f7] py-24 sm:py-28 md:py-32 lg:py-36 px-6 sm:px-10 lg:px-16 border-t border-white/[0.05] overflow-hidden"
     >
       <div className="relative max-w-7xl mx-auto flex flex-col">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16 md:mb-20">
-          <div className="flex items-center gap-3 text-xs tracking-widest uppercase font-mono text-[#7c5cfc] mb-3 sm:mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc]" />
-            <span>Engagement Models</span>
+        {/* Section Header & Restrained One-time / Monthly Control */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 md:mb-20">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-body font-semibold text-[#7c5cfc] mb-3 sm:mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc]" />
+              <span>Engagement Models</span>
+            </div>
+
+            <h2
+              ref={headingRef}
+              id="engagements-heading"
+              className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-[-0.03em] leading-[1.08] text-[#f5f5f7]"
+            >
+              Engagements Built Around Your Stage.
+            </h2>
+
+            <p
+              ref={supportingRef}
+              id="engagements-supporting-text"
+              className="mt-3.5 sm:mt-5 text-sm sm:text-base md:text-lg text-[#9496a4] font-normal leading-relaxed max-w-2xl"
+            >
+              Flexible ways to work with Gothon, shaped around where your business is today and where you want to go next.
+            </p>
           </div>
 
-          <h2
-            ref={headingRef}
-            id="engagements-heading"
-            className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-[-0.03em] leading-[1.08] text-[#f5f5f7]"
-          >
-            Engagements Built Around Your Stage.
-          </h2>
-
-          <p
-            ref={supportingRef}
-            id="engagements-supporting-text"
-            className="mt-3.5 sm:mt-5 text-sm sm:text-base md:text-lg text-[#9496a4] font-normal leading-relaxed max-w-2xl"
-          >
-            Flexible ways to work with Gothon, shaped around where your business is today and where you want to go next.
-          </p>
+          {/* Restrained One-time | Monthly Editorial Switch */}
+          <div className="flex items-center self-start md:self-end pt-2 md:pt-0">
+            <div
+              role="radiogroup"
+              aria-label="Select engagement billing cadence"
+              className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.08]"
+            >
+              <button
+                type="button"
+                role="radio"
+                aria-checked={billingMode === 'one-time'}
+                onClick={() => setBillingMode('one-time')}
+                className={`text-xs font-body tracking-[0.18em] uppercase transition-colors duration-200 cursor-pointer ${
+                  billingMode === 'one-time'
+                    ? 'text-white font-bold'
+                    : 'text-[#71717a] font-medium hover:text-[#a1a1aa]'
+                }`}
+              >
+                ONE-TIME
+              </button>
+              <span className="text-white/20 select-none text-xs">|</span>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={billingMode === 'monthly'}
+                onClick={() => setBillingMode('monthly')}
+                className={`text-xs font-body tracking-[0.18em] uppercase transition-colors duration-200 cursor-pointer flex items-center gap-1.5 ${
+                  billingMode === 'monthly'
+                    ? 'text-white font-bold'
+                    : 'text-[#71717a] font-medium hover:text-[#a1a1aa]'
+                }`}
+              >
+                <span>MONTHLY</span>
+                <span className="text-[11px] text-[#9d84ff] font-body font-semibold tracking-normal normal-case">
+                  (10% off)
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* Desktop Layout: 3 Horizontal Panels Grid (>= lg) */}
@@ -160,7 +196,9 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
             <EngagementCard
               key={item.number}
               data={item}
+              billingMode={billingMode}
               onExplore={onExploreEngagement}
+              onSeeMoreServices={onSeeMoreServices}
             />
           ))}
         </div>
@@ -180,16 +218,18 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
             {ENGAGEMENTS_DATA.map((item, index) => (
               <div
                 key={item.number}
-                className="w-[82vw] sm:w-[65vw] max-w-[360px] flex-shrink-0 snap-center transition-all duration-300"
+                className="w-[84vw] sm:w-[65vw] max-w-[380px] flex-shrink-0 snap-center transition-all duration-300"
               >
                 <EngagementCard
                   data={item}
+                  billingMode={billingMode}
                   isActive={activeMobileIndex === index}
                   onExplore={onExploreEngagement}
+                  onSeeMoreServices={onSeeMoreServices}
                   className={
                     activeMobileIndex === index
                       ? 'scale-100 opacity-100'
-                      : 'scale-[0.98] opacity-75'
+                      : 'scale-[0.98] opacity-80'
                   }
                 />
               </div>

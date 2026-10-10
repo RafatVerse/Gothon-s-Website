@@ -391,35 +391,50 @@ export async function saveContactInfo(
   };
 }
 
-/**
- * Reactive React hook that listens to contact info updates across Supabase and tabs.
- */
-export function useContactInfo(): StudioContactInfo {
-  const [contact, setContact] = useState<StudioContactInfo>(getStoredContactInfo);
+// =========================================================================
+// Real-time Supabase Subscription & State Sharing Manager
+// =========================================================================
+let sharedContactInfo: StudioContactInfo = getStoredContactInfo();
+const subscribers = new Set<(info: StudioContactInfo) => void>();
+let activeChannels: {
+  siteSettings: any;
+  auth: any;
+} | null = null;
+let teardownTimer: any = null;
+let isInitialFetchDone = false;
 
-  useEffect(() => {
-    let isMounted = true;
+function broadcastUpdate(newInfo: StudioContactInfo) {
+  sharedContactInfo = newInfo;
+  try {
+    localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(newInfo));
+  } catch {}
+  subscribers.forEach((cb) => {
+    try {
+      cb(newInfo);
+    } catch (err) {
+      console.warn('Subscriber update callback error:', err);
+    }
+  });
+}
 
-    // Fetch latest persisted data directly from Supabase
-    fetchContactInfo().then((latest) => {
-      if (isMounted) {
-        setContact(latest);
-      }
-    });
+// Global browser window listener for custom update events (e.g. from admin panel)
+if (typeof window !== 'undefined') {
+  window.addEventListener(UPDATE_EVENT_NAME, (e: Event) => {
+    const customEvent = e as CustomEvent<StudioContactInfo>;
+    if (customEvent.detail) {
+      broadcastUpdate(customEvent.detail);
+    }
+  });
+}
 
-    // Listen to real-time custom events (from admin save on same browser)
-    const handleUpdate = (e: Event) => {
-      const customEvent = e as CustomEvent<StudioContactInfo>;
-      if (customEvent.detail && isMounted) {
-        setContact(customEvent.detail);
-      }
-    };
+function setupRealtimeChannels() {
+  if (activeChannels) return;
 
-    window.addEventListener(UPDATE_EVENT_NAME, handleUpdate);
+  const channelSuffix = Math.random().toString(36).substring(2, 9);
 
-    // Subscribe to Supabase real-time changes on site_settings table
+  try {
     const siteSettingsChannel = supabase
-      .channel('site_settings_contact_changes')
+      .channel(`site_settings_contact_${channelSuffix}`)
       .on(
         'postgres_changes',
         {
@@ -429,11 +444,12 @@ export function useContactInfo(): StudioContactInfo {
           filter: 'key=eq.contact_info',
         },
         (payload: any) => {
-          if (payload?.new?.value && isMounted) {
+          if (payload?.new?.value) {
             try {
-              const updated = typeof payload.new.value === 'string'
-                ? JSON.parse(payload.new.value)
-                : payload.new.value;
+              const updated =
+                typeof payload.new.value === 'string'
+                  ? JSON.parse(payload.new.value)
+                  : payload.new.value;
               const sanitized: StudioContactInfo = {
                 primaryPhone: updated.primaryPhone ?? '',
                 secondaryPhone: updated.secondaryPhone ?? '',
@@ -446,10 +462,7 @@ export function useContactInfo(): StudioContactInfo {
                 },
                 updatedAt: payload.new.updated_at,
               };
-              setContact(sanitized);
-              try {
-                localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(sanitized));
-              } catch {}
+              broadcastUpdate(sanitized);
             } catch (err) {
               console.warn('Realtime site_settings contact parse error:', err);
             }
@@ -458,9 +471,8 @@ export function useContactInfo(): StudioContactInfo {
       )
       .subscribe();
 
-    // Also subscribe to fallback changes on admin_auth_config table
     const authChannel = supabase
-      .channel('contact_info_changes')
+      .channel(`contact_info_auth_${channelSuffix}`)
       .on(
         'postgres_changes',
         {
@@ -470,7 +482,7 @@ export function useContactInfo(): StudioContactInfo {
           filter: 'id=eq.contact_info',
         },
         (payload: any) => {
-          if (payload?.new?.totp_secret && isMounted) {
+          if (payload?.new?.totp_secret) {
             try {
               const updated = JSON.parse(payload.new.totp_secret);
               if (updated && (updated.email || updated.socialLinks || updated.primaryPhone)) {
@@ -486,10 +498,7 @@ export function useContactInfo(): StudioContactInfo {
                   },
                   updatedAt: payload.new.updated_at,
                 };
-                setContact(sanitized);
-                try {
-                  localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(sanitized));
-                } catch {}
+                broadcastUpdate(sanitized);
               }
             } catch (err) {
               console.warn('Realtime contact parse error:', err);
@@ -499,12 +508,77 @@ export function useContactInfo(): StudioContactInfo {
       )
       .subscribe();
 
-    return () => {
-      isMounted = false;
-      window.removeEventListener(UPDATE_EVENT_NAME, handleUpdate);
-      supabase.removeChannel(siteSettingsChannel);
-      supabase.removeChannel(authChannel);
+    activeChannels = {
+      siteSettings: siteSettingsChannel,
+      auth: authChannel,
     };
+  } catch (err) {
+    console.warn('Error establishing Supabase realtime channels:', err);
+  }
+}
+
+function teardownRealtimeChannels() {
+  if (!activeChannels) return;
+  const channels = activeChannels;
+  activeChannels = null;
+  try {
+    if (channels.siteSettings) {
+      supabase.removeChannel(channels.siteSettings);
+    }
+    if (channels.auth) {
+      supabase.removeChannel(channels.auth);
+    }
+  } catch (err) {
+    console.warn('Error removing Supabase realtime channels:', err);
+  }
+}
+
+function subscribeContactInfo(cb: (info: StudioContactInfo) => void): () => void {
+  if (teardownTimer) {
+    clearTimeout(teardownTimer);
+    teardownTimer = null;
+  }
+
+  subscribers.add(cb);
+
+  if (subscribers.size === 1) {
+    setupRealtimeChannels();
+  }
+
+  return () => {
+    subscribers.delete(cb);
+    if (subscribers.size === 0) {
+      teardownTimer = setTimeout(() => {
+        if (subscribers.size === 0) {
+          teardownRealtimeChannels();
+        }
+        teardownTimer = null;
+      }, 1000);
+    }
+  };
+}
+
+/**
+ * Reactive React hook that listens to contact info updates across Supabase and tabs.
+ * Single channel manager prevents duplicate subscriptions and React StrictMode errors.
+ */
+export function useContactInfo(): StudioContactInfo {
+  const [contact, setContact] = useState<StudioContactInfo>(() => sharedContactInfo);
+
+  useEffect(() => {
+    // Sync latest from Supabase if not yet done or on mount
+    if (!isInitialFetchDone) {
+      isInitialFetchDone = true;
+      fetchContactInfo().then((latest) => {
+        broadcastUpdate(latest);
+      });
+    }
+
+    const unsubscribe = subscribeContactInfo((latest) => {
+      setContact(latest);
+    });
+
+    return unsubscribe;
   }, []);
 
   return contact;

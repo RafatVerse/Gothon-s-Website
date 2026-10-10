@@ -1,27 +1,38 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { EngagementVisual } from './EngagementVisual';
+import {
+  EngagementData,
+  EngagementBillingMode,
+  calculateEngagementPrice,
+} from '../../data/engagementsData';
 
-export interface EngagementData {
-  number: '01' | '02' | '03';
-  name: 'STARTER' | 'GROWTH' | 'ENTERPRISE';
-  positioning: string;
-}
+export type { EngagementData };
 
 interface EngagementCardProps {
   data: EngagementData;
+  billingMode?: EngagementBillingMode;
   isActive?: boolean;
   onExplore?: (tier: string) => void;
+  onSeeMoreServices?: (tier: string) => void;
   className?: string;
 }
 
 export const EngagementCard: React.FC<EngagementCardProps> = ({
   data,
+  billingMode = 'one-time',
   isActive = false,
   onExplore,
+  onSeeMoreServices,
   className = '',
 }) => {
-  const isGrowth = data.name === 'GROWTH';
+  const isStartUp = data.name === 'START-UP';
+  const isBusiness = data.name === 'BUSINESS';
+  const isBasic = data.name === 'BASIC';
+
+  const activeBillingMode: EngagementBillingMode =
+    billingMode === 'monthly' ? 'monthly' : 'one-time';
+  const displayedPrice = calculateEngagementPrice(data.oneTimeBasePrice, activeBillingMode);
 
   const handleClick = () => {
     onExplore?.(data.name);
@@ -34,6 +45,15 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
     }
   };
 
+  const handleSeeMore = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onSeeMoreServices) {
+      onSeeMoreServices(data.name);
+    } else {
+      onExplore?.(data.name);
+    }
+  };
+
   return (
     <div
       role="button"
@@ -41,34 +61,33 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       aria-label={`Explore ${data.name} engagement`}
-      className={`group relative flex flex-col justify-between p-7 sm:p-8 md:p-10 rounded-2xl transition-all duration-500 cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] ${
-        isGrowth
-          ? 'bg-gradient-to-b from-[#241f3f]/90 via-[#1c1832]/85 to-[#131122]/90 backdrop-blur-xl border border-[#7c5cfc]/45 hover:border-[#9d84ff]/75 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8),inset_0_1px_1px_0_rgba(255,255,255,0.22)]'
-          : 'bg-gradient-to-b from-[#181a26] via-[#141620] to-[#0f1118] border border-white/[0.16] hover:border-white/[0.32] shadow-[0_16px_45px_-15px_rgba(0,0,0,0.7)] hover:shadow-[0_24px_55px_-12px_rgba(0,0,0,0.85)]'
+      className={`group relative flex flex-col justify-between p-7 sm:p-8 rounded-2xl transition-all duration-500 cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] ${
+        isStartUp
+          ? 'bg-gradient-to-b from-[#1b1730]/90 via-[#131122]/85 to-[#0e0c18]/90 backdrop-blur-xl border border-[#7c5cfc]/45 hover:border-[#9d84ff]/75 shadow-[0_20px_50px_-20px_rgba(124,92,252,0.22)]'
+          : isBusiness
+          ? 'bg-gradient-to-b from-[#141624]/90 via-[#10121c]/85 to-[#0b0c14]/90 backdrop-blur-xl border border-white/[0.14] hover:border-white/[0.3] shadow-[0_16px_45px_-15px_rgba(0,0,0,0.7)] hover:shadow-[0_24px_55px_-12px_rgba(0,0,0,0.85)]'
+          : 'bg-gradient-to-b from-[#11131c]/90 via-[#0e1017]/85 to-[#090a10]/90 backdrop-blur-xl border border-white/[0.1] hover:border-white/[0.25] shadow-[0_16px_45px_-15px_rgba(0,0,0,0.6)]'
       } hover:-translate-y-1.5 ${
         isActive
           ? 'opacity-100 scale-100 border-[#9d84ff]/60'
-          : 'opacity-85 sm:opacity-100'
+          : 'opacity-90 sm:opacity-100'
       } ${className}`}
     >
-      {/* Internal accent luminescence and glass reflection for Growth card (strictly contained inside the card) */}
-      {isGrowth && (
+      {/* Contained top specular highlight reflecting the tier's architectural depth */}
+      {isStartUp ? (
         <>
           <div
-            className="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 bg-[#7c5cfc]/20 rounded-full blur-3xl pointer-events-none"
+            className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#7c5cfc]/15 rounded-full blur-3xl pointer-events-none"
             aria-hidden="true"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-b from-white/[0.06] via-transparent to-black/20 pointer-events-none rounded-2xl"
+            className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#c4b5fd]/80 to-transparent pointer-events-none"
             aria-hidden="true"
           />
         </>
-      )}
-
-      {/* Top edge specular highlight for crisp glass separation */}
-      {isGrowth ? (
+      ) : isBusiness ? (
         <div
-          className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#c4b5fd]/80 to-transparent pointer-events-none"
+          className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#818cf8]/50 to-transparent pointer-events-none"
           aria-hidden="true"
         />
       ) : (
@@ -78,32 +97,112 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
         />
       )}
 
-      {/* Card Header: Stage Number (clean, no duplicate stage label) */}
-      <div className="w-full flex items-center justify-start">
-        <span className="font-mono text-xs sm:text-sm tracking-widest text-[#9da0b0] group-hover:text-[#a48aff] transition-colors duration-300">
-          {data.number}
-        </span>
-      </div>
+      {/* ─────────────────────────────────────────────────────────────
+          TOP BLOCK: Plan Number, Stage Label, Plan Name, Positioning
+          ───────────────────────────────────────────────────────────── */}
+      <div className="w-full flex flex-col">
+        {/* Plan Number & Category Identifier */}
+        <div className="flex items-center justify-between w-full mb-3">
+          <span className="font-display text-sm sm:text-base font-bold tracking-wider text-[#9d84ff] group-hover:text-white transition-colors duration-300">
+            {data.number}
+          </span>
+          <span className="text-[10px] font-body tracking-[0.2em] uppercase font-semibold text-[#71717a] group-hover:text-[#a1a1aa] transition-colors">
+            {isBasic ? 'FOUNDATION' : isStartUp ? 'GROWTH' : 'FULL SCALE'}
+          </span>
+        </div>
 
-      {/* Abstract Architectural Progression Artwork */}
-      <EngagementVisual stage={data.number} isActive={isActive} />
-
-      {/* Card Body: Name, Positioning & Minimal Text CTA */}
-      <div className="w-full flex flex-col justify-end mt-4 sm:mt-6">
+        {/* Plan Name */}
         <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-[#f5f5f7] group-hover:text-white transition-colors duration-300">
           {data.name}
         </h3>
 
-        <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-[#a5a8ba] group-hover:text-[#e4e5ee] font-normal leading-relaxed min-h-[2.75rem] transition-colors duration-300">
+        {/* Short Positioning Copy */}
+        <p className="mt-2 text-xs sm:text-sm text-[#9da0b0] group-hover:text-[#e4e5ee] font-body font-normal leading-relaxed min-h-[2.5rem] transition-colors duration-300">
           {data.positioning}
         </p>
+      </div>
 
-        {/* Subtle divider & Text-Based CTA */}
-        <div className="mt-6 sm:mt-8 pt-4 border-t border-white/[0.1] flex items-center justify-between text-xs sm:text-sm font-medium text-[#f5f5f7] group-hover:text-white transition-colors duration-300">
-          <span className="tracking-wide text-xs sm:text-sm text-[#d8dae5] group-hover:text-white transition-colors duration-300">
+      {/* ─────────────────────────────────────────────────────────────
+          ABSTRACT ARCHITECTURAL ARTWORK (Visual Progression)
+          ───────────────────────────────────────────────────────────── */}
+      <EngagementVisual stage={data.number} isActive={isActive} />
+
+      {/* ─────────────────────────────────────────────────────────────
+          COMPACT SERVICE PREVIEW
+          ───────────────────────────────────────────────────────────── */}
+      <div className="w-full mt-2 pt-4 border-t border-white/[0.07] flex flex-col">
+        <div className="flex items-center justify-between text-[11px] font-body uppercase tracking-[0.16em] font-medium text-[#71717a] mb-2.5">
+          <span>Curated preview</span>
+          <span className="text-[10px] tracking-[0.12em] text-[#52525b]">
+            {activeBillingMode === 'monthly' ? 'monthly' : 'one-time'}
+          </span>
+        </div>
+
+        {/* Small representative list of services with compact frequency */}
+        <ul className="space-y-1.5 w-full">
+          {data.services.map((service, index) => (
+            <li
+              key={index}
+              className="flex items-center justify-between text-xs text-[#c4c6d4] group-hover:text-[#f0f1f8] transition-colors duration-200 py-0.5"
+            >
+              <span className="truncate pr-2 font-body font-normal">{service.name}</span>
+              <span className="font-body text-xs text-[#71717a] group-hover:text-[#a1a1aa] whitespace-nowrap transition-colors">
+                {activeBillingMode === 'monthly'
+                  ? service.monthlyQty || '× / month'
+                  : service.oneTimeQty || '1×'}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        {/* Subtle "See more services →" link */}
+        <div className="mt-3.5 pt-2 flex items-center justify-start">
+          <button
+            type="button"
+            onClick={handleSeeMore}
+            className="inline-flex items-center gap-1.5 text-xs font-body tracking-wider uppercase font-semibold text-[#9d84ff] hover:text-[#c4b5fd] transition-colors duration-200 cursor-pointer group/link focus:outline-none"
+          >
+            <span>See more services</span>
+            <span className="group-hover/link:translate-x-1 transition-transform duration-200" aria-hidden="true">
+              →
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* ─────────────────────────────────────────────────────────────
+          PRICE & CTA SECTION (Approximate Reference, NOT a Checkout)
+          ───────────────────────────────────────────────────────────── */}
+      <div className="w-full mt-5 pt-4 border-t border-white/[0.08] flex flex-col gap-4">
+        {/* Approximate Price Indicator */}
+        <div className="flex items-baseline justify-between w-full">
+          <div className="flex items-baseline gap-2">
+            <span className="text-xs uppercase tracking-[0.18em] text-[#8b8e9e] font-body font-medium">
+              From
+            </span>
+            <span className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight transition-all duration-300">
+              ${displayedPrice}
+            </span>
+            <span className="text-xs text-[#71717a] font-body font-normal">
+              {activeBillingMode === 'monthly' ? '/ mo (approx.)' : '(approx.)'}
+            </span>
+          </div>
+
+          {activeBillingMode === 'monthly' && (
+            <span className="text-[11px] font-body font-semibold tracking-wide text-[#a48aff] bg-[#7c5cfc]/15 px-2.5 py-0.5 rounded-full border border-[#7c5cfc]/30">
+              10% off
+            </span>
+          )}
+        </div>
+
+        {/* Clear CTA Button */}
+        <div className="w-full pt-1 flex items-center justify-between text-xs sm:text-sm font-medium text-[#f5f5f7] group-hover:text-white transition-colors duration-300">
+          <span className="tracking-wider text-xs sm:text-sm font-body font-semibold uppercase text-[#d8dae5] group-hover:text-white transition-colors duration-300">
             Explore engagement
           </span>
-          <ArrowRight className="w-4 h-4 text-[#7c5cfc] group-hover:text-white group-hover:translate-x-1.5 transition-all duration-300 ease-out" />
+          <div className="w-8 h-8 rounded-full bg-white/[0.04] group-hover:bg-[#7c5cfc]/20 border border-white/[0.08] group-hover:border-[#7c5cfc]/40 flex items-center justify-center transition-all duration-300">
+            <ArrowRight className="w-4 h-4 text-[#7c5cfc] group-hover:text-white group-hover:translate-x-0.5 transition-all duration-300 ease-out" />
+          </div>
         </div>
       </div>
     </div>

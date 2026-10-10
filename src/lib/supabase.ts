@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { TeamMember, AdminAuthConfig } from '../types/team';
+import { ENABLE_INQUIRY_SUBMISSION } from './features';
 
 const DEFAULT_URL = 'https://zftovspjfimncmrihjtp.supabase.co';
 const DEFAULT_ANON_KEY =
@@ -461,6 +462,14 @@ export async function submitInquiry(inquiry: {
   service: string;
   message: string;
 }): Promise<{ success: boolean; emailDelivered?: boolean; error?: string }> {
+  // In-development mode protection: Controlled at code level
+  if (!ENABLE_INQUIRY_SUBMISSION) {
+    return {
+      success: false,
+      error: 'This feature is currently in development. Please contact our studio directly.',
+    };
+  }
+
   let emailDispatched = false;
 
   // 1. Dispatch Email via Backend Gmail SMTP (/api/send-inquiry)

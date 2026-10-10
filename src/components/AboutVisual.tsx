@@ -41,10 +41,13 @@ export const AboutVisual: React.FC = () => {
     }
 
     const ctx = gsap.context(() => {
+      const triggerTarget = document.getElementById('about') || containerRef.current;
+      if (!triggerTarget) return;
+
       // 1. Coordinated viewport entrance reveal
       const revealTl = gsap.timeline({
         scrollTrigger: {
-          trigger: '#about',
+          trigger: triggerTarget,
           start: 'top 75%',
           once: true,
         },
@@ -109,7 +112,7 @@ export const AboutVisual: React.FC = () => {
           transformOrigin: '240px 260px',
           ease: 'none',
           scrollTrigger: {
-            trigger: '#about',
+            trigger: triggerTarget,
             start: 'top bottom',
             end: 'bottom top',
             scrub: 1.0,
@@ -123,7 +126,7 @@ export const AboutVisual: React.FC = () => {
           y: -12,
           ease: 'none',
           scrollTrigger: {
-            trigger: '#about',
+            trigger: triggerTarget,
             start: 'top bottom',
             end: 'bottom top',
             scrub: 0.8,
@@ -136,7 +139,7 @@ export const AboutVisual: React.FC = () => {
           y: -22,
           ease: 'none',
           scrollTrigger: {
-            trigger: '#about',
+            trigger: triggerTarget,
             start: 'top bottom',
             end: 'bottom top',
             scrub: 0.9,
@@ -149,7 +152,7 @@ export const AboutVisual: React.FC = () => {
           y: -34,
           ease: 'none',
           scrollTrigger: {
-            trigger: '#about',
+            trigger: triggerTarget,
             start: 'top bottom',
             end: 'bottom top',
             scrub: 1.1,
@@ -162,7 +165,7 @@ export const AboutVisual: React.FC = () => {
           y: -46,
           ease: 'none',
           scrollTrigger: {
-            trigger: '#about',
+            trigger: triggerTarget,
             start: 'top bottom',
             end: 'bottom top',
             scrub: 1.2,
@@ -177,7 +180,7 @@ export const AboutVisual: React.FC = () => {
           x: 6,
           ease: 'none',
           scrollTrigger: {
-            trigger: '#about',
+            trigger: triggerTarget,
             start: 'top bottom',
             end: 'bottom top',
             scrub: 1.05,

@@ -6,22 +6,22 @@ import { ServicesSection } from './sections/ServicesSection';
 import { ProcessSection } from './sections/ProcessSection';
 import { WhyGothonSection } from './sections/WhyGothonSection';
 import { TeamSection } from './sections/TeamSection';
-import { EngagementsSection } from './sections/EngagementsSection';
 import { FinalCTASection } from './sections/FinalCTASection';
 import { Footer } from './components/Footer';
 import { ProjectInquiryModal } from './components/ProjectInquiryModal';
 import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
 import { AboutPage } from './pages/AboutPage';
+import { EngagementPage } from './pages/EngagementPage';
 import { Shield } from 'lucide-react';
 
 // Helper to safely resolve current route from pathname, hash, or query params
-function getEffectiveRoute(): 'admin' | 'contact' | 'about' | 'home' {
+function getEffectiveRoute(): 'admin' | 'contact' | 'about' | 'engagement' | 'home' {
   const pathname = (window.location.pathname || '').replace(/\/+$/, '').toLowerCase();
   const hash = (window.location.hash || '').toLowerCase();
   const search = (window.location.search || '').toLowerCase();
 
-  // 1. Direct pathname matches (e.g. /admin, /admin/, /contact, /about)
+  // 1. Direct pathname matches (e.g. /admin, /admin/, /contact, /about, /engagement)
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     return 'admin';
   }
@@ -31,8 +31,16 @@ function getEffectiveRoute(): 'admin' | 'contact' | 'about' | 'home' {
   if (pathname === '/about' || pathname.startsWith('/about/')) {
     return 'about';
   }
+  if (
+    pathname === '/engagement' ||
+    pathname.startsWith('/engagement/') ||
+    pathname === '/engagements' ||
+    pathname.startsWith('/engagements/')
+  ) {
+    return 'engagement';
+  }
 
-  // 2. Hash-based fallbacks (e.g. #admin, #contact, #/about)
+  // 2. Hash-based fallbacks (e.g. #admin, #contact, #/about, #/engagement)
   if (
     hash === '#admin' ||
     hash === '#/admin' ||
@@ -56,8 +64,16 @@ function getEffectiveRoute(): 'admin' | 'contact' | 'about' | 'home' {
   ) {
     return 'about';
   }
+  if (
+    hash === '#/engagement' ||
+    hash === '#/engagements' ||
+    hash === '#engagement-page' ||
+    hash.startsWith('#/engagement')
+  ) {
+    return 'engagement';
+  }
 
-  // 3. Query param fallbacks (e.g. ?admin, ?contact, ?about, ?page=about)
+  // 3. Query param fallbacks (e.g. ?admin, ?contact, ?about, ?engagement)
   if (search.includes('admin') || search.includes('page=admin')) {
     return 'admin';
   }
@@ -67,13 +83,16 @@ function getEffectiveRoute(): 'admin' | 'contact' | 'about' | 'home' {
   if (search.includes('about') || search.includes('page=about')) {
     return 'about';
   }
+  if (search.includes('engagement') || search.includes('page=engagement')) {
+    return 'engagement';
+  }
 
   return 'home';
 }
 
 export default function App() {
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
-  const [currentRoute, setCurrentRoute] = useState<'admin' | 'contact' | 'about' | 'home'>(() => {
+  const [currentRoute, setCurrentRoute] = useState<'admin' | 'contact' | 'about' | 'engagement' | 'home'>(() => {
     return getEffectiveRoute();
   });
 
@@ -144,6 +163,18 @@ export default function App() {
     );
   }
 
+  // If path is /engagement, render dedicated Engagement Page
+  if (currentRoute === 'engagement') {
+    return (
+      <EngagementPage
+        onNavigateHome={() => navigateTo('/')}
+        onNavigateContact={() => navigateTo('/contact')}
+        onNavigateAbout={() => navigateTo('/about')}
+        onNavigateAdmin={() => navigateTo('/admin')}
+      />
+    );
+  }
+
   return (
     <div className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#7c5cfc]/30 selection:text-white">
       {/* Minimal, visually quiet navigation */}
@@ -152,6 +183,7 @@ export default function App() {
         onNavigateContact={() => navigateTo('/contact')}
         onNavigateHome={() => navigateTo('/')}
         onNavigateAbout={() => navigateTo('/about')}
+        onNavigateEngagement={() => navigateTo('/engagement')}
       />
 
       {/* Main Experience: Storytelling Hero pinned with scroll progress */}
@@ -173,9 +205,6 @@ export default function App() {
         {/* The People Behind Gothon: Client Team Showcase */}
         <TeamSection />
 
-        {/* Engagement Models Teaser */}
-        <EngagementsSection onExploreEngagement={() => navigateTo('/contact')} />
-
         {/* Final CTA (Homepage Exclusive) */}
         <FinalCTASection onContactClick={() => navigateTo('/contact')} />
 
@@ -185,6 +214,7 @@ export default function App() {
           onNavigateContact={() => navigateTo('/contact')}
           onNavigateAdmin={() => navigateTo('/admin')}
           onNavigateAbout={() => navigateTo('/about')}
+          onNavigateEngagement={() => navigateTo('/engagement')}
         />
       </main>
 

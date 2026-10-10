@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { X, Loader2 } from 'lucide-react';
+import { X, Loader2, Clock, Mail } from 'lucide-react';
 import { submitInquiry } from '../lib/supabase';
+import { ENABLE_INQUIRY_SUBMISSION } from '../lib/features';
 
 interface ProjectInquiryModalProps {
   isOpen: boolean;
@@ -12,6 +13,7 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
   const [isSending, setIsSending] = useState(false);
   const [email, setEmail] = useState('');
   const [details, setDetails] = useState('');
+  const [inDevNotice, setInDevNotice] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
@@ -19,7 +21,17 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
     e.preventDefault();
     if (!email) return;
 
+    if (!ENABLE_INQUIRY_SUBMISSION) {
+      setIsSending(true);
+      setTimeout(() => {
+        setIsSending(false);
+        setInDevNotice('This feature is currently in development. Online inquiry transmission is temporarily paused. Please reach out to us directly via contact@gothon.agency.');
+      }, 400);
+      return;
+    }
+
     setIsSending(true);
+    setInDevNotice(null);
     try {
       await submitInquiry({
         name: email.split('@')[0] || 'Visitor',
@@ -117,6 +129,13 @@ export const ProjectInquiryModal: React.FC<ProjectInquiryModalProps> = ({ isOpen
                   className="w-full px-4 py-2.5 rounded-lg bg-[#161820] border border-white/[0.08] text-sm text-white placeholder:text-[#5d606f] focus:outline-none focus:border-[#7c5cfc] transition-colors resize-none"
                 />
               </div>
+
+              {inDevNotice && (
+                <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-start gap-2.5">
+                  <Clock className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                  <span className="leading-relaxed">{inDevNotice}</span>
+                </div>
+              )}
 
               <div className="pt-2">
                 <button

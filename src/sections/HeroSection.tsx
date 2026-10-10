@@ -218,27 +218,30 @@ export const HeroSection: React.FC = () => {
       // the content never fades out to an empty screen.
       // Releasing scroll cleanly snaps directly into the About section!
       // ----------------------------------------------------
-      ScrollTrigger.create({
-        trigger: '#about',
-        start: 'top bottom', // When About begins entering the viewport from the bottom
-        end: 'top top',    // When About reaches the top of the viewport
-        snap: {
-          snapTo: (value, self) => {
-            // Directional snap:
-            // Scrolling down (direction > 0) past a slight threshold snaps directly to About (1)
-            // Scrolling up (direction < 0) past threshold snaps back to Hero Stage 2 (0)
-            if (self && self.direction > 0) {
-              return value > 0.08 ? 1 : 0;
-            } else if (self && self.direction < 0) {
-              return value < 0.92 ? 0 : 1;
-            }
-            return value > 0.3 ? 1 : 0;
+      const aboutEl = document.getElementById('about');
+      if (aboutEl) {
+        ScrollTrigger.create({
+          trigger: aboutEl,
+          start: 'top bottom', // When About begins entering the viewport from the bottom
+          end: 'top top',    // When About reaches the top of the viewport
+          snap: {
+            snapTo: (value, self) => {
+              // Directional snap:
+              // Scrolling down (direction > 0) past a slight threshold snaps directly to About (1)
+              // Scrolling up (direction < 0) past threshold snaps back to Hero Stage 2 (0)
+              if (self && self.direction > 0) {
+                return value > 0.08 ? 1 : 0;
+              } else if (self && self.direction < 0) {
+                return value < 0.92 ? 0 : 1;
+              }
+              return value > 0.3 ? 1 : 0;
+            },
+            duration: { min: 0.25, max: 0.45 },
+            delay: 0.04,
+            ease: 'power2.out',
           },
-          duration: { min: 0.25, max: 0.45 },
-          delay: 0.04,
-          ease: 'power2.out',
-        },
-      });
+        });
+      }
     }, containerRef);
 
     return () => ctx.revert();

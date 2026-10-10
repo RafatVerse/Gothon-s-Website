@@ -8,368 +8,405 @@ interface EngagementVisualProps {
 export const EngagementVisual: React.FC<EngagementVisualProps> = ({ stage, isActive = false }) => {
   return (
     <div
-      className="relative w-full h-36 sm:h-44 md:h-48 flex items-center justify-center select-none pointer-events-none overflow-hidden my-3 sm:my-5"
+      className="relative w-full h-36 sm:h-40 flex items-center justify-center select-none pointer-events-none overflow-hidden my-3 sm:my-4"
       aria-hidden="true"
     >
       {/* ─────────────────────────────────────────────────────────────
-          Stage 01: STARTER — Focused, Contained Architectural Foundation
-          Two intersecting minimal geometric planes creating spatial balance.
+          Stage 01: BASIC — Foundational Sculpted Pedestal
+          A solid, minimalist architectural prism grounded in spatial equilibrium.
           ───────────────────────────────────────────────────────────── */}
       {stage === '01' && (
         <svg
-          viewBox="0 0 240 180"
-          className="w-full h-full max-w-[220px] max-h-[160px] transition-transform duration-700 ease-out group-hover:-translate-y-1"
+          viewBox="0 0 240 160"
+          className="w-full h-full max-w-[210px] max-h-[145px] transition-transform duration-700 ease-out group-hover:-translate-y-1.5"
         >
           <defs>
-            <linearGradient id="starter-plane-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity={isActive ? '0.04' : '0.02'} />
-              <stop offset="100%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.08' : '0.03'} />
+            {/* Ambient base glow */}
+            <radialGradient id="v1-ambient" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.25' : '0.14'} />
+              <stop offset="60%" stopColor="#4338ca" stopOpacity={isActive ? '0.1' : '0.04'} />
+              <stop offset="100%" stopColor="#08080a" stopOpacity="0" />
+            </radialGradient>
+
+            {/* Top platform facet */}
+            <linearGradient id="v1-top" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.14" />
+              <stop offset="50%" stopColor="#7c5cfc" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#1e1b4b" stopOpacity="0.4" />
             </linearGradient>
-            <linearGradient id="starter-monolith-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.22' : '0.12'} />
-              <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0.01" />
+
+            {/* Left shade facet */}
+            <linearGradient id="v1-left" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#1e1838" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#0d0e17" stopOpacity="0.95" />
+            </linearGradient>
+
+            {/* Right illuminated facet */}
+            <linearGradient id="v1-right" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#31255e" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#131424" stopOpacity="0.95" />
+            </linearGradient>
+
+            {/* Floating focal prism */}
+            <linearGradient id="v1-prism-top" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#a78bfa" stopOpacity="0.4" />
+            </linearGradient>
+            <linearGradient id="v1-prism-side" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#4338ca" stopOpacity="0.2" />
             </linearGradient>
           </defs>
 
-          {/* Ambient soft glow centered under the foundational plane */}
-          <ellipse
-            cx="120"
-            cy="115"
-            rx="50"
-            ry="25"
-            fill="#7c5cfc"
-            opacity={isActive ? '0.1' : '0.04'}
-            className="transition-opacity duration-500 group-hover:opacity-10"
-          />
+          {/* Soft ambient violet pool */}
+          <ellipse cx="120" cy="115" rx="65" ry="30" fill="url(#v1-ambient)" />
 
-          {/* Base Grounding Plane (Rhomboid isometric floor) */}
+          {/* Base shadow disc */}
+          <ellipse cx="120" cy="118" rx="44" ry="14" fill="#050508" opacity="0.75" />
+
+          {/* Foundational Pedestal Left Face */}
           <polygon
-            points="70,115 120,92 170,115 120,138"
-            fill="url(#starter-plane-fill)"
-            stroke="rgba(255, 255, 255, 0.12)"
-            strokeWidth="1"
-            className="transition-colors duration-500 group-hover:stroke-white/30"
-          />
-
-          {/* Precision inner isometric accent line on base */}
-          <line
-            x1="85"
-            y1="115"
-            x2="120"
-            y2="99"
+            points="76,96 120,118 120,134 76,112"
+            fill="url(#v1-left)"
             stroke="rgba(255, 255, 255, 0.08)"
-            strokeWidth="1"
+            strokeWidth="0.8"
           />
 
-          {/* Vertical Architectural Monolith Plane */}
+          {/* Foundational Pedestal Right Face */}
           <polygon
-            points="105,62 145,44 145,102 105,120"
-            fill="url(#starter-monolith-fill)"
-            stroke="rgba(255, 255, 255, 0.16)"
-            strokeWidth="1"
-            className="transition-colors duration-500 group-hover:stroke-white/40"
+            points="120,118 164,96 164,112 120,134"
+            fill="url(#v1-right)"
+            stroke="rgba(255, 255, 255, 0.12)"
+            strokeWidth="0.8"
           />
 
-          {/* Subtle structural projection guide hairline */}
+          {/* Foundational Pedestal Top Surface */}
+          <polygon
+            points="120,74 164,96 120,118 76,96"
+            fill="url(#v1-top)"
+            stroke="rgba(196, 181, 253, 0.4)"
+            strokeWidth="1"
+            className="transition-all duration-500 group-hover:stroke-[#c4b5fd]"
+          />
+
+          {/* Sleek Specular Edge on Center Ridge */}
           <line
-            x1="145"
-            y1="44"
-            x2="145"
-            y2="102"
-            stroke="#7c5cfc"
+            x1="120"
+            y1="74"
+            x2="120"
+            y2="134"
+            stroke="#a78bfa"
             strokeWidth="1.2"
-            opacity={isActive ? '0.85' : '0.5'}
+            opacity="0.6"
             className="transition-opacity duration-500 group-hover:opacity-90"
           />
 
-          {/* Restrained purple top edge highlight */}
-          <line
-            x1="105"
-            y1="62"
-            x2="145"
-            y2="44"
-            stroke="#7c5cfc"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-
-          {/* Minimal coordinate registration tick */}
-          <line
-            x1="65"
-            y1="115"
-            x2="70"
-            y2="115"
-            stroke="rgba(255, 255, 255, 0.3)"
-            strokeWidth="1"
-          />
+          {/* Floating Minimalist Strategic Core Prism (Floating 18px above pedestal) */}
+          <g className="transition-transform duration-700 ease-out group-hover:-translate-y-2">
+            <polygon
+              points="110,48 120,38 130,48 120,58"
+              fill="url(#v1-prism-top)"
+              stroke="rgba(255, 255, 255, 0.6)"
+              strokeWidth="0.8"
+            />
+            <polygon
+              points="110,48 120,58 120,68 110,58"
+              fill="url(#v1-prism-side)"
+              stroke="rgba(167, 139, 250, 0.5)"
+              strokeWidth="0.8"
+            />
+            <polygon
+              points="120,58 130,48 130,58 120,68"
+              fill="url(#v1-prism-side)"
+              opacity="0.85"
+              stroke="rgba(167, 139, 250, 0.5)"
+              strokeWidth="0.8"
+            />
+            {/* Luminous Core Light */}
+            <circle cx="120" cy="53" r="1.5" fill="#ffffff" />
+          </g>
         </svg>
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          Stage 02: GROWTH — Expanded Cascading Planes with Focal Depth
-          Three tiered planes ascending in spatial perspective.
+          Stage 02: START-UP — Ascending Stepped Horizon
+          Two fluid, tiered sculptural plinths rising in deliberate progression.
           ───────────────────────────────────────────────────────────── */}
       {stage === '02' && (
         <svg
-          viewBox="0 0 240 180"
-          className="w-full h-full max-w-[220px] max-h-[160px] transition-transform duration-700 ease-out group-hover:-translate-y-1"
+          viewBox="0 0 240 160"
+          className="w-full h-full max-w-[210px] max-h-[145px] transition-transform duration-700 ease-out group-hover:-translate-y-1.5"
         >
           <defs>
-            <linearGradient id="growth-plane-low" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.02" />
-              <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0.05" />
+            {/* Rich ambient purple-to-cyan aura */}
+            <radialGradient id="v2-ambient" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.3' : '0.2'} />
+              <stop offset="50%" stopColor="#6366f1" stopOpacity={isActive ? '0.15' : '0.08'} />
+              <stop offset="100%" stopColor="#08080a" stopOpacity="0" />
+            </radialGradient>
+
+            {/* Lower Tier Plinth */}
+            <linearGradient id="v2-tier1-top" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.1" />
+              <stop offset="100%" stopColor="#31255e" stopOpacity="0.4" />
             </linearGradient>
-            <linearGradient id="growth-plane-mid" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.18' : '0.1'} />
-              <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0.02" />
+            <linearGradient id="v2-tier1-side" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#221b3d" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#0d0e18" stopOpacity="0.95" />
             </linearGradient>
-            <linearGradient id="growth-plane-high" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity={isActive ? '0.08' : '0.05'} />
-              <stop offset="50%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.28' : '0.16'} />
-              <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0.04" />
+
+            {/* Elevated Focal Tier Plinth */}
+            <linearGradient id="v2-tier2-top" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.3" />
+              <stop offset="40%" stopColor="#a78bfa" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.25" />
+            </linearGradient>
+            <linearGradient id="v2-tier2-side" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#3e2d78" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#141228" stopOpacity="0.95" />
+            </linearGradient>
+            <linearGradient id="v2-tier2-right" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#4f399b" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#1a1835" stopOpacity="0.95" />
+            </linearGradient>
+
+            {/* Progression trajectory vector glow */}
+            <linearGradient id="v2-trajectory" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.2" />
+              <stop offset="70%" stopColor="#a78bfa" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#38bdf8" stopOpacity="1" />
             </linearGradient>
           </defs>
 
-          {/* Richer ambient spatial depth glow */}
-          <ellipse
-            cx="124"
-            cy="95"
-            rx="65"
-            ry="35"
-            fill="#7c5cfc"
-            opacity={isActive ? '0.18' : '0.09'}
-            className="transition-opacity duration-500 group-hover:opacity-20"
-          />
+          {/* Deep ambient radiance */}
+          <ellipse cx="126" cy="90" rx="75" ry="36" fill="url(#v2-ambient)" />
 
-          {/* Tier 1: Lower Grounding Plane */}
-          <polygon
-            points="55,124 105,101 145,119 95,142"
-            fill="url(#growth-plane-low)"
-            stroke="rgba(255, 255, 255, 0.1)"
-            strokeWidth="1"
-            className="transition-colors duration-500 group-hover:stroke-white/25"
-          />
+          {/* TIER 1: Lower Grounded Platform (Left) */}
+          <g>
+            <polygon
+              points="52,98 94,118 94,130 52,110"
+              fill="url(#v2-tier1-side)"
+              stroke="rgba(255, 255, 255, 0.08)"
+              strokeWidth="0.8"
+            />
+            <polygon
+              points="94,118 132,98 132,110 94,130"
+              fill="url(#v2-tier1-side)"
+              opacity="0.8"
+              stroke="rgba(255, 255, 255, 0.1)"
+              strokeWidth="0.8"
+            />
+            <polygon
+              points="94,78 132,98 94,118 52,98"
+              fill="url(#v2-tier1-top)"
+              stroke="rgba(167, 139, 250, 0.3)"
+              strokeWidth="1"
+            />
+          </g>
 
-          {/* Vertical Structural Guide Lines connecting tiers */}
-          <line
-            x1="105"
-            y1="101"
-            x2="105"
-            y2="76"
-            stroke="rgba(124, 92, 252, 0.3)"
-            strokeWidth="1"
-            strokeDasharray="2 3"
-          />
-          <line
-            x1="145"
-            y1="119"
-            x2="145"
-            y2="94"
-            stroke="rgba(124, 92, 252, 0.3)"
-            strokeWidth="1"
-            strokeDasharray="2 3"
-          />
+          {/* TIER 2: Elevated Rising Platform (Right - Accelerated Growth) */}
+          <g className="transition-transform duration-700 ease-out group-hover:-translate-y-1">
+            <polygon
+              points="106,62 152,86 152,104 106,80"
+              fill="url(#v2-tier2-side)"
+              stroke="rgba(255, 255, 255, 0.12)"
+              strokeWidth="0.8"
+            />
+            <polygon
+              points="152,86 196,62 196,80 152,104"
+              fill="url(#v2-tier2-right)"
+              stroke="rgba(255, 255, 255, 0.16)"
+              strokeWidth="0.8"
+            />
+            <polygon
+              points="152,38 196,62 152,86 106,62"
+              fill="url(#v2-tier2-top)"
+              stroke="rgba(216, 180, 254, 0.6)"
+              strokeWidth="1.2"
+              className="transition-all duration-500 group-hover:stroke-[#e9d5ff]"
+            />
 
-          {/* Tier 2: Intermediate Ascending Plane */}
-          <polygon
-            points="95,96 145,73 185,91 135,114"
-            fill="url(#growth-plane-mid)"
-            stroke="rgba(124, 92, 252, 0.35)"
-            strokeWidth="1"
-            className="transition-colors duration-500 group-hover:stroke-[#a48aff]"
-          />
+            {/* Glowing Peak Rim Line */}
+            <line
+              x1="106"
+              y1="62"
+              x2="152"
+              y2="38"
+              stroke="#c084fc"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            <line
+              x1="152"
+              y1="38"
+              x2="196"
+              y2="62"
+              stroke="#38bdf8"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
 
-          {/* Vertical Guide to Elevated Tier */}
-          <line
-            x1="135"
-            y1="68"
-            x2="135"
-            y2="46"
-            stroke="#7c5cfc"
-            strokeWidth="1"
-            strokeDasharray="2 2"
-            opacity="0.6"
-          />
+            {/* Elevated Beacon Node */}
+            <circle cx="152" cy="38" r="2.5" fill="#ffffff" />
+            <circle cx="152" cy="38" r="5" fill="#38bdf8" opacity="0.3" />
+          </g>
 
-          {/* Tier 3: Elevated Floating Primary Plane (Focal Point) */}
-          <polygon
-            points="70,68 135,39 175,57 110,86"
-            fill="url(#growth-plane-high)"
-            stroke="rgba(255, 255, 255, 0.22)"
-            strokeWidth="1.2"
-            className="transition-colors duration-500 group-hover:stroke-white/50"
-          />
-
-          {/* Luminous Purple Accent Crest on Elevated Plane */}
-          <line
-            x1="70"
-            y1="68"
-            x2="135"
-            y2="39"
-            stroke="#7c5cfc"
-            strokeWidth="1.8"
+          {/* Luminous Upward Trajectory Arc Connecting Both Levels */}
+          <path
+            d="M 94 92 C 112 88, 130 68, 150 42"
+            fill="none"
+            stroke="url(#v2-trajectory)"
+            strokeWidth="1.6"
             strokeLinecap="round"
-            className="transition-colors duration-500 group-hover:stroke-[#a48aff]"
-          />
-          <line
-            x1="135"
-            y1="39"
-            x2="175"
-            y2="57"
-            stroke="#7c5cfc"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-          />
-
-          {/* Delicate architectural alignment tick */}
-          <line
-            x1="175"
-            y1="57"
-            x2="182"
-            y2="57"
-            stroke="#7c5cfc"
-            strokeWidth="1.2"
-            opacity="0.75"
+            className="transition-all duration-500 group-hover:stroke-width-2"
           />
         </svg>
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          Stage 03: ENTERPRISE — Comprehensive Multi-Planar Pavilion
-          An interconnected spatial matrix balancing canopy and foundations.
+          Stage 03: BUSINESS — Full-Scale Interlocking Ecosystem
+          A multi-tiered architectural pavilion balancing breadth, structure and apex.
           ───────────────────────────────────────────────────────────── */}
       {stage === '03' && (
         <svg
-          viewBox="0 0 240 180"
-          className="w-full h-full max-w-[220px] max-h-[160px] transition-transform duration-700 ease-out group-hover:-translate-y-1"
+          viewBox="0 0 240 160"
+          className="w-full h-full max-w-[210px] max-h-[145px] transition-transform duration-700 ease-out group-hover:-translate-y-1.5"
         >
           <defs>
-            <linearGradient id="enterprise-canopy-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity={isActive ? '0.07' : '0.03'} />
-              <stop offset="50%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.15' : '0.08'} />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.02" />
+            {/* Grand atmospheric indigo-violet glow */}
+            <radialGradient id="v3-ambient" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.32' : '0.22'} />
+              <stop offset="45%" stopColor="#4338ca" stopOpacity={isActive ? '0.18' : '0.1'} />
+              <stop offset="100%" stopColor="#08080a" stopOpacity="0" />
+            </radialGradient>
+
+            {/* Left Foundation Plinth */}
+            <linearGradient id="v3-base-l" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#1e1838" stopOpacity="0.4" />
             </linearGradient>
-            <linearGradient id="enterprise-core-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.22' : '0.12'} />
-              <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0.02" />
+
+            {/* Right Foundation Plinth */}
+            <linearGradient id="v3-base-r" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#1e1838" stopOpacity="0.4" />
+            </linearGradient>
+
+            {/* Central Monolith Core */}
+            <linearGradient id="v3-core-face" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#4338ca" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#17152b" stopOpacity="0.9" />
+            </linearGradient>
+
+            {/* Grand Floating Upper Canopy */}
+            <linearGradient id="v3-canopy-top" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.35" />
+              <stop offset="45%" stopColor="#c084fc" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.3" />
+            </linearGradient>
+            <linearGradient id="v3-canopy-side" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#581c87" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#18112e" stopOpacity="0.95" />
             </linearGradient>
           </defs>
 
-          {/* Broad atmospheric ambient field */}
-          <ellipse
-            cx="120"
-            cy="90"
-            rx="75"
-            ry="40"
-            fill="#7c5cfc"
-            opacity={isActive ? '0.15' : '0.07'}
-            className="transition-opacity duration-500 group-hover:opacity-15"
-          />
+          {/* Broad, expansive atmospheric glow */}
+          <ellipse cx="120" cy="85" rx="80" ry="38" fill="url(#v3-ambient)" />
 
-          {/* Left Foundation Plinth Plane */}
+          {/* Left Wing Platform */}
           <polygon
-            points="48,118 92,98 122,111 78,131"
-            fill="rgba(255, 255, 255, 0.02)"
-            stroke="rgba(255, 255, 255, 0.1)"
-            strokeWidth="1"
-            className="transition-colors duration-500 group-hover:stroke-white/25"
+            points="46,94 86,114 86,124 46,104"
+            fill="#121320"
+            stroke="rgba(255, 255, 255, 0.08)"
+            strokeWidth="0.8"
           />
-
-          {/* Right Foundation Plinth Plane */}
           <polygon
-            points="118,118 162,98 192,111 148,131"
-            fill="rgba(255, 255, 255, 0.02)"
+            points="86,114 116,98 116,108 86,124"
+            fill="#181a2e"
             stroke="rgba(255, 255, 255, 0.1)"
+            strokeWidth="0.8"
+          />
+          <polygon
+            points="86,76 116,98 86,114 46,94"
+            fill="url(#v3-base-l)"
+            stroke="rgba(167, 139, 250, 0.25)"
             strokeWidth="1"
-            className="transition-colors duration-500 group-hover:stroke-white/25"
           />
 
-          {/* Vertical Structural Tie Lines between foundations and canopy */}
-          <line
-            x1="78"
-            y1="64"
-            x2="78"
-            y2="105"
+          {/* Right Wing Platform */}
+          <polygon
+            points="124,98 154,114 154,124 124,108"
+            fill="#151728"
+            stroke="rgba(255, 255, 255, 0.08)"
+            strokeWidth="0.8"
+          />
+          <polygon
+            points="154,114 194,94 194,104 154,124"
+            fill="#1e1b38"
             stroke="rgba(255, 255, 255, 0.12)"
-            strokeWidth="1"
-            strokeDasharray="2 3"
+            strokeWidth="0.8"
           />
-          <line
-            x1="162"
-            y1="51"
-            x2="162"
-            y2="98"
+          <polygon
+            points="154,76 194,94 154,114 124,98"
+            fill="url(#v3-base-r)"
+            stroke="rgba(167, 139, 250, 0.25)"
+            strokeWidth="1"
+          />
+
+          {/* Central Keystone Pillar */}
+          <polygon
+            points="106,64 134,50 134,104 106,118"
+            fill="url(#v3-core-face)"
             stroke="rgba(124, 92, 252, 0.35)"
             strokeWidth="1"
-            strokeDasharray="2 3"
           />
 
-          {/* Central Interlocking Structural Core Plane */}
-          <polygon
-            points="104,74 140,58 140,114 104,130"
-            fill="url(#enterprise-core-fill)"
-            stroke="rgba(124, 92, 252, 0.4)"
-            strokeWidth="1"
-            className="transition-colors duration-500 group-hover:stroke-[#a48aff]"
-          />
+          {/* Spanning Upper Strategic Canopy (Floating Apex) */}
+          <g className="transition-transform duration-700 ease-out group-hover:-translate-y-1.5">
+            <polygon
+              points="74,56 120,78 120,90 74,68"
+              fill="url(#v3-canopy-side)"
+              stroke="rgba(255, 255, 255, 0.12)"
+              strokeWidth="0.8"
+            />
+            <polygon
+              points="120,78 166,56 166,68 120,90"
+              fill="#2e1065"
+              stroke="rgba(255, 255, 255, 0.14)"
+              strokeWidth="0.8"
+            />
+            <polygon
+              points="120,34 166,56 120,78 74,56"
+              fill="url(#v3-canopy-top)"
+              stroke="rgba(216, 180, 254, 0.65)"
+              strokeWidth="1.2"
+              className="transition-all duration-500 group-hover:stroke-white"
+            />
 
-          {/* Comprehensive Spanning Upper Canopy Plane */}
-          <polygon
-            points="72,58 152,22 192,40 112,76"
-            fill="url(#enterprise-canopy-fill)"
-            stroke="rgba(255, 255, 255, 0.2)"
-            strokeWidth="1.2"
-            className="transition-colors duration-500 group-hover:stroke-white/45"
-          />
+            {/* Luminous Apex Ridges */}
+            <line
+              x1="74"
+              y1="56"
+              x2="120"
+              y2="34"
+              stroke="#c084fc"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+            <line
+              x1="120"
+              y1="34"
+              x2="166"
+              y2="56"
+              stroke="#38bdf8"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
 
-          {/* Internal Structural Rib Line on Canopy */}
-          <line
-            x1="112"
-            y1="40"
-            x2="152"
-            y2="58"
-            stroke="rgba(255, 255, 255, 0.12)"
-            strokeWidth="1"
-          />
-
-          {/* Perimeter Accent Crest on Canopy */}
-          <line
-            x1="72"
-            y1="58"
-            x2="152"
-            y2="22"
-            stroke="#7c5cfc"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
-          <line
-            x1="152"
-            y1="22"
-            x2="192"
-            y2="40"
-            stroke="#7c5cfc"
-            strokeWidth="1.2"
-            strokeLinecap="round"
-          />
-
-          {/* Minimal Cardinal Coordinate Registration Notches */}
-          <line
-            x1="192"
-            y1="40"
-            x2="198"
-            y2="40"
-            stroke="#7c5cfc"
-            strokeWidth="1.2"
-            opacity="0.8"
-          />
-          <line
-            x1="42"
-            y1="118"
-            x2="48"
-            y2="118"
-            stroke="rgba(255, 255, 255, 0.25)"
-            strokeWidth="1"
-          />
+            {/* Crown Apex Crystal Node */}
+            <circle cx="120" cy="34" r="3" fill="#ffffff" />
+            <circle cx="120" cy="34" r="6" fill="#c084fc" opacity="0.35" />
+          </g>
         </svg>
       )}
     </div>

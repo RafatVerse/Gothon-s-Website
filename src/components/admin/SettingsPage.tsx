@@ -36,6 +36,7 @@ import {
   checkSiteSettingsTableStatus,
   SITE_SETTINGS_SQL,
 } from '../../lib/contact';
+import { ENABLE_ADMIN_SMTP_TAB } from '../../lib/features';
 
 interface SettingsPageProps {
   onBack: () => void;
@@ -55,7 +56,14 @@ interface SmtpConfigState {
 }
 
 export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
-  const [activeTab, setActiveTab] = useState<TabType>('smtp');
+  const [activeTab, setActiveTab] = useState<TabType>(ENABLE_ADMIN_SMTP_TAB ? 'smtp' : 'contact');
+
+  // Guard against direct state pointing to disabled SMTP tab
+  useEffect(() => {
+    if (!ENABLE_ADMIN_SMTP_TAB && activeTab === 'smtp') {
+      setActiveTab('contact');
+    }
+  }, [activeTab]);
 
   // SMTP Form State
   const [smtpConfig, setSmtpConfig] = useState<SmtpConfigState>({
@@ -373,20 +381,22 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
 
         {/* Tab Navigation System */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/[0.08] mb-8 no-scrollbar">
-          {/* Tab 1: SMTP / Email Gateway (Active) */}
-          <button
-            type="button"
-            onClick={() => setActiveTab('smtp')}
-            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
-              activeTab === 'smtp'
-                ? 'bg-[#7c5cfc] text-white shadow-[0_4px_20px_-4px_rgba(124,92,252,0.4)]'
-                : 'bg-white/[0.03] text-[#9b9cae] hover:bg-white/[0.06] hover:text-white border border-white/[0.04]'
-            }`}
-          >
-            <Mail className="w-4 h-4" />
-            <span>Email & SMTP Gateway</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-          </button>
+          {/* Tab 1: SMTP / Email Gateway (Controlled by code-level ENABLE_ADMIN_SMTP_TAB flag) */}
+          {ENABLE_ADMIN_SMTP_TAB && (
+            <button
+              type="button"
+              onClick={() => setActiveTab('smtp')}
+              className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
+                activeTab === 'smtp'
+                  ? 'bg-[#7c5cfc] text-white shadow-[0_4px_20px_-4px_rgba(124,92,252,0.4)]'
+                  : 'bg-white/[0.03] text-[#9b9cae] hover:bg-white/[0.06] hover:text-white border border-white/[0.04]'
+              }`}
+            >
+              <Mail className="w-4 h-4" />
+              <span>Email & SMTP Gateway</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            </button>
+          )}
 
           {/* Tab 2: Contact Information (Active) */}
           <button
@@ -439,9 +449,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
         </div>
 
         {/* =========================================================================
-            TAB 1: SMTP & EMAIL GATEWAY (Active & Fully Functional)
+            TAB 1: SMTP & EMAIL GATEWAY (Controlled by code-level ENABLE_ADMIN_SMTP_TAB flag)
             ========================================================================= */}
-        {activeTab === 'smtp' && (
+        {ENABLE_ADMIN_SMTP_TAB && activeTab === 'smtp' && (
           <div className="space-y-8 animate-fadeIn">
             {/* Quick Status Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
