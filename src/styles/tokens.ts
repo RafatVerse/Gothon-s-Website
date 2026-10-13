@@ -24,8 +24,8 @@ export const TOKENS = {
     accentPurpleBorder: 'rgba(124, 92, 252, 0.3)',
   },
   typography: {
-    fontDisplay: '"Syne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    fontBody: '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    fontDisplay: 'Arial, "Helvetica Neue", Helvetica, sans-serif',
+    fontBody: 'Arial, "Helvetica Neue", Helvetica, sans-serif',
   },
   transitions: {
     smooth: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
