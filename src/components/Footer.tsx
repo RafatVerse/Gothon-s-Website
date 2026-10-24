@@ -170,13 +170,18 @@ export const Footer: React.FC<FooterProps> = ({
           <div ref={brandColRef} className="md:col-span-5 flex flex-col items-start">
             {/* Brand Logo Component */}
             <div className="mb-4">
-              <button
-                type="button"
-                onClick={() => (onNavigateHome ? onNavigateHome() : scrollToTop())}
-                className="cursor-pointer text-left focus:outline-none"
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onNavigateHome) onNavigateHome();
+                  else scrollToTop();
+                }}
+                aria-label="Gothon Home"
+                className="cursor-pointer text-left focus:outline-none inline-block"
               >
                 <GothonLogo className="w-32 sm:w-36 md:w-40 h-auto -ml-1 opacity-95 hover:opacity-100 transition-opacity" />
-              </button>
+              </a>
             </div>
 
             {/* Agency Description */}
@@ -321,15 +326,8 @@ export const Footer: React.FC<FooterProps> = ({
           ref={bottomBarRef}
           className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#71717a]"
         >
-          <p className="order-2 sm:order-1 font-normal flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={onNavigateAdmin}
-              className="hover:text-[#9b9cae] transition-colors cursor-pointer text-left focus:outline-none"
-              title="Studio Portal"
-            >
-              © {new Date().getFullYear()} Gothon. All rights reserved.
-            </button>
+          <p className="order-2 sm:order-1 font-normal text-[#71717a]">
+            © {new Date().getFullYear()} Gothon. All rights reserved.
           </p>
 
           <div className="order-1 sm:order-2 flex items-center gap-6">

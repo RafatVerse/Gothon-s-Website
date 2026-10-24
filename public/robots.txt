@@ -1,0 +1,9 @@
+# Robots.txt for Gothon
+# Allows search crawlers to discover and crawl public studio pages.
+# Note on /admin: /admin is intentionally NOT disallowed here so that search engine
+# crawlers can crawl the route and process the page-level <meta name="robots" content="noindex, nofollow" /> directive.
+# Disallowing /admin here would prevent search engines from parsing the noindex header/meta, resulting in unwanted URL indexation.
+# Sitemap reference is omitted until canonical custom production domain is finalized.
+
+User-agent: *
+Allow: /

@@ -23,6 +23,27 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onExitToSite }) => {
     setIsAuthenticated(false);
   };
 
+  useEffect(() => {
+    // Exclude /admin from search engine indexation
+    let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+    const previousRobots = robotsMeta ? robotsMeta.getAttribute('content') : null;
+
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.name = 'robots';
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', 'noindex, nofollow');
+
+    return () => {
+      if (previousRobots !== null) {
+        robotsMeta?.setAttribute('content', previousRobots);
+      } else {
+        robotsMeta?.setAttribute('content', 'index, follow');
+      }
+    };
+  }, []);
+
   return isAuthenticated ? (
     <AdminDashboard onLogout={handleLogout} onExitToSite={onExitToSite} />
   ) : (

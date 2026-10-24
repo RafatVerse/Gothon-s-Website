@@ -649,20 +649,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
         onNavigateAbout={onNavigateAbout}
       />
 
-      {/* Admin Quick Access */}
-      {onOpenAdmin && (
-        <div className="fixed bottom-4 left-4 z-50">
-          <button
-            type="button"
-            onClick={onOpenAdmin}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0d0e14]/90 hover:bg-[#141620] border border-white/[0.1] hover:border-[#7c5cfc]/60 text-xs font-medium text-[#9b9cae] hover:text-white shadow-xl transition-all cursor-pointer backdrop-blur-md"
-            title="Gothon Studio Admin"
-          >
-            <Shield className="w-3.5 h-3.5 text-[#7c5cfc]" />
-            <span>Studio Admin</span>
-          </button>
-        </div>
-      )}
+
     </div>
   );
 };

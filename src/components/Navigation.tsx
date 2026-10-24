@@ -205,8 +205,8 @@ export const Navigation: React.FC<NavigationProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between">
           {/* Brand Logo */}
-          <button
-            type="button"
+          <a
+            href="/"
             onClick={handleBrandClick}
             aria-label="Gothon Home"
             className="flex items-center gap-2.5 cursor-pointer group focus:outline-none select-none active:opacity-80 transition-opacity"
@@ -222,7 +222,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             <span className="hidden sm:inline-block text-[11px] font-body text-[#71717a] tracking-widest uppercase">
               / Studio
             </span>
-          </button>
+          </a>
 
           {/* Desktop Navigation Links */}
           <nav
