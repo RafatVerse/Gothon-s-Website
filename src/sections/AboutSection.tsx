@@ -85,10 +85,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateAbout }) =
       id="about"
       className="relative w-full min-h-screen bg-[#08080a] text-[#f5f5f7] py-24 sm:py-32 md:py-36 lg:py-40 px-6 sm:px-10 lg:px-16 flex items-center justify-center border-t border-white/[0.04] overflow-hidden"
     >
-      {/* Restrained atmospheric ambient tone */}
+      {/* Subtle atmospheric ambient glow composition */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[520px] h-[520px] bg-[#7c5cfc]/[0.05] blur-[140px] rounded-full pointer-events-none"
+        className="absolute -top-12 -left-12 w-[420px] h-[420px] bg-[#5b2bb5]/[0.035] blur-[130px] rounded-full pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[560px] h-[560px] bg-[#7c5cfc]/[0.055] blur-[150px] rounded-full pointer-events-none"
       />
 
       <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">

@@ -213,7 +213,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           id="our-story"
           className="relative w-full py-24 sm:py-32 md:py-36 px-6 sm:px-10 lg:px-16 border-b border-white/[0.04] overflow-hidden"
         >
-          <div className="max-w-7xl mx-auto">
+          {/* Subtle atmospheric ambient glow */}
+          <div
+            aria-hidden="true"
+            className="absolute top-1/2 -left-24 w-[500px] h-[500px] bg-[#7c5cfc]/[0.045] blur-[150px] rounded-full pointer-events-none"
+          />
+
+          <div className="max-w-7xl mx-auto relative z-10">
             {/* Eyebrow */}
             <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-6 sm:mb-8">
               <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
@@ -348,9 +354,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             ===================================================================== */}
         <section
           id="what-we-do"
-          className="relative w-full py-24 sm:py-32 md:py-36 px-6 sm:px-10 lg:px-16 border-b border-white/[0.04]"
+          className="relative w-full py-24 sm:py-32 md:py-36 px-6 sm:px-10 lg:px-16 border-b border-white/[0.04] overflow-hidden"
         >
-          <div className="max-w-7xl mx-auto">
+          {/* Subtle atmospheric ambient glow */}
+          <div
+            aria-hidden="true"
+            className="absolute top-1/3 -right-24 w-[480px] h-[480px] bg-[#5b2bb5]/[0.04] blur-[140px] rounded-full pointer-events-none"
+          />
+
+          <div className="max-w-7xl mx-auto relative z-10">
             {/* Section Header */}
             <div className="max-w-3xl mb-12 sm:mb-16">
               <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-5 sm:mb-6">

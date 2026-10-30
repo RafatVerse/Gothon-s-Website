@@ -43,8 +43,15 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
       </header>
 
       {/* Main 404 Content */}
-      <main className="max-w-3xl mx-auto px-6 py-20 text-center flex flex-col items-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-[11px] font-mono text-[#a1a1aa] tracking-wider uppercase mb-8">
+      <main className="relative max-w-3xl mx-auto px-6 py-20 text-center flex flex-col items-center overflow-hidden">
+        {/* Subtle atmospheric ambient glow */}
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] bg-[#7c5cfc]/[0.055] blur-[160px] rounded-full pointer-events-none"
+        />
+
+        <div className="relative z-10 flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-[11px] font-mono text-[#a1a1aa] tracking-wider uppercase mb-8">
           <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444]" />
           <span>HTTP 404 — Route Not Located</span>
         </div>
@@ -97,6 +104,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
             <span className="text-sm font-medium text-white mb-1">Inquiries</span>
             <span className="text-xs text-[#71717a]">Start a conversation</span>
           </a>
+        </div>
         </div>
       </main>
 

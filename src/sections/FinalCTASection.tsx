@@ -114,6 +114,16 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
       aria-label="Final Call to Action"
       className="relative w-full bg-[#08080a] text-[#f5f5f7] overflow-hidden"
     >
+      {/* Subtle atmospheric ambient glow composition */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-16 -left-16 w-[520px] h-[520px] rounded-full bg-[#7c5cfc]/[0.06] blur-[150px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 right-10 w-[480px] h-[480px] rounded-full bg-[#5b2bb5]/[0.045] blur-[140px] pointer-events-none"
+      />
+
       <div
         ref={ctaContainerRef}
         className="relative w-full pt-20 sm:pt-24 md:pt-28 lg:pt-32 pb-16 sm:pb-20 md:pb-24 px-6 sm:px-10 lg:px-16"

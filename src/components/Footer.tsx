@@ -161,9 +161,15 @@ export const Footer: React.FC<FooterProps> = ({
     <footer
       ref={footerSurfaceRef}
       id="footer"
-      className="relative w-full bg-[#0d0e13] border-t border-white/[0.07] pt-14 sm:pt-16 md:pt-20 pb-10 sm:pb-12 px-6 sm:px-10 lg:px-16"
+      className="relative w-full bg-[#0d0e13] border-t border-white/[0.07] pt-14 sm:pt-16 md:pt-20 pb-10 sm:pb-12 px-6 sm:px-10 lg:px-16 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      {/* Subtle atmospheric ambient glow along top horizon */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-10 left-1/3 -translate-x-1/2 w-[600px] h-[160px] bg-[#7c5cfc]/[0.03] blur-[120px] rounded-full pointer-events-none"
+      />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Main Footer Information Columns */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 lg:gap-12 pb-14 sm:pb-16 border-b border-white/[0.06]">
           {/* Column 1: GOTHON Mark & Concise Agency Mission (5 cols on md/lg) */}

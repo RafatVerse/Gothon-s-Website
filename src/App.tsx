@@ -227,7 +227,13 @@ export default function App() {
 
       {/* Main Experience: Storytelling Hero pinned with scroll progress */}
       <main id="main-content" className="relative w-full">
-        <HeroSection />
+        <HeroSection
+          onContactClick={() => navigateTo('/contact')}
+          onExploreServices={() => {
+            const el = document.getElementById('services');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
 
         {/* Seamless Hero -> About Transition */}
         <AboutSection onNavigateAbout={() => navigateTo('/about')} />

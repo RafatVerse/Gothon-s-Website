@@ -232,6 +232,16 @@ export const ServicesSection: React.FC = () => {
       className="relative w-full h-screen h-[100dvh] min-h-[560px] bg-[#08080a] text-[#f5f5f7] overflow-hidden flex flex-col justify-between border-t border-white/[0.04] select-none"
       aria-label="Gothon Services Carousel"
     >
+      {/* Subtle atmospheric ambient glow composition */}
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-20 -left-20 w-[580px] h-[440px] bg-[#7c5cfc]/[0.05] blur-[150px] rounded-full pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -top-16 -right-16 w-[450px] h-[450px] bg-[#5b2bb5]/[0.035] blur-[140px] rounded-full pointer-events-none"
+      />
+
       {/* Layer 3: Architectural Background Depth Layer (Translates at 0.22x speed) */}
       <div
         ref={bgDepthRef}

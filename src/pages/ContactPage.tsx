@@ -213,8 +213,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
         onNavigateAbout={onNavigateAbout}
       />
 
-      <main id="main-content" className="relative w-full pt-32 sm:pt-36 md:pt-40 pb-20 sm:pb-28">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <main id="main-content" className="relative w-full pt-32 sm:pt-36 md:pt-40 pb-20 sm:pb-28 overflow-hidden">
+        {/* Subtle atmospheric ambient glow composition */}
+        <div
+          aria-hidden="true"
+          className="absolute top-20 -left-24 w-[520px] h-[520px] rounded-full bg-[#7c5cfc]/[0.055] blur-[150px] pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute bottom-40 -right-24 w-[480px] h-[480px] rounded-full bg-[#5b2bb5]/[0.04] blur-[140px] pointer-events-none"
+        />
+
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
           
           {/* =========================================================================
               1. PAGE HERO: Compact Editorial Hero

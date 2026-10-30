@@ -79,9 +79,13 @@ export const WhyGothonSection: React.FC = () => {
       aria-label="Why Gothon"
       className="relative w-full bg-[#08080a] text-[#f5f5f7] py-24 sm:py-28 md:py-32 lg:py-36 px-6 sm:px-10 lg:px-16 border-t border-white/[0.05] overflow-hidden"
     >
-      {/* Subtle atmospheric ambient glow (contained, non-intrusive) */}
+      {/* Subtle atmospheric ambient glow composition */}
       <div
-        className="absolute top-1/4 -right-32 w-96 h-96 rounded-full bg-[#7c5cfc]/[0.025] blur-3xl pointer-events-none"
+        className="absolute top-1/4 -right-24 w-[520px] h-[520px] rounded-full bg-[#7c5cfc]/[0.055] blur-[140px] pointer-events-none"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-16 -left-16 w-[420px] h-[420px] rounded-full bg-[#5b2bb5]/[0.035] blur-[130px] pointer-events-none"
         aria-hidden="true"
       />
 

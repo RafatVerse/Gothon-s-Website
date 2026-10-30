@@ -258,9 +258,10 @@ export const ProcessSection: React.FC = () => {
     >
       {/* Background Architectural Atmosphere: Quiet purple luminescence */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-40"
+        className="absolute inset-0 pointer-events-none opacity-50"
         style={{
-          background: 'radial-gradient(circle at 25% 45%, rgba(124, 92, 252, 0.08) 0%, transparent 60%)',
+          background:
+            'radial-gradient(circle at 25% 45%, rgba(124, 92, 252, 0.075) 0%, transparent 60%), radial-gradient(circle at 80% 75%, rgba(91, 43, 181, 0.045) 0%, transparent 55%)',
         }}
         aria-hidden="true"
       />

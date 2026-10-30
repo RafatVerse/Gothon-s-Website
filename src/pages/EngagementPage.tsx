@@ -114,12 +114,22 @@ export const EngagementPage: React.FC<EngagementPageProps> = ({
         onContactClick={() => setIsModalOpen(true)}
       />
 
-      <main className="relative w-full">
+      <main className="relative w-full overflow-hidden">
+        {/* Subtle atmospheric ambient glow composition */}
+        <div
+          aria-hidden="true"
+          className="absolute top-40 -left-24 w-[540px] h-[540px] rounded-full bg-[#7c5cfc]/[0.05] blur-[150px] pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-1/2 -right-20 w-[480px] h-[480px] rounded-full bg-[#5b2bb5]/[0.04] blur-[140px] pointer-events-none"
+        />
+
         {/* 01 — Hero Introduction */}
         <EngagementHero />
 
         {/* 02, 03, 04 — Interactive Builder Layout */}
-        <section className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pb-16 sm:pb-20">
+        <section className="relative max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pb-16 sm:pb-20 z-10">
           {/* 02 — Billing Mode Switch */}
           <div className="mb-8 sm:mb-10">
             <EngagementBillingSelector

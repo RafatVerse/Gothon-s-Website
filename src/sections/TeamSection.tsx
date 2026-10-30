@@ -86,6 +86,15 @@ export const TeamSection: React.FC = () => {
       id="team"
       className="relative w-full bg-[#08080a] text-[#f5f5f7] py-24 sm:py-32 md:py-36 px-6 sm:px-10 lg:px-16 border-t border-white/[0.04] overflow-hidden"
     >
+      {/* Subtle atmospheric ambient glow composition */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-20 right-1/4 w-[540px] h-[540px] rounded-full bg-[#7c5cfc]/[0.045] blur-[150px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-10 -left-16 w-[460px] h-[460px] rounded-full bg-[#5b2bb5]/[0.035] blur-[140px] pointer-events-none"
+      />
       <div className="max-w-7xl w-full mx-auto">
         {/* =========================================================================
             SECTION HEADER
