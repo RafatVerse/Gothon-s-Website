@@ -4,6 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { GothonLogo } from '../components/GothonLogo';
 import { DarkVeil } from '../components/DarkVeil';
+import { MagneticButton } from '../components/MagneticButton';
+import { HeroAnimatedCanvas } from '../components/HeroAnimatedCanvas';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,13 +62,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         }
       );
 
-      // Create high-performance scroll-controlled storytelling timeline
+      // High-performance scroll-controlled storytelling timeline
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
           start: 'top top',
           end: '+=200%',
           pin: heroPinRef.current,
+          pinSpacing: true,
           scrub: 0.35,
           anticipatePin: 1,
           fastScrollEnd: true,
@@ -221,7 +224,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       );
 
       // ----------------------------------------------------
-      // SEAMLESS TRANSITION SNAP INTO ABOUT SECTION
+      // SEAMLESS 60FPS TRANSITION SNAP INTO ABOUT SECTION
+      // (When storytelling finishes, scrolling snaps & slides up About section)
       // ----------------------------------------------------
       const aboutEl = document.getElementById('about');
       if (aboutEl) {
@@ -232,14 +236,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           snap: {
             snapTo: (value, self) => {
               if (self && self.direction > 0) {
-                return value > 0.08 ? 1 : 0;
+                return value > 0.04 ? 1 : 0;
               } else if (self && self.direction < 0) {
-                return value < 0.92 ? 0 : 1;
+                return value < 0.96 ? 0 : 1;
               }
-              return value > 0.3 ? 1 : 0;
+              return value > 0.5 ? 1 : 0;
             },
-            duration: { min: 0.25, max: 0.45 },
-            delay: 0.04,
+            duration: { min: 0.35, max: 0.55 },
+            delay: 0.02,
             ease: 'power2.out',
           },
         });
@@ -255,17 +259,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="hero-scroll-container"
       className="relative w-full bg-[#08080a] text-[#f5f5f7]"
     >
-      {/* Pinned Hero Viewport Canvas */}
+      {/* 
+        Fixed Background Canvas:
+        Stays locked in the background at z-0.
+        It does not scroll up; it stands still.
+        When Section 2 (#about) slides up, its solid background (z-20)
+        overlaps on top of this canvas, cleanly covering it.
+      */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none overflow-hidden"
+      >
+        <HeroAnimatedCanvas className="w-full h-full" intensity={1.15} />
+      </div>
+
+      {/* Pinned Hero Viewport Stage */}
       <div
         ref={heroPinRef}
         id="hero-pinned-stage"
-        className="relative w-full h-screen min-h-[580px] max-h-[1080px] flex items-center justify-center overflow-hidden px-4 sm:px-8 lg:px-12 xl:px-16"
+        className="relative w-full h-screen min-h-[580px] max-h-[1080px] flex items-center justify-center overflow-hidden px-4 sm:px-8 lg:px-12 xl:px-16 z-10"
       >
+
         {/* Parallax Background Plane: Fine Architectural Coordinate Grid */}
         <div
           ref={gridBackgroundRef}
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none opacity-[0.03] will-change-transform"
+          className="absolute inset-0 pointer-events-none opacity-[0.025] will-change-transform z-0"
           style={{
             backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.7) 1px, transparent 0)`,
             backgroundSize: '48px 48px',
@@ -275,48 +294,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Ambient Top-Left Depth Glow */}
         <div
           aria-hidden="true"
-          className="absolute top-1/4 -left-20 w-[380px] h-[380px] rounded-full bg-[#7c5cfc]/[0.05] blur-[140px] pointer-events-none"
+          className="absolute top-1/4 -left-20 w-[420px] h-[420px] rounded-full bg-[#7c5cfc]/[0.10] blur-[140px] pointer-events-none z-0"
         />
 
         {/* Parallax Depth Plane: Ambient Purple Aura Behind Visual */}
         <div
           ref={ambientHaloRef}
           aria-hidden="true"
-          className="absolute right-10 lg:right-1/4 top-1/2 -translate-y-1/2 pointer-events-none w-[480px] h-[480px] md:w-[600px] md:h-[600px] rounded-full bg-[#7c5cfc]/[0.07] blur-[150px] will-change-transform"
+          className="absolute right-10 lg:right-1/4 top-1/2 -translate-y-1/2 pointer-events-none w-[520px] h-[520px] md:w-[650px] md:h-[650px] rounded-full bg-[#7c5cfc]/[0.12] blur-[160px] will-change-transform z-0"
         />
-
-        {/* =========================================================================
-            MOBILE WEBGL BACKGROUND (< 1024px)
-            Soft, non-intrusive DarkVeil component with dark vignette for crisp text contrast
-            ========================================================================= */}
-        <div
-          aria-hidden="true"
-          className="lg:hidden absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-35"
-        >
-          <DarkVeil
-            className="w-full h-full"
-            color="#7c5cfc"
-            speed={0.28}
-            scale={1.2}
-            flow={0.8}
-            warp={0.2}
-            sheen={0.25}
-            glow={0.35}
-            grain={0.02}
-            quality={0.4}
-            mouseInteraction={false}
-            opacity={0.35}
-            dpr={1.0}
-          />
-          {/* Radial gradient mask to guarantee WCAG AAA text legibility on phones */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(8,8,10,0.62) 0%, rgba(8,8,10,0.96) 88%)',
-            }}
-          />
-        </div>
 
         {/* Right-Edge Parallax Milestone Tracker on Desktop */}
         <div
@@ -412,17 +398,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                 {/* Primary CTA Row */}
                 <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 w-full sm:w-auto">
-                  <button
-                    type="button"
+                  <MagneticButton
+                    strength={0.32}
+                    innerStrength={0.16}
                     onClick={onContactClick}
-                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#7c5cfc] hover:bg-[#6c48f2] active:bg-[#5b36e8] text-white font-medium text-xs sm:text-[13px] tracking-wide transition-all duration-300 shadow-lg shadow-[#7c5cfc]/25 hover:shadow-[#7c5cfc]/40 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#7c5cfc] hover:bg-[#6c48f2] active:bg-[#5b36e8] text-white font-medium text-xs sm:text-[13px] tracking-wide transition-[background-color,box-shadow] duration-200 shadow-lg shadow-[#7c5cfc]/25 hover:shadow-[#7c5cfc]/40 cursor-pointer active:scale-95 group"
                   >
                     <span>Initiate Project</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </MagneticButton>
 
-                  <button
-                    type="button"
+                  <MagneticButton
+                    strength={0.24}
+                    innerStrength={0.12}
                     onClick={() => {
                       if (onExploreServices) {
                         onExploreServices();
@@ -431,10 +419,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         if (servicesEl) servicesEl.scrollIntoView({ behavior: 'smooth' });
                       }
                     }}
-                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#7c5cfc]/50 text-[#f5f5f7] hover:text-white text-xs sm:text-[13px] font-medium transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#7c5cfc]/50 text-[#f5f5f7] hover:text-white text-xs sm:text-[13px] font-medium transition-[background-color,border-color,color] duration-200 cursor-pointer active:scale-95"
                   >
                     <span>Explore Practice</span>
-                  </button>
+                  </MagneticButton>
                 </div>
               </div>
 

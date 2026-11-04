@@ -268,7 +268,7 @@ export const ProcessSection: React.FC = () => {
 
       {/* Layer 1: Section Header (Clear of fixed nav, confident, crisp hierarchy) */}
       <header className="relative z-30 w-full pt-24 sm:pt-28 md:pt-32 pb-2 sm:pb-3 md:pb-4 px-5 sm:px-10 md:px-16 max-w-4xl mx-auto flex-shrink-0">
-        <h2 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold uppercase tracking-[-0.03em] leading-[1.08] text-[#f5f5f7]">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]">
           From Idea to Impact.
         </h2>
         <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm md:text-base text-[#9496a4] max-w-xl font-normal leading-normal">

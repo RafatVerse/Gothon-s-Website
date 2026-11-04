@@ -108,7 +108,7 @@ export const TeamSection: React.FC = () => {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl mb-16 sm:mb-20"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white font-display">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white font-display">
             The People Behind Gothon.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#9496a4] leading-relaxed font-normal">

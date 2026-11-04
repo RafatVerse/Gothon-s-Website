@@ -161,7 +161,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <h1
                 ref={heroHeadingRef}
                 id="about-hero-heading"
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.85rem] font-bold tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]"
+                className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]"
               >
                 Built for businesses that want to look — and perform — like a premium brand.
               </h1>
@@ -486,21 +486,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gradient-to-b from-[#7c5cfc]/[0.08] to-transparent blur-[140px] pointer-events-none"
           />
 
-          <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
+          <div className="max-w-4xl mx-auto text-left flex flex-col items-start">
             {/* Eyebrow */}
             <div className="inline-flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-6">
               <span className="w-4 h-[1px] bg-[#7c5cfc]/60" />
               <span>THE NEXT MOVE IS YOURS</span>
-              <span className="w-4 h-[1px] bg-[#7c5cfc]/60" />
             </div>
 
             {/* Heading */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#f5f5f7] leading-[1.12] mb-8">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#f5f5f7] leading-[1.12] mb-6">
               The Next Move Is Yours.
             </h2>
 
             {/* Supporting Copy */}
-            <p className="text-base sm:text-lg md:text-xl text-[#9496a4] font-normal leading-relaxed max-w-2xl mx-auto mb-10 sm:mb-12">
+            <p className="text-base sm:text-lg text-[#9496a4] font-normal leading-relaxed max-w-2xl mb-10 sm:mb-12">
               Whether you&apos;re a café trying to fill more tables or a brand ready to finally look the part — Gothon is here to help you plan it, design it, and grow it.
             </p>
 

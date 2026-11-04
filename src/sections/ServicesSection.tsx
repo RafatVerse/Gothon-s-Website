@@ -273,18 +273,17 @@ export const ServicesSection: React.FC = () => {
       </div>
 
       {/* Layer A: Section Intro Header (Large, Confident, Editorial like About section, safely below fixed nav) */}
-      <header className="relative z-20 w-full pt-20 sm:pt-24 md:pt-24 lg:pt-28 pb-3 sm:pb-4 md:pb-5 px-6 sm:px-12 text-center pointer-events-none flex-shrink-0">
+      <header className="relative z-20 w-full max-w-7xl mx-auto pt-20 sm:pt-24 md:pt-24 lg:pt-28 pb-3 sm:pb-4 md:pb-5 px-6 sm:px-10 lg:px-16 text-left pointer-events-none flex-shrink-0">
         {/* Category Marker matching About & Studio design discipline */}
-        <div className="flex items-center justify-center space-x-3 text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-2.5 sm:mb-3">
+        <div className="flex items-center justify-start space-x-3 text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-2.5 sm:mb-3">
           <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
           <span>Our Capabilities</span>
-          <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
         </div>
 
         {/* Large Editorial Heading matching About section scale */}
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-[-0.03em] leading-[1.08] text-[#9496a4]">
-          <span className="text-[#f5f5f7]">Everything Your Brand</span>
-          <span className="block mt-1 sm:mt-2 text-[#7c5cfc]">Needs to Grow.</span>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#9496a4]">
+          <span className="text-[#f5f5f7]">Everything Your Brand</span>{' '}
+          <span className="block sm:inline text-[#7c5cfc]">Needs to Grow.</span>
         </h2>
       </header>
 

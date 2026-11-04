@@ -83,7 +83,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateAbout }) =
     <section
       ref={sectionRef}
       id="about"
-      className="relative w-full min-h-screen bg-[#08080a] text-[#f5f5f7] py-24 sm:py-32 md:py-36 lg:py-40 px-6 sm:px-10 lg:px-16 flex items-center justify-center border-t border-white/[0.04] overflow-hidden"
+      className="relative z-20 w-full min-h-screen bg-[#08080a] text-[#f5f5f7] py-24 sm:py-32 md:py-36 lg:py-40 px-6 sm:px-10 lg:px-16 flex items-center justify-center border-t border-white/[0.06] overflow-hidden"
     >
       {/* Subtle atmospheric ambient glow composition */}
       <div
@@ -111,7 +111,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateAbout }) =
           {/* Main Heading: Confident, high-contrast, controlled 2-line break */}
           <h2
             id="about-main-heading"
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold uppercase tracking-[-0.03em] leading-[1.08] text-[#f5f5f7]"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]"
           >
             <span className="block overflow-hidden">
               <span ref={headingLine1Ref} className="block text-[#f5f5f7]">

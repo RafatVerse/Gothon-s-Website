@@ -17,7 +17,7 @@ export const EngagementHero: React.FC = () => {
             <span>Engagements</span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-[-0.03em] leading-[1.08] text-[#f5f5f7]">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]">
             Build what your <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-white via-[#e2e3eb] to-[#a48aff] bg-clip-text text-transparent">
               business needs.

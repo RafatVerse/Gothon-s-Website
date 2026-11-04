@@ -253,7 +253,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 <div className="overflow-hidden pb-2 mb-4 sm:mb-5">
                   <h1
                     ref={heroHeadingLineRef}
-                    className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] font-bold tracking-tight text-[#f5f5f7] leading-[1.06] will-change-transform"
+                    className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#f5f5f7] leading-[1.12] will-change-transform"
                   >
                     Let’s Build Something That Matters.
                   </h1>

@@ -98,7 +98,7 @@ export const WhyGothonSection: React.FC = () => {
             <h2
               ref={headingRef}
               id="why-gothon-heading"
-              className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-[-0.03em] leading-[1.05] text-[#f5f5f7]"
+              className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]"
             >
               Why Gothon?
             </h2>

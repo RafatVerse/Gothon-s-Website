@@ -346,13 +346,16 @@ export const DarkVeil: React.FC<DarkVeilProps> = ({
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    const texture = gl.createTexture();
+    let texture: WebGLTexture | null = null;
     const framebuffer = gl.createFramebuffer();
     const target = { width: 0, height: 0 };
     const sizeTarget = (width: number, height: number) => {
-      if (target.width === width && target.height === height) return;
+      if (target.width === width && target.height === height && texture) return;
       target.width = width;
       target.height = height;
+      if (texture) gl.deleteTexture(texture);
+      texture = gl.createTexture();
+      if (!texture) return;
       gl.bindTexture(gl.TEXTURE_2D, texture);
       const levels = Math.floor(Math.log2(Math.max(width, height))) + 1;
       gl.texStorage2D(gl.TEXTURE_2D, levels, floatTargets ? gl.RGBA16F : gl.RGBA8, width, height);
@@ -407,6 +410,7 @@ export const DarkVeil: React.FC<DarkVeilProps> = ({
       const presence = state.intro * state.intro * state.intro * (state.intro * (state.intro * 6 - 15) + 10);
       gl.bindVertexArray(vao);
       sizeTarget(view.fieldWidth, view.fieldHeight);
+      if (!texture) return;
 
       const f = fieldProgram.uniforms;
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
@@ -428,7 +432,11 @@ export const DarkVeil: React.FC<DarkVeilProps> = ({
       gl.uniform1f(f.uDither, floatTargets ? 0 : 1 / 255);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.generateMipmap(gl.TEXTURE_2D);
+      try {
+        gl.generateMipmap(gl.TEXTURE_2D);
+      } catch {
+        // Fallback for hardware without float mipmap extension
+      }
 
       const c = compositeProgram.uniforms;
       const tint = toLinear(s.color);
@@ -586,7 +594,7 @@ export const DarkVeil: React.FC<DarkVeilProps> = ({
       window.removeEventListener('pointermove', onPointerMove);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
-      gl.deleteTexture(texture);
+      if (texture) gl.deleteTexture(texture);
       gl.deleteFramebuffer(framebuffer);
       gl.deleteProgram(fieldProgram.program);
       gl.deleteProgram(compositeProgram.program);

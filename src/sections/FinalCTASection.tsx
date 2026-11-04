@@ -146,7 +146,7 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
                 <h2
                   ref={ctaHeadingLineRef}
                   id="final-cta-heading"
-                  className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#f5f5f7] leading-[1.08] will-change-transform"
+                  className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#f5f5f7] leading-[1.12] will-change-transform"
                 >
                   Ready to Grow Your Business?
                 </h2>
