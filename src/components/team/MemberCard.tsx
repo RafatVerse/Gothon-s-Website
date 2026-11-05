@@ -19,7 +19,7 @@ export const MemberCard: React.FC<MemberCardProps> = ({ member, onClick }) => {
         }
       }}
       aria-label={`View profile of ${member.name}, ${member.role}`}
-      className="group relative w-full aspect-[3/4] rounded-2xl bg-[#0d0e14] border border-white/[0.08] hover:border-white/[0.2] overflow-hidden cursor-pointer select-none transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.01] hover:shadow-2xl hover:shadow-[#7c5cfc]/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc]"
+      className="group relative w-full aspect-[3/4] rounded-2xl bg-[#0d0e14] border border-white/[0.08] hover:border-white/[0.2] overflow-hidden cursor-pointer select-none transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.01] hover:shadow-2xl hover:shadow-[#8A0A9D]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A0A9D]"
     >
       {/* Full-Bleed Member Image */}
       <img
@@ -38,7 +38,7 @@ export const MemberCard: React.FC<MemberCardProps> = ({ member, onClick }) => {
         <h3 className="text-sm sm:text-base md:text-lg font-bold text-white tracking-tight leading-snug drop-shadow-md truncate">
           {member.name}
         </h3>
-        <p className="text-xs sm:text-sm font-medium text-[#7c5cfc] mt-0.5 leading-snug drop-shadow truncate">
+        <p className="text-xs sm:text-sm font-medium text-[#8A0A9D] mt-0.5 leading-snug drop-shadow truncate">
           {member.role}
         </p>
       </div>

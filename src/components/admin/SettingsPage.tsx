@@ -310,7 +310,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#7c5cfc]/30 selection:text-white pb-20">
+    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#8A0A9D]/30 selection:text-white pb-20">
       {/* Toast Notification */}
       {toast && (
         <div
@@ -319,7 +319,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               ? 'bg-[#0f1f14] border-emerald-500/30 text-emerald-200'
               : toast.type === 'error'
               ? 'bg-[#260f12] border-rose-500/30 text-rose-200'
-              : 'bg-[#151426] border-[#7c5cfc]/30 text-[#c4b5fd]'
+              : 'bg-[#151426] border-[#8A0A9D]/30 text-[#c4b5fd]'
           }`}
         >
           {toast.type === 'success' && (
@@ -329,7 +329,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
             <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
           )}
           {toast.type === 'info' && (
-            <Sparkles className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+            <Sparkles className="w-4 h-4 text-[#8A0A9D] flex-shrink-0" />
           )}
           <span>{toast.message}</span>
         </div>
@@ -367,7 +367,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
       <main className="flex-1 max-w-6xl w-full mx-auto px-6 sm:px-10 py-8">
         {/* Title Header */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#7c5cfc] mb-2 px-2.5 py-1 rounded-full bg-[#7c5cfc]/10 border border-[#7c5cfc]/20">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#8A0A9D] mb-2 px-2.5 py-1 rounded-full bg-[#8A0A9D]/10 border border-[#8A0A9D]/20">
             <Sliders className="w-3.5 h-3.5" />
             <span>Studio Control Center</span>
           </div>
@@ -388,7 +388,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               onClick={() => setActiveTab('smtp')}
               className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === 'smtp'
-                  ? 'bg-[#7c5cfc] text-white shadow-[0_4px_20px_-4px_rgba(124,92,252,0.4)]'
+                  ? 'bg-[#8A0A9D] text-white shadow-[0_4px_20px_-4px_rgba(138,10,157,0.4)]'
                   : 'bg-white/[0.03] text-[#9b9cae] hover:bg-white/[0.06] hover:text-white border border-white/[0.04]'
               }`}
             >
@@ -404,7 +404,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
             onClick={() => setActiveTab('contact')}
             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'contact'
-                ? 'bg-[#7c5cfc] text-white shadow-[0_4px_20px_-4px_rgba(124,92,252,0.4)]'
+                ? 'bg-[#8A0A9D] text-white shadow-[0_4px_20px_-4px_rgba(138,10,157,0.4)]'
                 : 'bg-white/[0.03] text-[#9b9cae] hover:bg-white/[0.06] hover:text-white border border-white/[0.04]'
             }`}
           >
@@ -419,7 +419,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
             onClick={() => setActiveTab('faq')}
             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'faq'
-                ? 'bg-[#7c5cfc] text-white shadow-[0_4px_20px_-4px_rgba(124,92,252,0.4)]'
+                ? 'bg-[#8A0A9D] text-white shadow-[0_4px_20px_-4px_rgba(138,10,157,0.4)]'
                 : 'bg-white/[0.03] text-[#9b9cae] hover:bg-white/[0.06] hover:text-white border border-white/[0.04]'
             }`}
           >
@@ -436,7 +436,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
             onClick={() => setActiveTab('general')}
             className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'general'
-                ? 'bg-[#7c5cfc] text-white shadow-[0_4px_20px_-4px_rgba(124,92,252,0.4)]'
+                ? 'bg-[#8A0A9D] text-white shadow-[0_4px_20px_-4px_rgba(138,10,157,0.4)]'
                 : 'bg-white/[0.03] text-[#9b9cae] hover:bg-white/[0.06] hover:text-white border border-white/[0.04]'
             }`}
           >
@@ -458,7 +458,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
                 <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
                   <span className="font-medium">Active Dispatcher</span>
-                  <Mail className="w-4 h-4 text-[#7c5cfc]" />
+                  <Mail className="w-4 h-4 text-[#8A0A9D]" />
                 </div>
                 <div className="text-sm font-semibold text-white truncate" title={smtpConfig.smtpUser}>
                   {smtpConfig.smtpUser}
@@ -471,7 +471,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
                 <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
                   <span className="font-medium">Admin Lead Recipient</span>
-                  <ShieldCheck className="w-4 h-4 text-[#7c5cfc]" />
+                  <ShieldCheck className="w-4 h-4 text-[#8A0A9D]" />
                 </div>
                 <div className="text-sm font-semibold text-white truncate" title={smtpConfig.adminReceiver}>
                   {smtpConfig.adminReceiver}
@@ -502,7 +502,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                     className="p-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#9b9cae] hover:text-white transition-all cursor-pointer"
                     title="Reload from server"
                   >
-                    <RefreshCw className={`w-4 h-4 ${loadingConfig ? 'animate-spin text-[#7c5cfc]' : ''}`} />
+                    <RefreshCw className={`w-4 h-4 ${loadingConfig ? 'animate-spin text-[#8A0A9D]' : ''}`} />
                   </button>
                 </div>
 
@@ -528,7 +528,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           setSmtpConfig({ ...smtpConfig, smtpUser: e.target.value })
                         }
                         placeholder="e.g. uo6214000@gmail.com"
-                        className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-white/20 outline-none transition-colors"
+                        className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-white/20 outline-none transition-colors"
                       />
                     </div>
                     <span className="text-[11px] text-[#71717a] mt-1 block">
@@ -575,7 +575,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           setSmtpConfig({ ...smtpConfig, smtpPass: e.target.value })
                         }
                         placeholder="16-character Google App Password"
-                        className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl pl-10 pr-10 py-3 text-sm font-mono tracking-wider text-white placeholder-white/20 outline-none transition-colors"
+                        className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl pl-10 pr-10 py-3 text-sm font-mono tracking-wider text-white placeholder-white/20 outline-none transition-colors"
                       />
                       {smtpConfig.smtpPass && (
                         <button
@@ -619,7 +619,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           if (!testReceiver) setTestReceiver(e.target.value);
                         }}
                         placeholder="e.g. rafatverse@gmail.com"
-                        className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-white/20 outline-none transition-colors"
+                        className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-white/20 outline-none transition-colors"
                       />
                     </div>
                     <span className="text-[11px] text-[#71717a] mt-1 block">
@@ -632,7 +632,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                     <button
                       type="submit"
                       disabled={savingSmtp}
-                      className="px-6 py-3 rounded-xl bg-[#7c5cfc] hover:bg-[#6e4ce0] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_20px_-4px_rgba(124,92,252,0.5)] disabled:opacity-60"
+                      className="px-6 py-3 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] active:scale-[0.98] text-white text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_20px_-4px_rgba(138,10,157,0.5)] disabled:opacity-60"
                     >
                       {savingSmtp ? (
                         <>
@@ -654,7 +654,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               <div className="lg:col-span-5 space-y-6">
                 <div className="p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08]">
                   <div className="flex items-center gap-2 mb-2">
-                    <Send className="w-4 h-4 text-[#7c5cfc]" />
+                    <Send className="w-4 h-4 text-[#8A0A9D]" />
                     <h3 className="text-base font-bold text-white">
                       Live Delivery Test
                     </h3>
@@ -677,7 +677,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                         value={testReceiver}
                         onChange={(e) => setTestReceiver(e.target.value)}
                         placeholder="Recipient email address"
-                        className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/20 outline-none transition-colors font-mono"
+                        className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/20 outline-none transition-colors font-mono"
                       />
                     </div>
 
@@ -689,12 +689,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                     >
                       {testingSmtp ? (
                         <>
-                          <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#7c5cfc]" />
+                          <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#8A0A9D]" />
                           <span>Transmitting Verification Packet...</span>
                         </>
                       ) : (
                         <>
-                          <Send className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                          <Send className="w-3.5 h-3.5 text-[#8A0A9D]" />
                           <span>Dispatch Test Email</span>
                         </>
                       )}
@@ -798,7 +798,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                       handleCopy(SITE_SETTINGS_SQL, 'sql-migration');
                       showToast('success', 'SQL script copied to clipboard! Paste it into Supabase SQL Editor.');
                     }}
-                    className="px-3.5 py-2 rounded-xl bg-[#7c5cfc]/10 hover:bg-[#7c5cfc]/20 border border-[#7c5cfc]/30 text-xs font-semibold text-[#c4b5fd] hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-[#8A0A9D]/10 hover:bg-[#8A0A9D]/20 border border-[#8A0A9D]/30 text-xs font-semibold text-[#c4b5fd] hover:text-white transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     {copiedKey === 'sql-migration' ? (
                       <>
@@ -846,13 +846,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                         handleCopy(SITE_SETTINGS_SQL, 'sql-migration-box');
                         showToast('success', 'SQL script copied to clipboard!');
                       }}
-                      className="text-xs text-[#7c5cfc] hover:underline flex items-center gap-1 cursor-pointer"
+                      className="text-xs text-[#8A0A9D] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <Copy className="w-3 h-3" />
                       <span>Copy</span>
                     </button>
                   </div>
-                  <pre className="p-4 rounded-xl bg-[#08090d] border border-white/[0.06] text-xs font-mono text-[#c4b5fd] overflow-x-auto max-h-60 selection:bg-[#7c5cfc]/30">
+                  <pre className="p-4 rounded-xl bg-[#08090d] border border-white/[0.06] text-xs font-mono text-[#c4b5fd] overflow-x-auto max-h-60 selection:bg-[#8A0A9D]/30">
                     {SITE_SETTINGS_SQL}
                   </pre>
                 </div>
@@ -865,7 +865,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
                 <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
                   <span className="font-medium">Studio Email</span>
-                  <Mail className="w-4 h-4 text-[#7c5cfc]" />
+                  <Mail className="w-4 h-4 text-[#8A0A9D]" />
                 </div>
                 <div className="text-sm font-semibold text-white truncate" title={contactState.email}>
                   {contactState.email || 'None set'}
@@ -879,7 +879,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
                 <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
                   <span className="font-medium">Phone 1 (Primary)</span>
-                  <Phone className="w-4 h-4 text-[#7c5cfc]" />
+                  <Phone className="w-4 h-4 text-[#8A0A9D]" />
                 </div>
                 <div className="text-sm font-semibold text-white truncate">
                   {contactState.primaryPhone?.trim() ? (
@@ -904,7 +904,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
                 <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
                   <span className="font-medium">Phone 2 (Alternate)</span>
-                  <Phone className="w-4 h-4 text-[#7c5cfc]" />
+                  <Phone className="w-4 h-4 text-[#8A0A9D]" />
                 </div>
                 <div className="text-sm font-semibold text-white truncate">
                   {contactState.secondaryPhone?.trim() ? (
@@ -929,7 +929,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               <div className="p-5 rounded-2xl bg-[#0c0d12] border border-white/[0.08] relative overflow-hidden">
                 <div className="flex items-center justify-between text-xs text-[#71717a] mb-2">
                   <span className="font-medium">Headquarters</span>
-                  <MapPin className="w-4 h-4 text-[#7c5cfc]" />
+                  <MapPin className="w-4 h-4 text-[#8A0A9D]" />
                 </div>
                 <div className="text-sm font-semibold text-white truncate" title={contactState.address}>
                   {contactState.address || 'None set'}
@@ -945,7 +945,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               {/* SECTION 1: Phone Numbers (2 inputs, optional) */}
               <div className="p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#7c5cfc] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#8A0A9D] mb-1">
                     <Phone className="w-3.5 h-3.5" />
                     <span>Telephone Lines</span>
                   </div>
@@ -979,7 +979,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           setContactState({ ...contactState, primaryPhone: e.target.value })
                         }
                         placeholder="e.g. +880 1819-000000"
-                        className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                        className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                       {contactState.primaryPhone && (
                         <button
@@ -1024,7 +1024,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           setContactState({ ...contactState, secondaryPhone: e.target.value })
                         }
                         placeholder="e.g. +880 1711-000000 (Optional)"
-                        className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                        className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                       {contactState.secondaryPhone && (
                         <button
@@ -1053,7 +1053,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               {/* SECTION 2: Email & Address */}
               <div className="p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#7c5cfc] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#8A0A9D] mb-1">
                     <Building className="w-3.5 h-3.5" />
                     <span>Studio Identity</span>
                   </div>
@@ -1083,7 +1083,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           setContactState({ ...contactState, email: e.target.value })
                         }
                         placeholder="contact@gothon.agency"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                     </div>
                     <p className="text-[11px] text-[#71717a]">
@@ -1107,7 +1107,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           setContactState({ ...contactState, address: e.target.value })
                         }
                         placeholder="Dhaka, Bangladesh"
-                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                        className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                     </div>
                     <p className="text-[11px] text-[#71717a]">
@@ -1120,7 +1120,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               {/* SECTION 3: Social Account Links */}
               <div className="p-6 sm:p-8 rounded-3xl bg-[#0c0d12] border border-white/[0.08] space-y-6">
                 <div>
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#7c5cfc] mb-1">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#8A0A9D] mb-1">
                     <Globe className="w-3.5 h-3.5" />
                     <span>Social Presence</span>
                   </div>
@@ -1179,7 +1179,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           }
                         }}
                         placeholder="e.g. instagram.com/gothon.agency"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                     </div>
                     <p className="text-[11px] text-[#71717a]">
@@ -1242,7 +1242,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           }
                         }}
                         placeholder="e.g. facebook.com/gothon"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                     </div>
                     <p className="text-[11px] text-[#71717a]">
@@ -1305,7 +1305,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                           }
                         }}
                         placeholder="e.g. linkedin.com/company/gothon"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-xs sm:text-sm text-white placeholder-[#52525b] outline-none transition-all"
                       />
                     </div>
                     <p className="text-[11px] text-[#71717a]">
@@ -1328,7 +1328,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
               <div className="p-6 sm:p-8 rounded-3xl bg-[#08090d] border border-white/[0.06] space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#a1a1aa]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#8A0A9D]" />
                     <span>Live Public Footer Preview</span>
                   </div>
                   <span className="text-[11px] text-[#71717a] font-mono">
@@ -1344,14 +1344,14 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                   <ul className="space-y-2.5 text-xs sm:text-sm text-[#a1a1aa]">
                     {/* Email */}
                     <li className="flex items-center gap-2.5">
-                      <Mail className="w-3.5 h-3.5 text-[#7c5cfc] flex-shrink-0" />
+                      <Mail className="w-3.5 h-3.5 text-[#8A0A9D] flex-shrink-0" />
                       <span className="text-white font-medium">{contactState.email || 'None'}</span>
                     </li>
 
                     {/* Phone 1 */}
                     {contactState.primaryPhone?.trim() ? (
                       <li className="flex items-center gap-2.5">
-                        <Phone className="w-3.5 h-3.5 text-[#7c5cfc] flex-shrink-0" />
+                        <Phone className="w-3.5 h-3.5 text-[#8A0A9D] flex-shrink-0" />
                         <span className="text-[#e4e4e7]">{contactState.primaryPhone}</span>
                       </li>
                     ) : (
@@ -1364,7 +1364,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                     {/* Phone 2 */}
                     {contactState.secondaryPhone?.trim() ? (
                       <li className="flex items-center gap-2.5">
-                        <Phone className="w-3.5 h-3.5 text-[#7c5cfc] flex-shrink-0" />
+                        <Phone className="w-3.5 h-3.5 text-[#8A0A9D] flex-shrink-0" />
                         <span className="text-[#e4e4e7]">{contactState.secondaryPhone}</span>
                       </li>
                     ) : (
@@ -1377,7 +1377,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                     {/* Address */}
                     {contactState.address?.trim() && (
                       <li className="flex items-center gap-2.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#7c5cfc] flex-shrink-0" />
+                        <MapPin className="w-3.5 h-3.5 text-[#8A0A9D] flex-shrink-0" />
                         <span>{contactState.address}</span>
                       </li>
                     )}
@@ -1433,7 +1433,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
                 <button
                   type="submit"
                   disabled={savingContact}
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#7c5cfc] hover:bg-[#6b4bf2] text-white text-xs sm:text-sm font-semibold shadow-[0_4px_20px_-4px_rgba(124,92,252,0.5)] transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-xs sm:text-sm font-semibold shadow-[0_4px_20px_-4px_rgba(138,10,157,0.5)] transition-all cursor-pointer disabled:opacity-50"
                 >
                   {savingContact ? (
                     <>
@@ -1477,14 +1477,14 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
             {/* Upcoming Features Preview */}
             <div className="max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 text-left">
               <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                <Sliders className="w-4 h-4 text-[#7c5cfc] mb-1.5" />
+                <Sliders className="w-4 h-4 text-[#8A0A9D] mb-1.5" />
                 <h4 className="text-xs font-semibold text-white">Drag & Drop Order</h4>
                 <p className="text-[11px] text-[#71717a] mt-0.5">
                   Arrange questions in priority order
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                <Sparkles className="w-4 h-4 text-[#7c5cfc] mb-1.5" />
+                <Sparkles className="w-4 h-4 text-[#8A0A9D] mb-1.5" />
                 <h4 className="text-xs font-semibold text-white">Categorized Questions</h4>
                 <p className="text-[11px] text-[#71717a] mt-0.5">
                   Filter by Strategy, Development, Pricing

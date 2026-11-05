@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -79,17 +80,10 @@ export const WhyGothonSection: React.FC = () => {
       aria-label="Why Gothon"
       className="relative w-full bg-[#08080a] text-[#f5f5f7] py-24 sm:py-28 md:py-32 lg:py-36 px-6 sm:px-10 lg:px-16 border-t border-white/[0.05] overflow-hidden"
     >
-      {/* Subtle atmospheric ambient glow composition */}
-      <div
-        className="absolute top-1/4 -right-24 w-[520px] h-[520px] rounded-full bg-[#7c5cfc]/[0.055] blur-[140px] pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-16 -left-16 w-[420px] h-[420px] rounded-full bg-[#5b2bb5]/[0.035] blur-[130px] pointer-events-none"
-        aria-hidden="true"
-      />
+      {/* Dynamic Glowing Ambient Blobs with #8A0A9D & #4C0560 */}
+      <GlowingBlobs variant="why" />
 
-      <div className="relative max-w-7xl mx-auto">
+      <div className="relative max-w-7xl mx-auto z-10">
         {/* Asymmetric Editorial Grid: Confident Typography (Left) + Editorial Reason Wall (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-14 lg:gap-16 xl:gap-24 items-start">
           
@@ -113,10 +107,10 @@ export const WhyGothonSection: React.FC = () => {
 
             {/* Subtle editorial cadence line */}
             <div
-              className="hidden lg:flex items-center gap-3 mt-10 text-xs tracking-widest uppercase font-mono text-[#7c5cfc]/70 pointer-events-none"
+              className="hidden lg:flex items-center gap-3 mt-10 text-xs tracking-widest uppercase font-mono text-[#8A0A9D]/90 pointer-events-none"
               aria-hidden="true"
             >
-              <span className="w-8 h-[1px] bg-[#7c5cfc]/40" />
+              <span className="w-8 h-[1px] bg-[#8A0A9D]/50" />
               <span>Working Philosophy</span>
             </div>
           </div>
@@ -153,7 +147,7 @@ export const WhyGothonSection: React.FC = () => {
                     className="hidden sm:flex items-center justify-end pl-4 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                     aria-hidden="true"
                   >
-                    <span className="w-4 h-[1px] bg-[#7c5cfc] transition-all duration-300 group-hover:w-6" />
+                    <span className="w-4 h-[1px] bg-[#8A0A9D] transition-all duration-300 group-hover:w-6" />
                   </div>
                 </div>
               ))}

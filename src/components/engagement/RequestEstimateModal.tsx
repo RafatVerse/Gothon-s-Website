@@ -173,7 +173,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="py-2.5 px-7 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-[#7c5cfc] hover:bg-[#6d4cf4] transition-colors cursor-pointer"
+              className="py-2.5 px-7 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] transition-colors cursor-pointer"
             >
               Done
             </button>
@@ -182,7 +182,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
           /* Form Screen */
           <div>
             <div className="mb-4 sm:mb-6 pr-6">
-              <span className="text-[10px] sm:text-xs font-body uppercase tracking-[0.2em] font-semibold text-[#7c5cfc]">
+              <span className="text-[10px] sm:text-xs font-body uppercase tracking-[0.2em] font-semibold text-[#8A0A9D]">
                 07 — Request an Estimate
               </span>
               <h3 className="mt-1 font-display text-lg sm:text-2xl font-bold uppercase tracking-tight text-white">
@@ -224,7 +224,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Rafat Hossain"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-white text-xs sm:text-sm font-body outline-none transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-white text-xs sm:text-sm font-body outline-none transition-colors"
                   />
                 </div>
 
@@ -238,7 +238,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g. you@company.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-white text-xs sm:text-sm font-body outline-none transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-white text-xs sm:text-sm font-body outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -252,7 +252,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   placeholder="e.g. Acme Studio"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-white text-xs sm:text-sm font-body outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-white text-xs sm:text-sm font-body outline-none transition-colors"
                 />
               </div>
 
@@ -265,7 +265,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Add any specific context, deadlines, or expectations..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] text-white text-xs sm:text-sm font-body outline-none transition-colors resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] text-white text-xs sm:text-sm font-body outline-none transition-colors resize-none"
                 />
               </div>
 
@@ -273,7 +273,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto px-6 py-3 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#7c5cfc] to-[#6366f1] hover:opacity-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+                  className="w-full sm:w-auto px-6 py-3 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#8A0A9D] via-[#770887] to-[#4C0560] hover:opacity-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[0_6px_20px_-6px_rgba(138,10,157,0.5)]"
                 >
                   {isSubmitting ? (
                     <>
@@ -301,7 +301,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
               </div>
 
               <div className="pt-1 flex items-center gap-1.5 text-[10px] sm:text-[11px] font-body text-[#71717a]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#7c5cfc] flex-shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#8A0A9D] flex-shrink-0" />
                 <span>Zero obligations. All proposals are confirmed via mutual agreement.</span>
               </div>
             </form>

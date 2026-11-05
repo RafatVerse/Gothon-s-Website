@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRight, HelpCircle, Sparkles } from 'lucide-react';
 import { Navigation } from '../components/Navigation';
 import { Footer } from '../components/Footer';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 import { EngagementHero } from '../components/engagement/EngagementHero';
 import { EngagementBillingSelector } from '../components/engagement/EngagementBillingSelector';
 import { EngagementLevelSelector } from '../components/engagement/EngagementLevelSelector';
@@ -104,7 +105,7 @@ export const EngagementPage: React.FC<EngagementPageProps> = ({
       : `$${estimate.minTotal}–$${estimate.maxTotal}`;
 
   return (
-    <div className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#7c5cfc]/30 selection:text-white pb-24 lg:pb-0">
+    <div className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#8A0A9D]/30 selection:text-white pb-24 lg:pb-0">
       {/* Universal Navigation */}
       <Navigation
         onNavigateHome={onNavigateHome}
@@ -115,15 +116,8 @@ export const EngagementPage: React.FC<EngagementPageProps> = ({
       />
 
       <main className="relative w-full overflow-hidden">
-        {/* Subtle atmospheric ambient glow composition */}
-        <div
-          aria-hidden="true"
-          className="absolute top-40 -left-24 w-[540px] h-[540px] rounded-full bg-[#7c5cfc]/[0.05] blur-[150px] pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute top-1/2 -right-20 w-[480px] h-[480px] rounded-full bg-[#5b2bb5]/[0.04] blur-[140px] pointer-events-none"
-        />
+        {/* Dynamic Glowing Ambient Blobs */}
+        <GlowingBlobs variant="page" />
 
         {/* 01 — Hero Introduction */}
         <EngagementHero />
@@ -195,9 +189,9 @@ export const EngagementPage: React.FC<EngagementPageProps> = ({
 
               {/* 06 & 07 — In-line Final Engagement Summary Block */}
               {estimate.itemCount > 0 && (
-                <div className="mt-12 sm:mt-16 p-5 sm:p-7 md:p-9 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#16142a]/80 to-[#0e0d1a]/80 border border-[#7c5cfc]/30 shadow-[0_16px_40px_-15px_rgba(124,92,252,0.25)] flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
+                <div className="mt-12 sm:mt-16 p-5 sm:p-7 md:p-9 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#220c2a]/80 to-[#120716]/80 border border-[#8A0A9D]/40 shadow-[0_16px_40px_-15px_rgba(138,10,157,0.35)] flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
                   <div className="space-y-1.5 sm:space-y-2 min-w-0">
-                    <div className="flex items-center gap-2 text-[10px] sm:text-xs font-body uppercase tracking-[0.2em] font-semibold text-[#a78bfa]">
+                    <div className="flex items-center gap-2 text-[10px] sm:text-xs font-body uppercase tracking-[0.2em] font-semibold text-[#e9d5ff]">
                       <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
                       <span>Engagement Summary</span>
                     </div>
@@ -222,7 +216,7 @@ export const EngagementPage: React.FC<EngagementPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(true)}
-                    className="py-3 px-6 sm:py-3.5 sm:px-7 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#7c5cfc] via-[#6d4cf4] to-[#5833e2] hover:opacity-95 shadow-[0_10px_25px_-5px_rgba(124,92,252,0.5)] transition-all flex items-center justify-center gap-2 cursor-pointer flex-shrink-0 self-start md:self-center group"
+                    className="py-3 px-6 sm:py-3.5 sm:px-7 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#8A0A9D] via-[#770887] to-[#4C0560] hover:opacity-95 shadow-[0_10px_25px_-5px_rgba(138,10,157,0.5)] transition-all flex items-center justify-center gap-2 cursor-pointer flex-shrink-0 self-start md:self-center group"
                   >
                     <span>Request an Estimate</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

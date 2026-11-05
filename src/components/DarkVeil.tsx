@@ -269,7 +269,7 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
 };
 
 export const DarkVeil: React.FC<DarkVeilProps> = ({
-  color = '#7c5cfc',
+  color = '#8A0A9D',
   speed = 0.4,
   scale = 1,
   rotation = 0,

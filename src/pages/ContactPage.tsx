@@ -18,6 +18,7 @@ import { Footer } from '../components/Footer';
 import { Navigation } from '../components/Navigation';
 import { useContactInfo } from '../lib/contact';
 import { ENABLE_INQUIRY_SUBMISSION } from '../lib/features';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 
 interface ContactPageProps {
   onNavigateHome: () => void;
@@ -204,7 +205,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
   return (
     <div
       ref={pageContainerRef}
-      className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#7c5cfc]/30 selection:text-white"
+      className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#8A0A9D]/30 selection:text-white"
     >
       {/* Universal Quiet Navigation */}
       <Navigation
@@ -214,15 +215,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
       />
 
       <main id="main-content" className="relative w-full pt-32 sm:pt-36 md:pt-40 pb-20 sm:pb-28 overflow-hidden">
-        {/* Subtle atmospheric ambient glow composition */}
-        <div
-          aria-hidden="true"
-          className="absolute top-20 -left-24 w-[520px] h-[520px] rounded-full bg-[#7c5cfc]/[0.055] blur-[150px] pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute bottom-40 -right-24 w-[480px] h-[480px] rounded-full bg-[#5b2bb5]/[0.04] blur-[140px] pointer-events-none"
-        />
+        {/* Dynamic Glowing Ambient Blobs with #8A0A9D & #4C0560 */}
+        <GlowingBlobs variant="page" />
 
         <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
           
@@ -236,7 +230,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 {/* Back to Home Breadcrumb & Practice Tag */}
                 <div
                   ref={heroBadgeRef}
-                  className="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#7c5cfc] mb-5 sm:mb-6"
+                  className="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#8A0A9D] mb-5 sm:mb-6"
                 >
                   <button
                     type="button"
@@ -246,7 +240,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                     <span>← Gothon Studio</span>
                   </button>
                   <span className="text-white/20">/</span>
-                  <span className="text-[#7c5cfc] font-semibold">Start a Conversation</span>
+                  <span className="text-[#8A0A9D] font-semibold">Start a Conversation</span>
                 </div>
 
                 {/* Hero Title masked reveal */}
@@ -280,7 +274,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                     className="absolute inset-0 rounded-full opacity-50"
                     style={{
                       background:
-                        'radial-gradient(circle at 45% 45%, rgba(124, 92, 252, 0.25) 0%, rgba(124, 92, 252, 0.04) 55%, transparent 75%)',
+                        'radial-gradient(circle at 45% 45%, rgba(138, 10, 157, 0.3) 0%, rgba(76, 5, 96, 0.1) 55%, transparent 75%)',
                     }}
                   />
 
@@ -293,12 +287,12 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                   >
                     <circle cx="120" cy="120" r="110" stroke="currentColor" strokeOpacity="0.06" strokeWidth="1" strokeDasharray="3 6" />
                     <circle cx="120" cy="120" r="75" stroke="currentColor" strokeOpacity="0.09" strokeWidth="1" />
-                    <circle cx="120" cy="120" r="45" stroke="#7c5cfc" strokeOpacity="0.35" strokeWidth="1.2" />
+                    <circle cx="120" cy="120" r="45" stroke="#8A0A9D" strokeOpacity="0.35" strokeWidth="1.2" />
 
                     {/* Coordinate crosshair & focal dot */}
-                    <line x1="120" y1="110" x2="120" y2="130" stroke="#7c5cfc" strokeOpacity="0.6" strokeWidth="1" />
-                    <line x1="110" y1="120" x2="130" y2="120" stroke="#7c5cfc" strokeOpacity="0.6" strokeWidth="1" />
-                    <circle cx="120" cy="120" r="2.5" fill="#7c5cfc" />
+                    <line x1="120" y1="110" x2="120" y2="130" stroke="#8A0A9D" strokeOpacity="0.6" strokeWidth="1" />
+                    <line x1="110" y1="120" x2="130" y2="120" stroke="#8A0A9D" strokeOpacity="0.6" strokeWidth="1" />
+                    <circle cx="120" cy="120" r="2.5" fill="#8A0A9D" />
 
                     {/* Dynamic orbit arc */}
                     <path
@@ -310,8 +304,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
 
                     <defs>
                       <linearGradient id="contactHeroGrad" x1="40" y1="180" x2="230" y2="60" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#7c5cfc" stopOpacity="0.8" />
-                        <stop offset="1" stopColor="#7c5cfc" stopOpacity="0.1" />
+                        <stop stopColor="#8A0A9D" stopOpacity="0.8" />
+                        <stop offset="1" stopColor="#4C0560" stopOpacity="0.1" />
                       </linearGradient>
                     </defs>
                   </svg>
@@ -334,15 +328,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 <div
                   className="absolute -top-24 -right-24 w-48 h-48 rounded-full pointer-events-none opacity-40 group-hover:opacity-70 transition-opacity duration-500"
                   style={{
-                    background: 'radial-gradient(circle, rgba(124, 92, 252, 0.3) 0%, transparent 70%)',
+                    background: 'radial-gradient(circle, rgba(138, 10, 157, 0.35) 0%, transparent 70%)',
                   }}
                   aria-hidden="true"
                 />
 
                 <div className="relative z-10">
                   {/* Primary Eyebrow */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7c5cfc]/10 border border-[#7c5cfc]/30 text-xs sm:text-sm font-medium text-[#9d84ff] mb-6">
-                    <Mail className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8A0A9D]/15 border border-[#8A0A9D]/35 text-xs sm:text-sm font-medium text-[#f5d0fe] mb-6">
+                    <Mail className="w-3.5 h-3.5 text-[#8A0A9D]" />
                     <span>Direct Communication</span>
                   </div>
 
@@ -357,15 +351,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                   {/* Highlights list */}
                   <div className="space-y-3.5 mb-8 pt-4 border-t border-white/[0.06]">
                     <div className="flex items-center gap-3 text-xs sm:text-sm text-[#a1a1aa]">
-                      <Clock className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+                      <Clock className="w-4 h-4 text-[#8A0A9D] flex-shrink-0" />
                       <span>Guaranteed response within 24 hours</span>
                     </div>
                     <div className="flex items-center gap-3 text-xs sm:text-sm text-[#a1a1aa]">
-                      <Building2 className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+                      <Building2 className="w-4 h-4 text-[#8A0A9D] flex-shrink-0" />
                       <span>Reviewed directly by our strategy & tech leads</span>
                     </div>
                     <div className="flex items-center gap-3 text-xs sm:text-sm text-[#a1a1aa]">
-                      <Shield className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+                      <Shield className="w-4 h-4 text-[#8A0A9D] flex-shrink-0" />
                       <span>Strict confidentiality and NDA compliance</span>
                     </div>
                   </div>
@@ -376,7 +370,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                     Prefer direct email? You can also reach our leadership desk directly at{' '}
                     <a
                       href={`mailto:${contactInfo.email}`}
-                      className="text-[#9d84ff] hover:underline"
+                      className="text-[#f5d0fe] hover:underline"
                     >
                       {contactInfo.email}
                     </a>
@@ -389,8 +383,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                   ===================================================================== */}
               <div className="lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-[#0c0d12] border border-white/[0.08]">
                 <div className="mb-6 sm:mb-8">
-                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#9d84ff] mb-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc]" />
+                  <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#f5d0fe] mb-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] shadow-sm shadow-[#8A0A9D]" />
                     <span>Written Inquiry</span>
                   </div>
 
@@ -405,7 +399,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                 {isSuccess ? (
                   /* Refined Success State */
                   <div className="py-12 px-6 text-center rounded-xl bg-white/[0.02] border border-white/[0.08]">
-                    <div className="w-12 h-12 rounded-full bg-[#7c5cfc]/20 border border-[#7c5cfc]/40 flex items-center justify-center mx-auto mb-4 text-[#7c5cfc]">
+                    <div className="w-12 h-12 rounded-full bg-[#8A0A9D]/20 border border-[#8A0A9D]/40 flex items-center justify-center mx-auto mb-4 text-[#8A0A9D]">
                       <CheckCircle2 className="w-6 h-6" />
                     </div>
                     <h3 className="font-display text-xl sm:text-2xl font-bold text-[#f5f5f7] mb-2">
@@ -454,17 +448,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                             <span className="text-[#a1a1aa]">Direct Contact:</span>
                             <a
                               href={`mailto:${contactInfo.email}`}
-                              className="text-white hover:text-[#7c5cfc] underline underline-offset-2 transition-colors inline-flex items-center gap-1.5"
+                              className="text-white hover:text-[#8A0A9D] underline underline-offset-2 transition-colors inline-flex items-center gap-1.5"
                             >
-                              <Mail className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                              <Mail className="w-3.5 h-3.5 text-[#8A0A9D]" />
                               <span>{contactInfo.email}</span>
                             </a>
                             {contactInfo.primaryPhone && (
                               <a
                                 href={`tel:${contactInfo.primaryPhone.replace(/\s+/g, '')}`}
-                                className="text-white hover:text-[#7c5cfc] underline underline-offset-2 transition-colors inline-flex items-center gap-1.5"
+                                className="text-white hover:text-[#8A0A9D] underline underline-offset-2 transition-colors inline-flex items-center gap-1.5"
                               >
-                                <Phone className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                                <Phone className="w-3.5 h-3.5 text-[#8A0A9D]" />
                                 <span>{contactInfo.primaryPhone}</span>
                               </a>
                             )}
@@ -486,7 +480,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                       {/* Name Field */}
                       <div>
                         <label htmlFor="inquiry-name" className="block text-sm font-medium text-[#e4e4e7] mb-2">
-                          Your Name <span className="text-[#7c5cfc]">*</span>
+                          Your Name <span className="text-[#8A0A9D]">*</span>
                         </label>
                         <input
                           id="inquiry-name"
@@ -498,7 +492,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                             if (errors.name) setErrors({ ...errors, name: '' });
                           }}
                           placeholder="e.g. Alex Morgan"
-                          className={`w-full px-4 py-3 rounded-xl bg-white/[0.03] border text-sm sm:text-base text-[#f5f5f7] placeholder-[#71717a] transition-all duration-200 focus:outline-none focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] ${
+                          className={`w-full px-4 py-3 rounded-xl bg-white/[0.03] border text-sm sm:text-base text-[#f5f5f7] placeholder-[#71717a] transition-all duration-200 focus:outline-none focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] ${
                             errors.name ? 'border-rose-500/60' : 'border-white/[0.08] hover:border-white/20'
                           }`}
                         />
@@ -508,7 +502,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                       {/* Email Field */}
                       <div>
                         <label htmlFor="inquiry-email" className="block text-sm font-medium text-[#e4e4e7] mb-2">
-                          Email Address <span className="text-[#7c5cfc]">*</span>
+                          Email Address <span className="text-[#8A0A9D]">*</span>
                         </label>
                         <input
                           id="inquiry-email"
@@ -520,7 +514,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                             if (errors.email) setErrors({ ...errors, email: '' });
                           }}
                           placeholder="alex@company.com"
-                          className={`w-full px-4 py-3 rounded-xl bg-white/[0.03] border text-sm sm:text-base text-[#f5f5f7] placeholder-[#71717a] transition-all duration-200 focus:outline-none focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] ${
+                          className={`w-full px-4 py-3 rounded-xl bg-white/[0.03] border text-sm sm:text-base text-[#f5f5f7] placeholder-[#71717a] transition-all duration-200 focus:outline-none focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] ${
                             errors.email ? 'border-rose-500/60' : 'border-white/[0.08] hover:border-white/20'
                           }`}
                         />
@@ -539,7 +533,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                         value={formValues.company}
                         onChange={(e) => setFormValues({ ...formValues, company: e.target.value })}
                         placeholder="Studio, brand, or venture name"
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-sm sm:text-base text-[#f5f5f7] placeholder-[#71717a] transition-all duration-200 focus:outline-none focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc]"
+                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-sm sm:text-base text-[#f5f5f7] placeholder-[#71717a] transition-all duration-200 focus:outline-none focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D]"
                       />
                     </div>
 
@@ -553,7 +547,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                         id="inquiry-service-dropdown-btn"
                         type="button"
                         onClick={() => setServiceDropdownOpen(!serviceDropdownOpen)}
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-sm sm:text-base text-[#f5f5f7] flex items-center justify-between transition-all duration-200 focus:outline-none focus:border-[#7c5cfc] cursor-pointer text-left"
+                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-sm sm:text-base text-[#f5f5f7] flex items-center justify-between transition-all duration-200 focus:outline-none focus:border-[#8A0A9D] cursor-pointer text-left"
                         aria-haspopup="listbox"
                         aria-expanded={serviceDropdownOpen}
                       >
@@ -579,13 +573,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                               }}
                               className={`w-full px-4 py-2.5 text-left text-sm flex items-center justify-between transition-colors cursor-pointer ${
                                 formValues.service === srv
-                                  ? 'bg-[#7c5cfc]/15 text-white font-medium'
+                                  ? 'bg-[#8A0A9D]/20 text-white font-medium'
                                   : 'text-[#a1a1aa] hover:bg-white/[0.04] hover:text-white'
                               }`}
                             >
                               <span>{srv}</span>
                               {formValues.service === srv && (
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc]" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D]" />
                               )}
                             </button>
                           ))}
@@ -596,7 +590,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                     {/* Message Field */}
                     <div>
                       <label htmlFor="inquiry-message" className="block text-sm font-medium text-[#e4e4e7] mb-2">
-                        Message <span className="text-[#7c5cfc]">*</span>
+                        Message <span className="text-[#8A0A9D]">*</span>
                       </label>
                       <textarea
                         id="inquiry-message"
@@ -608,7 +602,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                           if (errors.message) setErrors({ ...errors, message: '' });
                         }}
                         placeholder="Tell us about your project, timeline, or current challenge..."
-                        className={`w-full px-4 py-3 rounded-xl bg-white/[0.03] border text-sm sm:text-base text-[#f5f5f7] placeholder-[#71717a] transition-all duration-200 focus:outline-none focus:border-[#7c5cfc] focus:ring-1 focus:ring-[#7c5cfc] resize-y min-h-[110px] ${
+                        className={`w-full px-4 py-3 rounded-xl bg-white/[0.03] border text-sm sm:text-base text-[#f5f5f7] placeholder-[#71717a] transition-all duration-200 focus:outline-none focus:border-[#8A0A9D] focus:ring-1 focus:ring-[#8A0A9D] resize-y min-h-[110px] ${
                           errors.message ? 'border-rose-500/60' : 'border-white/[0.08] hover:border-white/20'
                         }`}
                       />
@@ -621,7 +615,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                         id="inquiry-submit-btn"
                         type="submit"
                         disabled={isSubmitting}
-                        className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#7c5cfc] hover:bg-[#6e4ce0] text-white font-medium text-sm sm:text-base transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-[0_6px_25px_-6px_rgba(124,92,252,0.5)]"
+                        className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] text-white font-medium text-sm sm:text-base transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-[0_6px_25px_-6px_rgba(138,10,157,0.55)]"
                       >
                         {isSubmitting ? (
                           <>

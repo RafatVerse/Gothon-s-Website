@@ -14,7 +14,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   onNavigateAbout,
 }) => {
   return (
-    <div className="min-h-screen bg-[#08080a] text-[#f4f4f6] flex flex-col justify-between selection:bg-[#7c5cfc]/30 selection:text-white">
+    <div className="min-h-screen bg-[#08080a] text-[#f4f4f6] flex flex-col justify-between selection:bg-[#8A0A9D]/30 selection:text-white">
       {/* Header */}
       <header className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-8 flex items-center justify-between border-b border-white/[0.06]">
         <a
@@ -47,7 +47,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
         {/* Subtle atmospheric ambient glow */}
         <div
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] bg-[#7c5cfc]/[0.055] blur-[160px] rounded-full pointer-events-none"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] bg-[#8A0A9D]/[0.08] blur-[160px] rounded-full pointer-events-none"
         />
 
         <div className="relative z-10 flex flex-col items-center">
@@ -72,9 +72,9 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
               e.preventDefault();
               onNavigateHome();
             }}
-            className="flex flex-col items-center justify-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] hover:border-[#7c5cfc]/50 transition-all text-center group cursor-pointer"
+            className="flex flex-col items-center justify-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] hover:border-[#8A0A9D]/50 transition-all text-center group cursor-pointer"
           >
-            <Home className="w-5 h-5 text-[#71717a] group-hover:text-[#c4b5fd] mb-3 transition-colors" />
+            <Home className="w-5 h-5 text-[#71717a] group-hover:text-[#e9d5ff] mb-3 transition-colors" />
             <span className="text-sm font-medium text-white mb-1">Homepage</span>
             <span className="text-xs text-[#71717a]">Primary studio overview</span>
           </a>
@@ -85,9 +85,9 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
               e.preventDefault();
               onNavigateAbout();
             }}
-            className="flex flex-col items-center justify-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] hover:border-[#7c5cfc]/50 transition-all text-center group cursor-pointer"
+            className="flex flex-col items-center justify-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] hover:border-[#8A0A9D]/50 transition-all text-center group cursor-pointer"
           >
-            <Compass className="w-5 h-5 text-[#71717a] group-hover:text-[#c4b5fd] mb-3 transition-colors" />
+            <Compass className="w-5 h-5 text-[#71717a] group-hover:text-[#e9d5ff] mb-3 transition-colors" />
             <span className="text-sm font-medium text-white mb-1">About Studio</span>
             <span className="text-xs text-[#71717a]">Disciplines and team</span>
           </a>
@@ -98,9 +98,9 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
               e.preventDefault();
               onNavigateContact();
             }}
-            className="flex flex-col items-center justify-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] hover:border-[#7c5cfc]/50 transition-all text-center group cursor-pointer"
+            className="flex flex-col items-center justify-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] hover:border-[#8A0A9D]/50 transition-all text-center group cursor-pointer"
           >
-            <Mail className="w-5 h-5 text-[#71717a] group-hover:text-[#c4b5fd] mb-3 transition-colors" />
+            <Mail className="w-5 h-5 text-[#71717a] group-hover:text-[#e9d5ff] mb-3 transition-colors" />
             <span className="text-sm font-medium text-white mb-1">Inquiries</span>
             <span className="text-xs text-[#71717a]">Start a conversation</span>
           </a>

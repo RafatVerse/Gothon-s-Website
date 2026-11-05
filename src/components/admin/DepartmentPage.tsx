@@ -151,7 +151,7 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#7c5cfc]/30 selection:text-white">
+    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#8A0A9D]/30 selection:text-white">
       {/* Top Header Bar */}
       <header className="sticky top-0 z-40 bg-[#0a0b10]/95 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-8 py-3.5 flex items-center justify-between relative">
         <div className="flex items-center z-10">
@@ -174,7 +174,7 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
         </div>
 
         <div className="flex items-center gap-2 z-10">
-          <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#7c5cfc]/15 text-[#c4b5fd] border border-[#7c5cfc]/20 whitespace-nowrap">
+          <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#8A0A9D]/15 text-[#c4b5fd] border border-[#8A0A9D]/20 whitespace-nowrap">
             {departments.length} {departments.length === 1 ? 'Dept' : 'Depts'}
           </span>
         </div>
@@ -192,7 +192,7 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
         {/* Add New Department Card */}
         <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] mb-6 shadow-xl relative overflow-hidden">
           <div className="flex items-center gap-2.5 mb-4">
-            <div className="p-2 rounded-xl bg-[#7c5cfc]/15 text-[#c4b5fd]">
+            <div className="p-2 rounded-xl bg-[#8A0A9D]/15 text-[#c4b5fd]">
               <Layers className="w-4 h-4" />
             </div>
             <div>
@@ -207,12 +207,12 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
               value={newDeptInput}
               onChange={(e) => setNewDeptInput(e.target.value)}
               placeholder="e.g. Motion & 3D, Creative Tech, Strategy..."
-              className="w-full sm:flex-1 bg-[#13141c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none transition-colors"
+              className="w-full sm:flex-1 bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-white/30 outline-none transition-colors"
             />
             <button
               type="submit"
               disabled={adding || !newDeptInput.trim()}
-              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] disabled:opacity-50 text-white text-xs font-semibold transition-all cursor-pointer shadow-md shadow-[#7c5cfc]/25 hover:shadow-[#7c5cfc]/40"
+              className="w-full sm:w-auto flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] disabled:opacity-50 text-white text-xs font-semibold transition-all cursor-pointer shadow-md shadow-[#8A0A9D]/25 hover:shadow-[#8A0A9D]/40"
             >
               <Plus className="w-4 h-4" />
               <span>{adding ? 'Adding...' : 'Add Department'}</span>
@@ -286,7 +286,7 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
                             autoFocus
                             value={editValue}
                             onChange={(e) => setEditValue(e.target.value)}
-                            className="flex-1 bg-[#0d0e14] border border-[#7c5cfc] rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none"
+                            className="flex-1 bg-[#0d0e14] border border-[#8A0A9D] rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none"
                           />
                           <button
                             type="button"
@@ -308,7 +308,7 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
                         </div>
                       ) : (
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-2.5 h-2.5 rounded-full bg-[#7c5cfc] flex-shrink-0" />
+                          <div className="w-2.5 h-2.5 rounded-full bg-[#8A0A9D] flex-shrink-0" />
                           <div className="min-w-0">
                             <span className="text-sm font-semibold text-white block truncate">
                               {dept}

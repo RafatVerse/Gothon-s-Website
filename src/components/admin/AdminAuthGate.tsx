@@ -154,8 +154,8 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
     return (
       <div className="min-h-screen w-full flex flex-col items-center justify-center p-6 bg-[#07080b] font-sans">
         <div className="relative flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full border-2 border-[#7c5cfc]/30 border-t-[#7c5cfc] animate-spin" />
-          <Fingerprint className="w-5 h-5 text-[#7c5cfc] absolute" />
+          <div className="w-12 h-12 rounded-full border-2 border-[#8A0A9D]/30 border-t-[#8A0A9D] animate-spin" />
+          <Fingerprint className="w-5 h-5 text-[#8A0A9D] absolute" />
         </div>
         <p className="text-xs font-medium text-[#8e90a2] tracking-wider uppercase mt-4">
           Authenticating Enclave...
@@ -168,7 +168,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
     <div className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-[#07080b] text-[#f4f4f7] font-sans antialiased relative overflow-hidden select-none">
       {/* Background Soft Glow Aura (iOS Depth) */}
       <div
-        className="pointer-events-none absolute w-[500px] h-[500px] rounded-full bg-gradient-to-br from-[#7c5cfc]/15 via-[#6366f1]/10 to-transparent blur-[140px] opacity-70 transform -translate-y-12"
+        className="pointer-events-none absolute w-[500px] h-[500px] rounded-full bg-gradient-to-br from-[#8A0A9D]/15 via-[#6366f1]/10 to-transparent blur-[140px] opacity-70 transform -translate-y-12"
         aria-hidden="true"
       />
 
@@ -204,7 +204,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
 
         {/* Title & Description */}
         <div className="mb-7">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#7c5cfc]/10 border border-[#7c5cfc]/25 text-[11px] font-semibold tracking-wider uppercase text-[#a78bfa] mb-2.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#8A0A9D]/10 border border-[#8A0A9D]/25 text-[11px] font-semibold tracking-wider uppercase text-[#a78bfa] mb-2.5">
             <Shield className="w-3 h-3" />
             <span>{step === 'pin' ? 'Gothon Studio Admin' : 'Security Verification'}</span>
           </div>
@@ -278,7 +278,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
                   autoFocus
                   autoComplete="current-password"
                   maxLength={12}
-                  className="w-full bg-[#181a24]/90 border border-white/[0.12] focus:border-[#7c5cfc] rounded-2xl pl-11 pr-11 py-3.5 text-center text-lg tracking-[0.25em] text-white placeholder-white/20 outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] focus:ring-2 focus:ring-[#7c5cfc]/20 font-mono"
+                  className="w-full bg-[#181a24]/90 border border-white/[0.12] focus:border-[#8A0A9D] rounded-2xl pl-11 pr-11 py-3.5 text-center text-lg tracking-[0.25em] text-white placeholder-white/20 outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] focus:ring-2 focus:ring-[#8A0A9D]/20 font-mono"
                 />
 
                 {pin && (
@@ -300,7 +300,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
             {/* iOS Primary Unlock Action Button */}
             <button
               type="submit"
-              className="w-full py-3.5 rounded-2xl bg-[#7c5cfc] hover:bg-[#6e4ce0] active:scale-[0.98] text-white text-sm font-medium tracking-wide transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_24px_-6px_rgba(124,92,252,0.5)] hover:shadow-[0_12px_32px_-6px_rgba(124,92,252,0.65)]"
+              className="w-full py-3.5 rounded-2xl bg-[#8A0A9D] hover:bg-[#4C0560] active:scale-[0.98] text-white text-sm font-medium tracking-wide transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_24px_-6px_rgba(138,10,157,0.5)] hover:shadow-[0_12px_32px_-6px_rgba(138,10,157,0.65)]"
             >
               <span>Unlock Admin Panel</span>
               <ArrowRight className="w-4 h-4" />
@@ -308,7 +308,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
 
             {/* iOS Security Micro-Badge */}
             <div className="pt-1 flex items-center justify-center gap-1.5 text-[11px] text-[#71717a]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#7c5cfc]/80" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#8A0A9D]/80" />
               <span>Studio Secure Enclave • Encrypted Session</span>
             </div>
           </form>
@@ -321,7 +321,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
             <div className="bg-[#181a24]/80 p-3 rounded-2xl border border-white/[0.08] flex items-center justify-between text-xs">
               <div className="flex items-center gap-2 text-[#9b9cae]">
                 <RefreshCw
-                  className="w-3.5 h-3.5 text-[#7c5cfc] animate-spin"
+                  className="w-3.5 h-3.5 text-[#8A0A9D] animate-spin"
                   style={{ animationDuration: '4s' }}
                 />
                 <span className="font-medium">60s Token Window</span>
@@ -350,7 +350,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
                 }}
                 placeholder="000000"
                 autoFocus
-                className="w-full bg-[#181a24]/90 border border-white/[0.12] focus:border-[#7c5cfc] rounded-2xl px-4 py-3.5 text-2xl tracking-[0.35em] text-center text-white placeholder-white/20 outline-none transition-all font-mono font-bold shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] focus:ring-2 focus:ring-[#7c5cfc]/20"
+                className="w-full bg-[#181a24]/90 border border-white/[0.12] focus:border-[#8A0A9D] rounded-2xl px-4 py-3.5 text-2xl tracking-[0.35em] text-center text-white placeholder-white/20 outline-none transition-all font-mono font-bold shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] focus:ring-2 focus:ring-[#8A0A9D]/20"
               />
             </div>
 
@@ -368,7 +368,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
               <button
                 type="submit"
                 disabled={isVerifying}
-                className="flex-1 py-3.5 rounded-2xl bg-[#7c5cfc] hover:bg-[#6e4ce0] active:scale-[0.98] text-white text-sm font-medium tracking-wide transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_24px_-6px_rgba(124,92,252,0.5)] disabled:opacity-50"
+                className="flex-1 py-3.5 rounded-2xl bg-[#8A0A9D] hover:bg-[#4C0560] active:scale-[0.98] text-white text-sm font-medium tracking-wide transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_24px_-6px_rgba(138,10,157,0.5)] disabled:opacity-50"
               >
                 {isVerifying ? (
                   <>

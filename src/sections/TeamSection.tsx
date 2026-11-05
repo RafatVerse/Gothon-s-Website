@@ -4,6 +4,7 @@ import { TeamMember } from '../types/team';
 import { fetchTeamMembers, fetchDepartments } from '../lib/supabase';
 import { MemberCard } from '../components/team/MemberCard';
 import { MemberProfileModal } from '../components/team/MemberProfileModal';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 
 export const TeamSection: React.FC = () => {
   const [members, setMembers] = useState<TeamMember[]>([]);
@@ -86,16 +87,10 @@ export const TeamSection: React.FC = () => {
       id="team"
       className="relative w-full bg-[#08080a] text-[#f5f5f7] py-24 sm:py-32 md:py-36 px-6 sm:px-10 lg:px-16 border-t border-white/[0.04] overflow-hidden"
     >
-      {/* Subtle atmospheric ambient glow composition */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-20 right-1/4 w-[540px] h-[540px] rounded-full bg-[#7c5cfc]/[0.045] blur-[150px] pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-10 -left-16 w-[460px] h-[460px] rounded-full bg-[#5b2bb5]/[0.035] blur-[140px] pointer-events-none"
-      />
-      <div className="max-w-7xl w-full mx-auto">
+      {/* Dynamic Glowing Ambient Blobs with #8A0A9D & #4C0560 */}
+      <GlowingBlobs variant="team" />
+
+      <div className="max-w-7xl w-full mx-auto relative z-10">
         {/* =========================================================================
             SECTION HEADER
             Heading: "The People Behind Gothon."
@@ -121,7 +116,7 @@ export const TeamSection: React.FC = () => {
            ========================================================================= */}
         {loading ? (
           <div className="py-24 flex items-center justify-center">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#7c5cfc] animate-ping" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#8A0A9D] animate-ping" />
           </div>
         ) : totalActiveMembers === 0 ? (
           /* Empty State: exactly as required - "No members added" */

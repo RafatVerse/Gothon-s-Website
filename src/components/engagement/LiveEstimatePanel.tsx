@@ -41,7 +41,7 @@ export const LiveEstimatePanel: React.FC<LiveEstimatePanelProps> = ({
         {/* Panel Header */}
         <div className="flex items-center justify-between pb-3.5 border-b border-white/[0.08]">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] animate-pulse" />
             <h2 className="font-display text-[11px] tracking-[0.2em] uppercase font-bold text-white">
               Your Estimate
             </h2>
@@ -64,8 +64,8 @@ export const LiveEstimatePanel: React.FC<LiveEstimatePanelProps> = ({
         {!hasSelections ? (
           /* Empty State */
           <div className="py-10 flex flex-col items-center text-center">
-            <div className="w-10 h-10 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-[#7c5cfc] mb-3">
-              <Sparkles className="w-4 h-4 opacity-70" />
+            <div className="w-10 h-10 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center text-[#8A0A9D] mb-3">
+              <Sparkles className="w-4 h-4 opacity-80" />
             </div>
             <div className="font-display text-sm font-bold uppercase tracking-tight text-white mb-1">
               Your engagement starts here
@@ -121,7 +121,7 @@ export const LiveEstimatePanel: React.FC<LiveEstimatePanelProps> = ({
                   {selectedAddOns.map((addon) => (
                     <span
                       key={addon}
-                      className="text-[10px] font-body text-[#c4b5fd] bg-[#7c5cfc]/15 px-2 py-0.5 rounded-full border border-[#7c5cfc]/30"
+                      className="text-[10px] font-body text-[#e9d5ff] bg-[#8A0A9D]/20 px-2 py-0.5 rounded-full border border-[#8A0A9D]/40"
                     >
                       {addon}
                     </span>
@@ -147,7 +147,7 @@ export const LiveEstimatePanel: React.FC<LiveEstimatePanelProps> = ({
               </div>
 
               {isMonthly && (
-                <div className="text-[10px] font-body text-[#a78bfa] mt-0.5">
+                <div className="text-[10px] font-body text-[#e9d5ff] mt-0.5">
                   10% monthly discount applied across deliverables
                 </div>
               )}
@@ -158,7 +158,7 @@ export const LiveEstimatePanel: React.FC<LiveEstimatePanelProps> = ({
               id="desktop-request-estimate-btn"
               type="button"
               onClick={onRequestEstimate}
-              className="mt-3 w-full py-3 px-5 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#7c5cfc] via-[#6d4cf4] to-[#5833e2] hover:opacity-95 shadow-[0_8px_20px_-5px_rgba(124,92,252,0.4)] transition-all flex items-center justify-center gap-2 cursor-pointer group"
+              className="mt-3 w-full py-3 px-5 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#8A0A9D] via-[#770887] to-[#4C0560] hover:opacity-95 shadow-[0_8px_20px_-5px_rgba(138,10,157,0.5)] transition-all flex items-center justify-center gap-2 cursor-pointer group"
             >
               <span>Request an Estimate</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -259,7 +259,7 @@ export const LiveEstimatePanel: React.FC<LiveEstimatePanelProps> = ({
             type="button"
             disabled={!hasSelections}
             onClick={onRequestEstimate}
-            className="py-2 px-4.5 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-[#7c5cfc] hover:bg-[#6d4cf4] disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1.5 cursor-pointer shadow-lg flex-shrink-0"
+            className="py-2 px-4.5 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] disabled:opacity-40 disabled:pointer-events-none transition-all flex items-center gap-1.5 cursor-pointer shadow-lg shadow-[0_4px_16px_-4px_rgba(138,10,157,0.5)] flex-shrink-0"
           >
             <span>Request</span>
             <ArrowRight className="w-3.5 h-3.5" />

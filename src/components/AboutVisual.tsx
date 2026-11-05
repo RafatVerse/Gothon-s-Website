@@ -201,7 +201,7 @@ export const AboutVisual: React.FC = () => {
       {/* Restrained atmospheric ambient tone behind the upward progression vector */}
       <div
         aria-hidden="true"
-        className="absolute inset-8 bg-gradient-to-tr from-[#7c5cfc]/[0.12] via-[#4f46e5]/[0.08] to-[#38bdf8]/[0.05] blur-[70px] rounded-full pointer-events-none"
+        className="absolute inset-8 bg-gradient-to-tr from-[#8A0A9D]/[0.18] via-[#4C0560]/[0.1] to-[#38bdf8]/[0.05] blur-[70px] rounded-full pointer-events-none"
       />
 
       {/* Custom Brand Artwork: CHESS → MOVE → PROGRESS → GROWTH */}
@@ -221,14 +221,14 @@ export const AboutVisual: React.FC = () => {
           </linearGradient>
 
           <linearGradient id="stepTopActive" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.35" />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.4" />
             <stop offset="40%" stopColor="#312a52" stopOpacity="0.9" />
             <stop offset="100%" stopColor="#161722" stopOpacity="1" />
           </linearGradient>
 
           <linearGradient id="stepTopZenith" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.4" />
-            <stop offset="50%" stopColor="#7c5cfc" stopOpacity="0.3" />
+            <stop offset="50%" stopColor="#8A0A9D" stopOpacity="0.3" />
             <stop offset="100%" stopColor="#181a28" stopOpacity="1" />
           </linearGradient>
 
@@ -259,29 +259,29 @@ export const AboutVisual: React.FC = () => {
           {/* Chess Crown / Diamond Apex Sheen */}
           <linearGradient id="crownFacetSheen" x1="220" y1="80" x2="280" y2="160" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0.9" />
-            <stop offset="30%" stopColor="#c4b5fd" stopOpacity="0.8" />
-            <stop offset="70%" stopColor="#7c5cfc" stopOpacity="0.5" />
+            <stop offset="30%" stopColor="#e9d5ff" stopOpacity="0.8" />
+            <stop offset="70%" stopColor="#8A0A9D" stopOpacity="0.55" />
             <stop offset="100%" stopColor="#1e1b4b" stopOpacity="0.3" />
           </linearGradient>
 
           {/* Directional Trajectory Gradient (Calculated Move Arc) */}
           <linearGradient id="moveTrajectoryGrad" x1="180" y1="360" x2="420" y2="130" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.2" />
-            <stop offset="45%" stopColor="#7c5cfc" stopOpacity="0.8" />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.25" />
+            <stop offset="45%" stopColor="#8A0A9D" stopOpacity="0.85" />
             <stop offset="80%" stopColor="#38bdf8" stopOpacity="0.9" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
           </linearGradient>
 
           {/* Ambient Core Radial Glow */}
           <radialGradient id="artAmbientGlow" cx="290" cy="240" r="160" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.2" />
-            <stop offset="50%" stopColor="#4f46e5" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0" />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.25" />
+            <stop offset="50%" stopColor="#4C0560" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#8A0A9D" stopOpacity="0" />
           </radialGradient>
 
           <radialGradient id="apexSparkGlow" cx="415" cy="125" r="50" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.6" />
-            <stop offset="40%" stopColor="#7c5cfc" stopOpacity="0.2" />
+            <stop offset="40%" stopColor="#8A0A9D" stopOpacity="0.25" />
             <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
           </radialGradient>
         </defs>
@@ -313,7 +313,7 @@ export const AboutVisual: React.FC = () => {
             y1="420"
             x2="440"
             y2="100"
-            stroke="rgba(124, 92, 252, 0.08)"
+            stroke="rgba(138, 10, 157, 0.15)"
             strokeWidth="1"
             strokeDasharray="4 8"
           />
@@ -355,7 +355,7 @@ export const AboutVisual: React.FC = () => {
               strokeWidth="1"
             />
             {/* Step 1 Coordinate Node */}
-            <circle cx="130" cy="395" r="2.5" fill="#7c5cfc" opacity="0.6" />
+            <circle cx="130" cy="395" r="2.5" fill="#8A0A9D" opacity="0.75" />
           </g>
 
           {/* STEP 2: Strategic Launchpad (Mid Left - Where Move is Initiated) */}
@@ -378,7 +378,7 @@ export const AboutVisual: React.FC = () => {
             <polygon
               points="225,290 295,325 225,360 155,325"
               fill="url(#stepTopActive)"
-              stroke="rgba(124, 92, 252, 0.45)"
+              stroke="rgba(138, 10, 157, 0.55)"
               strokeWidth="1.2"
             />
             {/* Internal geometric marker */}
@@ -413,7 +413,7 @@ export const AboutVisual: React.FC = () => {
             <polygon
               points="330,205 400,240 330,275 260,240"
               fill="url(#stepTopGlow)"
-              stroke="rgba(124, 92, 252, 0.35)"
+              stroke="rgba(138, 10, 157, 0.45)"
               strokeWidth="1"
             />
             {/* Forward progression target cross */}
@@ -460,7 +460,7 @@ export const AboutVisual: React.FC = () => {
             y1="395"
             x2="225"
             y2="360"
-            stroke="rgba(124, 92, 252, 0.35)"
+            stroke="rgba(138, 10, 157, 0.45)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -469,7 +469,7 @@ export const AboutVisual: React.FC = () => {
             y1="325"
             x2="330"
             y2="275"
-            stroke="rgba(124, 92, 252, 0.45)"
+            stroke="rgba(138, 10, 157, 0.55)"
             strokeWidth="1.2"
           />
           <line
@@ -492,9 +492,9 @@ export const AboutVisual: React.FC = () => {
           />
 
           {/* Precision calculated tick nodes along the advancement path */}
-          <circle cx="215" cy="318" r="2.5" fill="#7c5cfc" />
-          <circle cx="270" cy="272" r="2" fill="#c4b5fd" />
-          <circle cx="330" cy="240" r="3" fill="#ffffff" stroke="#7c5cfc" strokeWidth="1.5" />
+          <circle cx="215" cy="318" r="2.5" fill="#8A0A9D" />
+          <circle cx="270" cy="272" r="2" fill="#e9d5ff" />
+          <circle cx="330" cy="240" r="3" fill="#ffffff" stroke="#8A0A9D" strokeWidth="1.5" />
           <circle cx="375" cy="192" r="2" fill="#38bdf8" />
         </g>
 
@@ -507,7 +507,7 @@ export const AboutVisual: React.FC = () => {
           <polygon
             points="185,320 225,340 265,320 225,302"
             fill="#101118"
-            stroke="rgba(124, 92, 252, 0.4)"
+            stroke="rgba(138, 10, 157, 0.5)"
             strokeWidth="1"
           />
           <polygon
@@ -553,7 +553,7 @@ export const AboutVisual: React.FC = () => {
           <polygon
             points="202,192 232,182 262,192 232,200"
             fill="#1d1f2c"
-            stroke="rgba(124, 92, 252, 0.6)"
+            stroke="rgba(138, 10, 157, 0.7)"
             strokeWidth="1"
           />
 
@@ -599,7 +599,7 @@ export const AboutVisual: React.FC = () => {
             points="198,104 222,96 248,104 222,82"
             fill="#ffffff"
             fillOpacity="0.85"
-            stroke="#c4b5fd"
+            stroke="#e9d5ff"
             strokeWidth="1"
           />
 
@@ -609,7 +609,7 @@ export const AboutVisual: React.FC = () => {
             cy="82"
             r="3.5"
             fill="#ffffff"
-            stroke="#7c5cfc"
+            stroke="#8A0A9D"
             strokeWidth="1.5"
           />
           <circle
@@ -617,7 +617,7 @@ export const AboutVisual: React.FC = () => {
             cy="82"
             r="8"
             fill="none"
-            stroke="rgba(124, 92, 252, 0.4)"
+            stroke="rgba(138, 10, 157, 0.45)"
             strokeWidth="1"
           />
         </g>

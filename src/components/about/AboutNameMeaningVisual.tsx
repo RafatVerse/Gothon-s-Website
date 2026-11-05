@@ -128,7 +128,7 @@ export const AboutNameMeaningVisual: React.FC = () => {
       {/* Background Soft Radiant Aura */}
       <div
         aria-hidden="true"
-        className="absolute inset-6 bg-gradient-to-tr from-[#7c5cfc]/[0.15] via-[#4f46e5]/[0.08] to-[#38bdf8]/[0.06] blur-[75px] rounded-full pointer-events-none"
+        className="absolute inset-6 bg-gradient-to-tr from-[#8A0A9D]/[0.18] via-[#4C0560]/[0.1] to-[#38bdf8]/[0.06] blur-[75px] rounded-full pointer-events-none"
       />
 
       <svg
@@ -152,22 +152,22 @@ export const AboutNameMeaningVisual: React.FC = () => {
           </linearGradient>
 
           <linearGradient id="meaningPlatformLit" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.35" />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.4" />
             <stop offset="50%" stopColor="#2b254a" stopOpacity="0.9" />
             <stop offset="100%" stopColor="#151624" stopOpacity="1" />
           </linearGradient>
 
           <linearGradient id="meaningVectorGrad" x1="160" y1="380" x2="420" y2="120" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.3" />
-            <stop offset="50%" stopColor="#7c5cfc" stopOpacity="0.8" />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.35" />
+            <stop offset="50%" stopColor="#8A0A9D" stopOpacity="0.85" />
             <stop offset="85%" stopColor="#38bdf8" stopOpacity="0.95" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
           </linearGradient>
 
           <radialGradient id="meaningCoreGlow" cx="260" cy="260" r="170" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.22" />
-            <stop offset="55%" stopColor="#4f46e5" stopOpacity="0.07" />
-            <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0" />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.25" />
+            <stop offset="55%" stopColor="#4C0560" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#8A0A9D" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -180,7 +180,7 @@ export const AboutNameMeaningVisual: React.FC = () => {
             y1="430"
             x2="430"
             y2="100"
-            stroke="rgba(124, 92, 252, 0.1)"
+            stroke="rgba(138, 10, 157, 0.16)"
             strokeWidth="1"
             strokeDasharray="4 8"
           />
@@ -209,7 +209,7 @@ export const AboutNameMeaningVisual: React.FC = () => {
             strokeWidth="1"
           />
           {/* Step 1 Coordinate Node */}
-          <circle cx="150" cy="395" r="2.5" fill="#7c5cfc" opacity="0.6" />
+          <circle cx="150" cy="395" r="2.5" fill="#8A0A9D" opacity="0.75" />
         </g>
 
         {/* ============================================================ */}
@@ -232,7 +232,7 @@ export const AboutNameMeaningVisual: React.FC = () => {
           <polygon
             points="250,285 330,320 250,355 170,320"
             fill="url(#meaningPlatformLit)"
-            stroke="rgba(124, 92, 252, 0.5)"
+            stroke="rgba(138, 10, 157, 0.6)"
             strokeWidth="1.2"
           />
           {/* Alignment guide */}
@@ -280,7 +280,7 @@ export const AboutNameMeaningVisual: React.FC = () => {
           <polygon
             points="210,318 250,336 290,318 250,300"
             fill="#12131d"
-            stroke="rgba(124, 92, 252, 0.45)"
+            stroke="rgba(138, 10, 157, 0.55)"
             strokeWidth="1"
           />
           {/* Tapered Monolith Body - Shadow Facet */}
@@ -311,7 +311,7 @@ export const AboutNameMeaningVisual: React.FC = () => {
           <polygon
             points="228,188 256,178 284,188 256,196"
             fill="#1e202f"
-            stroke="rgba(124, 92, 252, 0.65)"
+            stroke="rgba(138, 10, 157, 0.7)"
             strokeWidth="1"
           />
 
@@ -333,10 +333,10 @@ export const AboutNameMeaningVisual: React.FC = () => {
             points="230,134 252,126 274,134 252,108"
             fill="#ffffff"
             fillOpacity="0.9"
-            stroke="#c4b5fd"
+            stroke="#e9d5ff"
             strokeWidth="1"
           />
-          <circle cx="252" cy="108" r="3" fill="#ffffff" stroke="#7c5cfc" strokeWidth="1.5" />
+          <circle cx="252" cy="108" r="3" fill="#ffffff" stroke="#8A0A9D" strokeWidth="1.5" />
         </g>
 
         {/* ============================================================ */}
@@ -352,9 +352,9 @@ export const AboutNameMeaningVisual: React.FC = () => {
             strokeLinecap="round"
           />
           {/* Calculation Waypoints */}
-          <circle cx="195" cy="355" r="2" fill="#7c5cfc" />
-          <circle cx="250" cy="300" r="2.5" fill="#c4b5fd" />
-          <circle cx="355" cy="225" r="3" fill="#ffffff" stroke="#7c5cfc" strokeWidth="1.5" />
+          <circle cx="195" cy="355" r="2" fill="#8A0A9D" />
+          <circle cx="250" cy="300" r="2.5" fill="#e9d5ff" />
+          <circle cx="355" cy="225" r="3" fill="#ffffff" stroke="#8A0A9D" strokeWidth="1.5" />
         </g>
 
         <g ref={targetBeaconRef} id="meaning-target-beacon">

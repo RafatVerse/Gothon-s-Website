@@ -58,15 +58,65 @@
   background-size: 32px 32px;
 }
 
-/* Restrained purple optical glow for focal points */
+/* Ambient magenta/purple optical glow for focal points */
 .purple-halo {
-  background: radial-gradient(circle, rgba(124, 92, 252, 0.12) 0%, rgba(124, 92, 252, 0.03) 45%, transparent 70%);
+  background: radial-gradient(circle, rgba(138, 10, 157, 0.22) 0%, rgba(76, 5, 96, 0.12) 45%, transparent 70%);
 }
 
 /* Smooth selection */
 ::selection {
-  background: rgba(124, 92, 252, 0.35);
+  background: rgba(138, 10, 157, 0.45);
   color: #ffffff;
+}
+
+/* Glowing background blob animations & utilities */
+@keyframes blob-float-1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(32px, -28px) scale(1.08);
+  }
+}
+
+@keyframes blob-float-2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-28px, 34px) scale(0.94);
+  }
+}
+
+@keyframes blob-pulse-glow {
+  0%, 100% {
+    opacity: 0.65;
+    filter: blur(120px);
+  }
+  50% {
+    opacity: 0.95;
+    filter: blur(140px);
+  }
+}
+
+.animate-blob-1 {
+  animation: blob-float-1 22s ease-in-out infinite alternate;
+}
+
+.animate-blob-2 {
+  animation: blob-float-2 26s ease-in-out infinite alternate;
+}
+
+.animate-blob-glow {
+  animation: blob-pulse-glow 14s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob-1,
+  .animate-blob-2,
+  .animate-blob-glow {
+    animation: none !important;
+  }
 }
 
 /* Remove default scrollbars cleanly while preserving scrolling */

@@ -97,8 +97,8 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
               {/* Header: Department pill & Role & Name */}
               <div>
                 {member.department && (
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#7c5cfc]/15 border border-[#7c5cfc]/30 text-[#c4b5fd] text-xs font-semibold tracking-wide uppercase mb-3">
-                    <Briefcase className="w-3 h-3 text-[#7c5cfc]" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8A0A9D]/20 border border-[#8A0A9D]/40 text-[#f5d0fe] text-xs font-semibold tracking-wide uppercase mb-3">
+                    <Briefcase className="w-3 h-3 text-[#8A0A9D]" />
                     <span>{member.department}</span>
                   </div>
                 )}
@@ -110,14 +110,14 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
                   {member.name}
                 </h2>
 
-                <p className="text-sm sm:text-base font-medium text-[#7c5cfc] mt-1.5">
+                <p className="text-sm sm:text-base font-medium text-[#8A0A9D] mt-1.5">
                   {member.role}
                 </p>
 
                 {/* Experience Badge (only if available) */}
                 {member.experience?.trim() && (
                   <div className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-[#c4c6d0]">
-                    <Clock className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                    <Clock className="w-3.5 h-3.5 text-[#8A0A9D]" />
                     <span>{member.experience}</span>
                   </div>
                 )}
@@ -145,7 +145,7 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
                       href={socialLinks.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#7c5cfc]/20 border border-white/[0.08] hover:border-[#7c5cfc]/40 text-[#9b9cae] hover:text-[#c4b5fd] transition-all duration-200"
+                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#8A0A9D]/25 border border-white/[0.08] hover:border-[#8A0A9D]/50 text-[#9b9cae] hover:text-[#f5d0fe] transition-all duration-200"
                       title="LinkedIn"
                     >
                       <Linkedin className="w-4 h-4" />
@@ -156,7 +156,7 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
                       href={socialLinks.twitter}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#7c5cfc]/20 border border-white/[0.08] hover:border-[#7c5cfc]/40 text-[#9b9cae] hover:text-[#c4b5fd] transition-all duration-200"
+                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#8A0A9D]/25 border border-white/[0.08] hover:border-[#8A0A9D]/50 text-[#9b9cae] hover:text-[#f5d0fe] transition-all duration-200"
                       title="Twitter / X"
                     >
                       <Twitter className="w-4 h-4" />
@@ -167,7 +167,7 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
                       href={socialLinks.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#7c5cfc]/20 border border-white/[0.08] hover:border-[#7c5cfc]/40 text-[#9b9cae] hover:text-[#c4b5fd] transition-all duration-200"
+                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#8A0A9D]/25 border border-white/[0.08] hover:border-[#8A0A9D]/50 text-[#9b9cae] hover:text-[#f5d0fe] transition-all duration-200"
                       title="Instagram"
                     >
                       <Instagram className="w-4 h-4" />
@@ -178,7 +178,7 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
                       href={socialLinks.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#7c5cfc]/20 border border-white/[0.08] hover:border-[#7c5cfc]/40 text-[#9b9cae] hover:text-[#c4b5fd] transition-all duration-200"
+                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#8A0A9D]/25 border border-white/[0.08] hover:border-[#8A0A9D]/50 text-[#9b9cae] hover:text-[#f5d0fe] transition-all duration-200"
                       title="GitHub"
                     >
                       <Github className="w-4 h-4" />
@@ -189,7 +189,7 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
                       href={socialLinks.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#7c5cfc]/20 border border-white/[0.08] hover:border-[#7c5cfc]/40 text-[#9b9cae] hover:text-[#c4b5fd] transition-all duration-200"
+                      className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-[#8A0A9D]/25 border border-white/[0.08] hover:border-[#8A0A9D]/50 text-[#9b9cae] hover:text-[#f5d0fe] transition-all duration-200"
                       title="Personal Website"
                     >
                       <Globe className="w-4 h-4" />

@@ -391,7 +391,7 @@ export const SilkShaderCanvas: React.FC<SilkShaderCanvasProps> = ({
             className="absolute inset-0 opacity-40 animate-pulse duration-1000"
             style={{
               background:
-                'radial-gradient(circle at 40% 40%, rgba(124, 92, 252, 0.45) 0%, rgba(30, 10, 60, 0.3) 50%, transparent 80%)',
+                'radial-gradient(circle at 40% 40%, rgba(138, 10, 157, 0.5) 0%, rgba(76, 5, 96, 0.4) 50%, transparent 80%)',
             }}
           />
           <div

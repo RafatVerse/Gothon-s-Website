@@ -50,10 +50,10 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
     }
 
     const particleColors = [
-      'rgba(167, 139, 250, ', // lavender
-      'rgba(124, 92, 252, ',  // royal violet
-      'rgba(192, 132, 252, ', // light violet
-      'rgba(232, 121, 249, ', // fuchsia highlight
+      'rgba(216, 120, 235, ', // light magenta
+      'rgba(138, 10, 157, ',  // primary #8A0A9D
+      'rgba(180, 40, 200, ',  // bright orchid
+      'rgba(76, 5, 96, ',     // secondary #4C0560
     ];
 
     let particles: Particle[] = [];
@@ -77,16 +77,16 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
       }
     };
 
-    // Wave parameters: 6 distinct layered harmonic ribbons
+    // Wave parameters: 6 distinct layered harmonic ribbons with new palette
     const waves = [
       {
         baseY: 0.48,
         amplitude: 65,
         freq: 0.0018,
         speed: 0.008,
-        colorStart: 'rgba(124, 92, 252, 0.45)', // #7c5cfc
-        colorMid: 'rgba(168, 85, 247, 0.35)',   // #a855f7
-        colorEnd: 'rgba(88, 28, 135, 0.0)',
+        colorStart: 'rgba(138, 10, 157, 0.45)', // #8A0A9D
+        colorMid: 'rgba(175, 35, 195, 0.35)',
+        colorEnd: 'rgba(76, 5, 96, 0.0)',
         thickness: 180,
         phase: 0,
       },
@@ -95,8 +95,8 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
         amplitude: 80,
         freq: 0.0014,
         speed: -0.006,
-        colorStart: 'rgba(147, 51, 234, 0.40)', // purple
-        colorMid: 'rgba(99, 102, 241, 0.28)',   // indigo
+        colorStart: 'rgba(110, 8, 125, 0.40)', // rich purple
+        colorMid: 'rgba(76, 5, 96, 0.30)',     // #4C0560
         colorEnd: 'rgba(15, 23, 42, 0.0)',
         thickness: 220,
         phase: 1.8,
@@ -106,8 +106,8 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
         amplitude: 50,
         freq: 0.0022,
         speed: 0.011,
-        colorStart: 'rgba(192, 132, 252, 0.55)', // bright violet crest
-        colorMid: 'rgba(124, 92, 252, 0.30)',
+        colorStart: 'rgba(216, 80, 235, 0.55)', // bright magenta crest
+        colorMid: 'rgba(138, 10, 157, 0.32)',
         colorEnd: 'rgba(0, 0, 0, 0.0)',
         thickness: 140,
         phase: 3.2,
@@ -117,8 +117,8 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
         amplitude: 95,
         freq: 0.0011,
         speed: 0.005,
-        colorStart: 'rgba(88, 28, 135, 0.40)', // deep violet base
-        colorMid: 'rgba(124, 92, 252, 0.22)',
+        colorStart: 'rgba(76, 5, 96, 0.45)', // #4C0560 deep royal base
+        colorMid: 'rgba(138, 10, 157, 0.25)',
         colorEnd: 'rgba(0, 0, 0, 0.0)',
         thickness: 260,
         phase: 4.5,
@@ -128,8 +128,8 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
         amplitude: 45,
         freq: 0.0026,
         speed: -0.009,
-        colorStart: 'rgba(216, 180, 254, 0.35)', // ethereal sheen
-        colorMid: 'rgba(147, 51, 234, 0.18)',
+        colorStart: 'rgba(235, 150, 250, 0.35)', // ethereal orchid sheen
+        colorMid: 'rgba(138, 10, 157, 0.20)',
         colorEnd: 'rgba(0, 0, 0, 0.0)',
         thickness: 110,
         phase: 2.1,
@@ -224,7 +224,7 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // 2. Ambient Focal Orbs in the background
+      // 2. Ambient Focal Orbs in the background with #8A0A9D & #4C0560
       const orbGrad1 = ctx.createRadialGradient(
         width * 0.72,
         height * 0.42,
@@ -233,8 +233,8 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
         height * 0.42,
         Math.max(width, height) * 0.55
       );
-      orbGrad1.addColorStop(0, 'rgba(124, 92, 252, 0.22)');
-      orbGrad1.addColorStop(0.45, 'rgba(88, 28, 135, 0.12)');
+      orbGrad1.addColorStop(0, 'rgba(138, 10, 157, 0.25)'); // #8A0A9D
+      orbGrad1.addColorStop(0.45, 'rgba(76, 5, 96, 0.16)'); // #4C0560
       orbGrad1.addColorStop(1, 'rgba(7, 5, 13, 0)');
       ctx.fillStyle = orbGrad1;
       ctx.fillRect(0, 0, width, height);
@@ -247,8 +247,8 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
         height * 0.65,
         Math.max(width, height) * 0.4
       );
-      orbGrad2.addColorStop(0, 'rgba(99, 102, 241, 0.14)');
-      orbGrad2.addColorStop(0.6, 'rgba(124, 92, 252, 0.05)');
+      orbGrad2.addColorStop(0, 'rgba(76, 5, 96, 0.22)');    // #4C0560
+      orbGrad2.addColorStop(0.6, 'rgba(138, 10, 157, 0.10)'); // #8A0A9D
       orbGrad2.addColorStop(1, 'rgba(7, 5, 13, 0)');
       ctx.fillStyle = orbGrad2;
       ctx.fillRect(0, 0, width, height);
@@ -263,8 +263,8 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
           pointer.y,
           320
         );
-        cursorGlow.addColorStop(0, 'rgba(167, 139, 250, 0.24)');
-        cursorGlow.addColorStop(0.35, 'rgba(124, 92, 252, 0.12)');
+        cursorGlow.addColorStop(0, 'rgba(216, 80, 235, 0.26)');
+        cursorGlow.addColorStop(0.35, 'rgba(138, 10, 157, 0.14)');
         cursorGlow.addColorStop(1, 'rgba(7, 5, 13, 0)');
         ctx.fillStyle = cursorGlow;
         ctx.fillRect(0, 0, width, height);
@@ -333,7 +333,7 @@ export const HeroAnimatedCanvas: React.FC<HeroAnimatedCanvasProps> = ({
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = 'rgba(216, 180, 254, 0.28)';
+        ctx.strokeStyle = 'rgba(235, 140, 250, 0.32)';
         ctx.lineWidth = 1.2;
         ctx.stroke();
       });

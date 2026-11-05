@@ -5,21 +5,21 @@ export const EngagementHero: React.FC = () => {
     <section className="relative w-full pt-28 pb-10 sm:pt-36 sm:pb-16 md:pt-40 md:pb-20 px-4 sm:px-8 lg:px-12 overflow-hidden">
       {/* Ambient background illumination */}
       <div
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[250px] sm:h-[350px] bg-gradient-to-b from-[#7c5cfc]/[0.12] via-[#6366f1]/[0.05] to-transparent blur-[100px] sm:blur-[120px] pointer-events-none"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[250px] sm:h-[350px] bg-gradient-to-b from-[#8A0A9D]/[0.18] via-[#4C0560]/[0.08] to-transparent blur-[100px] sm:blur-[120px] pointer-events-none"
         aria-hidden="true"
       />
 
       <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
         {/* Left Column: Editorial Headline & Purpose */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          <div className="flex items-center gap-2.5 text-[11px] sm:text-xs tracking-[0.2em] uppercase font-body font-semibold text-[#7c5cfc] mb-3 sm:mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc] animate-pulse" />
+          <div className="flex items-center gap-2.5 text-[11px] sm:text-xs tracking-[0.2em] uppercase font-body font-semibold text-[#8A0A9D] mb-3 sm:mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] animate-pulse" />
             <span>Engagements</span>
           </div>
 
           <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]">
             Build what your <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-white via-[#e2e3eb] to-[#a48aff] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-white via-[#e2e3eb] to-[#e9d5ff] bg-clip-text text-transparent">
               business needs.
             </span>
           </h1>
@@ -55,7 +55,7 @@ export const EngagementHero: React.FC = () => {
         <div className="lg:col-span-5 flex items-center justify-center relative select-none pointer-events-none mt-4 lg:mt-0">
           <div className="relative w-full max-w-[220px] sm:max-w-[280px] lg:max-w-[340px] aspect-square flex items-center justify-center">
             {/* Ambient Violet Ring */}
-            <div className="absolute inset-4 rounded-3xl bg-gradient-to-br from-[#7c5cfc]/12 via-[#38bdf8]/5 to-transparent blur-2xl" />
+            <div className="absolute inset-4 rounded-3xl bg-gradient-to-br from-[#8A0A9D]/18 via-[#38bdf8]/5 to-transparent blur-2xl" />
 
             <svg
               viewBox="0 0 320 320"
@@ -65,8 +65,8 @@ export const EngagementHero: React.FC = () => {
               <defs>
                 <linearGradient id="hero-block-1" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#ffffff" stopOpacity="0.15" />
-                  <stop offset="50%" stopColor="#7c5cfc" stopOpacity="0.4" />
-                  <stop offset="100%" stopColor="#1e1838" stopOpacity="0.8" />
+                  <stop offset="50%" stopColor="#8A0A9D" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="#250d30" stopOpacity="0.8" />
                 </linearGradient>
                 <linearGradient id="hero-block-2" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="#c084fc" stopOpacity="0.5" />
@@ -81,7 +81,7 @@ export const EngagementHero: React.FC = () => {
                   <stop offset="100%" stopColor="#121324" stopOpacity="0.95" />
                 </linearGradient>
                 <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.28" />
+                  <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.32" />
                   <stop offset="70%" stopColor="#08080a" stopOpacity="0" />
                 </radialGradient>
               </defs>
@@ -144,16 +144,16 @@ export const EngagementHero: React.FC = () => {
                 />
                 <polygon
                   points="135,90 160,110 160,126 135,106"
-                  fill="#7c5cfc"
-                  fillOpacity="0.75"
-                  stroke="rgba(196, 181, 253, 0.5)"
+                  fill="#8A0A9D"
+                  fillOpacity="0.8"
+                  stroke="rgba(233, 213, 255, 0.5)"
                   strokeWidth="0.8"
                 />
                 <polygon
                   points="160,110 185,90 185,106 160,126"
                   fill="#38bdf8"
                   fillOpacity="0.65"
-                  stroke="rgba(196, 181, 253, 0.5)"
+                  stroke="rgba(233, 213, 255, 0.5)"
                   strokeWidth="0.8"
                 />
                 {/* Luminous beacon crest */}
@@ -167,7 +167,7 @@ export const EngagementHero: React.FC = () => {
                 y1="200"
                 x2="160"
                 y2="70"
-                stroke="rgba(124, 92, 252, 0.25)"
+                stroke="rgba(138, 10, 157, 0.35)"
                 strokeWidth="1"
                 strokeDasharray="3 4"
               />

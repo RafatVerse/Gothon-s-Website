@@ -212,7 +212,7 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#7c5cfc]/30 selection:text-white">
+    <div className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#8A0A9D]/30 selection:text-white">
       {/* Route Metadata Manager */}
       <RouteMetadata route="home" />
 

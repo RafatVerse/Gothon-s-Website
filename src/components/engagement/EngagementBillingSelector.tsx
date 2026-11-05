@@ -50,7 +50,7 @@ export const EngagementBillingSelector: React.FC<EngagementBillingSelectorProps>
             onClick={() => onCadenceChange('monthly')}
             className={`px-3.5 sm:px-4 md:px-5 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-body tracking-[0.14em] uppercase transition-all duration-300 cursor-pointer flex items-center gap-1.5 ${
               cadence === 'monthly'
-                ? 'bg-[#7c5cfc] text-white font-bold shadow-[0_0_18px_rgba(124,92,252,0.4)]'
+                ? 'bg-[#8A0A9D] text-white font-bold shadow-[0_0_18px_rgba(138,10,157,0.5)]'
                 : 'text-[#9496a4] font-medium hover:text-white'
             }`}
           >
@@ -59,7 +59,7 @@ export const EngagementBillingSelector: React.FC<EngagementBillingSelectorProps>
               className={`text-[9px] sm:text-[10px] tracking-normal font-sans font-bold px-1.5 py-0.5 rounded-full tabular-nums ${
                 cadence === 'monthly'
                   ? 'bg-black/25 text-white'
-                  : 'bg-[#7c5cfc]/20 text-[#c4b5fd]'
+                  : 'bg-[#8A0A9D]/20 text-[#e9d5ff]'
               }`}
             >
               -10%

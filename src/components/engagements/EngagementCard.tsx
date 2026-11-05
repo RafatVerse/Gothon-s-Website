@@ -61,15 +61,15 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
       onClick={handleClick}
       onKeyDown={handleKeyDown}
       aria-label={`Explore ${data.name} engagement`}
-      className={`group relative flex flex-col justify-between p-7 sm:p-8 rounded-2xl transition-all duration-500 cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] ${
+      className={`group relative flex flex-col justify-between p-7 sm:p-8 rounded-2xl transition-all duration-500 cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A0A9D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] ${
         isStartUp
-          ? 'bg-gradient-to-b from-[#1b1730]/90 via-[#131122]/85 to-[#0e0c18]/90 backdrop-blur-xl border border-[#7c5cfc]/45 hover:border-[#9d84ff]/75 shadow-[0_20px_50px_-20px_rgba(124,92,252,0.22)]'
+          ? 'bg-gradient-to-b from-[#250d30]/90 via-[#180920]/85 to-[#0e0714]/90 backdrop-blur-xl border border-[#8A0A9D]/50 hover:border-[#b834ce]/80 shadow-[0_20px_50px_-20px_rgba(138,10,157,0.3)]'
           : isBusiness
           ? 'bg-gradient-to-b from-[#141624]/90 via-[#10121c]/85 to-[#0b0c14]/90 backdrop-blur-xl border border-white/[0.14] hover:border-white/[0.3] shadow-[0_16px_45px_-15px_rgba(0,0,0,0.7)] hover:shadow-[0_24px_55px_-12px_rgba(0,0,0,0.85)]'
           : 'bg-gradient-to-b from-[#11131c]/90 via-[#0e1017]/85 to-[#090a10]/90 backdrop-blur-xl border border-white/[0.1] hover:border-white/[0.25] shadow-[0_16px_45px_-15px_rgba(0,0,0,0.6)]'
       } hover:-translate-y-1.5 ${
         isActive
-          ? 'opacity-100 scale-100 border-[#9d84ff]/60'
+          ? 'opacity-100 scale-100 border-[#b834ce]/60'
           : 'opacity-90 sm:opacity-100'
       } ${className}`}
     >
@@ -77,11 +77,11 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
       {isStartUp ? (
         <>
           <div
-            className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#7c5cfc]/15 rounded-full blur-3xl pointer-events-none"
+            className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#8A0A9D]/20 rounded-full blur-3xl pointer-events-none"
             aria-hidden="true"
           />
           <div
-            className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#c4b5fd]/80 to-transparent pointer-events-none"
+            className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#e9d5ff]/80 to-transparent pointer-events-none"
             aria-hidden="true"
           />
         </>
@@ -189,7 +189,7 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
           </div>
 
           {activeBillingMode === 'monthly' && (
-            <span className="text-[11px] font-body font-semibold tracking-wide text-[#a48aff] bg-[#7c5cfc]/15 px-2.5 py-0.5 rounded-full border border-[#7c5cfc]/30">
+            <span className="text-[11px] font-body font-semibold tracking-wide text-[#e9d5ff] bg-[#8A0A9D]/20 px-2.5 py-0.5 rounded-full border border-[#8A0A9D]/40">
               10% off
             </span>
           )}
@@ -200,8 +200,8 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
           <span className="tracking-wider text-xs sm:text-sm font-body font-semibold uppercase text-[#d8dae5] group-hover:text-white transition-colors duration-300">
             Explore engagement
           </span>
-          <div className="w-8 h-8 rounded-full bg-white/[0.04] group-hover:bg-[#7c5cfc]/20 border border-white/[0.08] group-hover:border-[#7c5cfc]/40 flex items-center justify-center transition-all duration-300">
-            <ArrowRight className="w-4 h-4 text-[#7c5cfc] group-hover:text-white group-hover:translate-x-0.5 transition-all duration-300 ease-out" />
+          <div className="w-8 h-8 rounded-full bg-white/[0.04] group-hover:bg-[#8A0A9D]/25 border border-white/[0.08] group-hover:border-[#8A0A9D]/50 flex items-center justify-center transition-all duration-300">
+            <ArrowRight className="w-4 h-4 text-[#8A0A9D] group-hover:text-white group-hover:translate-x-0.5 transition-all duration-300 ease-out" />
           </div>
         </div>
       </div>

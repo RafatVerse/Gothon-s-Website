@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ServiceVisual } from '../components/services/ServiceVisuals';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -232,15 +233,8 @@ export const ServicesSection: React.FC = () => {
       className="relative w-full h-screen h-[100dvh] min-h-[560px] bg-[#08080a] text-[#f5f5f7] overflow-hidden flex flex-col justify-between border-t border-white/[0.04] select-none"
       aria-label="Gothon Services Carousel"
     >
-      {/* Subtle atmospheric ambient glow composition */}
-      <div
-        aria-hidden="true"
-        className="absolute -bottom-20 -left-20 w-[580px] h-[440px] bg-[#7c5cfc]/[0.05] blur-[150px] rounded-full pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -top-16 -right-16 w-[450px] h-[450px] bg-[#5b2bb5]/[0.035] blur-[140px] rounded-full pointer-events-none"
-      />
+      {/* Dynamic Glowing Ambient Blobs */}
+      <GlowingBlobs variant="services" />
 
       {/* Layer 3: Architectural Background Depth Layer (Translates at 0.22x speed) */}
       <div
@@ -259,31 +253,34 @@ export const ServicesSection: React.FC = () => {
           {[300, 600, 900, 1200, 1500, 1800, 2100].map((x) => (
             <g key={x} stroke="rgba(255,255,255,0.05)" strokeWidth="1">
               <line x1={x} y1="385" x2={x} y2="415" />
-              <line x1={x - 15} y1="400" x2={x + 15} y2="400" stroke="rgba(124,92,252,0.15)" />
+              <line x1={x - 15} y1="400" x2={x + 15} y2="400" stroke="rgba(138,10,157,0.22)" />
             </g>
           ))}
           <defs>
             <linearGradient id="bgGridGlow" x1="0" y1="400" x2="2400" y2="400" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.0" />
-              <stop offset="50%" stopColor="#7c5cfc" stopOpacity="0.18" />
-              <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.0" />
+              <stop offset="50%" stopColor="#8A0A9D" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#4C0560" stopOpacity="0.0" />
             </linearGradient>
           </defs>
         </svg>
       </div>
 
+      {/* Dynamic Glowing Ambient Blobs with #8A0A9D & #4C0560 */}
+      <GlowingBlobs variant="services" />
+
       {/* Layer A: Section Intro Header (Large, Confident, Editorial like About section, safely below fixed nav) */}
       <header className="relative z-20 w-full max-w-7xl mx-auto pt-20 sm:pt-24 md:pt-24 lg:pt-28 pb-3 sm:pb-4 md:pb-5 px-6 sm:px-10 lg:px-16 text-left pointer-events-none flex-shrink-0">
         {/* Category Marker matching About & Studio design discipline */}
-        <div className="flex items-center justify-start space-x-3 text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-2.5 sm:mb-3">
-          <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
+        <div className="flex items-center justify-start space-x-3 text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-2.5 sm:mb-3">
+          <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
           <span>Our Capabilities</span>
         </div>
 
         {/* Large Editorial Heading matching About section scale */}
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#9496a4]">
           <span className="text-[#f5f5f7]">Everything Your Brand</span>{' '}
-          <span className="block sm:inline text-[#7c5cfc]">Needs to Grow.</span>
+          <span className="block sm:inline text-[#8A0A9D]">Needs to Grow.</span>
         </h2>
       </header>
 
@@ -330,7 +327,7 @@ export const ServicesSection: React.FC = () => {
 
                   {/* Restrained purple accent line beneath the typography */}
                   <div
-                    className="service-accent-line w-14 sm:w-20 lg:w-24 h-[1.5px] mx-auto mt-2.5 sm:mt-4 bg-gradient-to-r from-transparent via-[#7c5cfc] to-transparent transition-all duration-500 ease-out origin-center"
+                    className="service-accent-line w-14 sm:w-20 lg:w-24 h-[1.5px] mx-auto mt-2.5 sm:mt-4 bg-gradient-to-r from-transparent via-[#8A0A9D] to-transparent transition-all duration-500 ease-out origin-center"
                     style={{ opacity: isInitiallyActive ? 0.9 : 0.15 }}
                   />
                 </div>
@@ -349,7 +346,7 @@ export const ServicesSection: React.FC = () => {
       <style>{`
         .is-focused-service .service-title {
           color: #ffffff !important;
-          text-shadow: 0 0 40px rgba(124, 92, 252, 0.18);
+          text-shadow: 0 0 40px rgba(138, 10, 157, 0.32);
         }
         .is-focused-service .service-visual-glow {
           opacity: 0.85 !important;

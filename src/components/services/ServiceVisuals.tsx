@@ -12,8 +12,8 @@ interface ServiceVisualProps {
  * One Coherent Architectural & Spatial Visual Language → 8 Distinct Expressions.
  * Shared Aesthetic DNA:
  * - Architectural obsidian facets (#1e2029, #14151c, #0a0a0e) with light-catching beveled sheens
- * - Translucent violet transformation planes (#7c5cfc with controlled gradient opacities)
- * - Razor-sharp luminous directional accent edges (#7c5cfc to #ffffff)
+ * - Translucent violet transformation planes (#8A0A9D with controlled gradient opacities)
+ * - Razor-sharp luminous directional accent edges (#8A0A9D to #ffffff)
  * - Crisp 1px hairline coordinate frames & registration corner brackets
  * - Restrained atmospheric ambient core glow
  * - Strictly zero literal icons (no pencils, play buttons, planets, graphs, funnels, bows, code tags, or cubes)
@@ -31,7 +31,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
       <div
         className="service-visual-glow absolute inset-4 rounded-full blur-[60px] sm:blur-[75px] transition-all duration-700 ease-out pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(124, 92, 252, 0.32) 0%, rgba(124, 92, 252, 0.06) 55%, transparent 75%)',
+          background: 'radial-gradient(circle, rgba(138, 10, 157, 0.32) 0%, rgba(76, 5, 96, 0.12) 55%, transparent 75%)',
           opacity: glowOpacity,
           transform: isActive ? 'scale(1.05)' : 'scale(0.92)',
         }}
@@ -60,24 +60,24 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
           {/* Shared Material 3: Translucent Violet Transformation Plane */}
           <linearGradient id={`purplePlane-${index}`} x1="80" y1="120" x2="320" y2="280" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity={0.12 + intensity * 0.12} />
-            <stop offset="45%" stopColor="#7c5cfc" stopOpacity={0.38 + intensity * 0.35} />
-            <stop offset="85%" stopColor="#a78bfa" stopOpacity={0.2 + intensity * 0.28} />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity={0.12 + intensity * 0.12} />
+            <stop offset="45%" stopColor="#8A0A9D" stopOpacity={0.42 + intensity * 0.35} />
+            <stop offset="85%" stopColor="#c084fc" stopOpacity={0.2 + intensity * 0.28} />
             <stop offset="100%" stopColor="#ffffff" stopOpacity={0.04} />
           </linearGradient>
 
           {/* Shared Material 4: Luminous Directional Accent Edge */}
           <linearGradient id={`accentEdge-${index}`} x1="90" y1="280" x2="310" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.35" />
-            <stop offset="65%" stopColor="#7c5cfc" stopOpacity={0.8 + intensity * 0.2} />
+            <stop offset="0%" stopColor="#4C0560" stopOpacity="0.4" />
+            <stop offset="65%" stopColor="#8A0A9D" stopOpacity={0.85 + intensity * 0.15} />
             <stop offset="100%" stopColor="#ffffff" stopOpacity={0.95} />
           </linearGradient>
 
           {/* Shared Ambient Core Radial Glow */}
           <radialGradient id={`ambientCore-${index}`} cx="200" cy="200" r="140" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity={0.16 + intensity * 0.2} />
-            <stop offset="60%" stopColor="#7c5cfc" stopOpacity="0.02" />
-            <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0" />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity={0.20 + intensity * 0.2} />
+            <stop offset="50%" stopColor="#4C0560" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#4C0560" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -123,7 +123,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
               height="135"
               rx="8"
               fill={`url(#purplePlane-${index})`}
-              stroke="rgba(124, 92, 252, 0.35)"
+              stroke="rgba(138, 10, 157, 0.45)"
               strokeWidth="1.2"
               transform="rotate(3 180 212)"
             />
@@ -143,7 +143,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
             <line x1="135" y1="102" x2="275" y2="116" stroke={`url(#accentEdge-${index})`} strokeWidth="1.8" strokeLinecap="round" />
             {/* Editorial focal pin */}
             <circle cx="195" cy="190" r="3" fill="#ffffff" />
-            <circle cx="195" cy="190" r="7" stroke="rgba(124, 92, 252, 0.45)" strokeWidth="1" strokeDasharray="2 3" />
+            <circle cx="195" cy="190" r="7" stroke="rgba(138, 10, 157, 0.55)" strokeWidth="1" strokeDasharray="2 3" />
           </g>
         )}
 
@@ -182,7 +182,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
               height="160"
               rx="4"
               fill={`url(#purplePlane-${index})`}
-              stroke="rgba(124, 92, 252, 0.4)"
+              stroke="rgba(138, 10, 157, 0.5)"
               strokeWidth="1.2"
               transform="rotate(4 237 215)"
             />
@@ -192,7 +192,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
             {/* Temporal cadence ticks along datum */}
             <line x1="150" y1="194" x2="150" y2="206" stroke="rgba(255, 255, 255, 0.25)" strokeWidth="1" />
             <line x1="190" y1="194" x2="190" y2="206" stroke="rgba(255, 255, 255, 0.25)" strokeWidth="1" />
-            <line x1="235" y1="192" x2="235" y2="208" stroke="#7c5cfc" strokeWidth="1.5" />
+            <line x1="235" y1="192" x2="235" y2="208" stroke="#8A0A9D" strokeWidth="1.5" />
             <line x1="280" y1="194" x2="280" y2="206" stroke="#ffffff" strokeWidth="1.5" />
           </g>
         )}
@@ -220,7 +220,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
               height="95"
               rx="14"
               fill={`url(#purplePlane-${index})`}
-              stroke="rgba(124, 92, 252, 0.35)"
+              stroke="rgba(138, 10, 157, 0.45)"
               strokeWidth="1.2"
             />
             {/* Facet Bottom-Left (Sheen plane) */}
@@ -283,7 +283,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
             <polygon
               points="125,265 195,180 305,80 275,65 180,165 95,245"
               fill={`url(#purplePlane-${index})`}
-              stroke="rgba(124, 92, 252, 0.4)"
+              stroke="rgba(138, 10, 157, 0.5)"
               strokeWidth="1.2"
             />
             {/* Front Sheen Facet */}
@@ -305,7 +305,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
             />
             {/* Architectural Vertical Elevation Markers */}
             <line x1="210" y1="160" x2="210" y2="240" stroke="rgba(255, 255, 255, 0.06)" strokeWidth="1" strokeDasharray="3 3" />
-            <line x1="280" y1="80" x2="280" y2="180" stroke="rgba(124, 92, 252, 0.3)" strokeWidth="1" strokeDasharray="3 3" />
+            <line x1="280" y1="80" x2="280" y2="180" stroke="rgba(138, 10, 157, 0.4)" strokeWidth="1" strokeDasharray="3 3" />
             <circle cx="310" cy="60" r="3.5" fill="#ffffff" />
           </g>
         )}
@@ -335,7 +335,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
             <polygon
               points="170,80 230,110 230,290 170,320"
               fill={`url(#purplePlane-${index})`}
-              stroke="rgba(124, 92, 252, 0.4)"
+              stroke="rgba(138, 10, 157, 0.45)"
               strokeWidth="1.2"
             />
 
@@ -345,7 +345,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
             {/* Radiant Core Nexus Anchor */}
             <circle cx="200" cy="200" r="4.5" fill="#ffffff" />
-            <circle cx="200" cy="200" r="14" stroke="rgba(124, 92, 252, 0.55)" strokeWidth="1" strokeDasharray="3 3" />
+            <circle cx="200" cy="200" r="14" stroke="rgba(138, 10, 157, 0.6)" strokeWidth="1" strokeDasharray="3 3" />
           </g>
         )}
 
@@ -371,7 +371,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
               height="72"
               rx="6"
               fill={`url(#purplePlane-${index})`}
-              stroke="rgba(124, 92, 252, 0.35)"
+              stroke="rgba(138, 10, 157, 0.4)"
               strokeWidth="1.2"
             />
             {/* Foreground Architectural Beveled Plate */}
@@ -396,7 +396,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
             {/* Tectonic joint pins */}
             <circle cx="150" cy="140" r="2.5" fill="#ffffff" />
             <circle cx="235" cy="140" r="2.5" fill="#ffffff" />
-            <circle cx="192" cy="190" r="3" fill="#7c5cfc" />
+            <circle cx="192" cy="190" r="3" fill="#8A0A9D" />
           </g>
         )}
 
@@ -407,7 +407,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
             <polygon
               points="200,85 295,135 200,185 105,135"
               fill={`url(#purplePlane-${index})`}
-              stroke="rgba(124, 92, 252, 0.45)"
+              stroke="rgba(138, 10, 157, 0.5)"
               strokeWidth="1.2"
             />
             {/* Left Shadow Facet */}
@@ -427,7 +427,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
             {/* Floating Translucent Planar Cross-Section Passing Through Volume */}
             <polygon
               points="75,175 245,125 325,195 155,245"
-              fill="rgba(124, 92, 252, 0.08)"
+              fill="rgba(138, 10, 157, 0.12)"
               stroke={`url(#accentEdge-${index})`}
               strokeWidth="1.4"
               strokeDasharray="8 4"
@@ -463,7 +463,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
               height="80"
               rx="40"
               fill={`url(#purplePlane-${index})`}
-              stroke="rgba(124, 92, 252, 0.4)"
+              stroke="rgba(138, 10, 157, 0.45)"
               strokeWidth="1.2"
             />
             {/* Floating Identity Axis Plumbline */}

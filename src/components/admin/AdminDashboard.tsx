@@ -308,7 +308,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#7c5cfc]/30 selection:text-white">
+    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#8A0A9D]/30 selection:text-white">
       {/* Toast Notification */}
       {toast && (
         <div
@@ -348,7 +348,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#c4c6d0] hover:text-white transition-all cursor-pointer"
             title="Site Settings & SMTP Gateway"
           >
-            <Sliders className="w-3.5 h-3.5 text-[#7c5cfc]" />
+            <Sliders className="w-3.5 h-3.5 text-[#8A0A9D]" />
             <span className="hidden sm:inline">Settings</span>
           </button>
 
@@ -359,7 +359,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#c4c6d0] hover:text-white transition-all cursor-pointer"
             title="Configure PIN & 60s MFA"
           >
-            <Shield className="w-3.5 h-3.5 text-[#7c5cfc]" />
+            <Shield className="w-3.5 h-3.5 text-[#8A0A9D]" />
             <span className="hidden sm:inline">
               MFA {adminConfig.mfa_enabled ? 'Active' : 'Off'}
             </span>
@@ -392,7 +392,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         {/* Hero / Overview Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#7c5cfc] mb-1.5">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#8A0A9D] mb-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Agency Roster & Talent Management</span>
             </div>
@@ -412,13 +412,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               className="p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#9b9cae] hover:text-white transition-all cursor-pointer"
               title="Refresh Data"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#7c5cfc]' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#8A0A9D]' : ''}`} />
             </button>
 
             <button
               type="button"
               onClick={handleOpenAddMember}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] text-white text-sm font-semibold transition-all duration-200 cursor-pointer shadow-lg shadow-[#7c5cfc]/25 hover:shadow-[#7c5cfc]/40"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-sm font-semibold transition-all duration-200 cursor-pointer shadow-lg shadow-[#8A0A9D]/25 hover:shadow-[#8A0A9D]/40"
             >
               <Plus className="w-4 h-4" />
               <span>Add Member</span>
@@ -456,17 +456,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <button
             type="button"
             onClick={() => setActiveView('departments')}
-            className="p-4 rounded-xl bg-[#0d0e14] border border-white/[0.06] hover:border-[#7c5cfc]/50 hover:bg-[#12131c] transition-all cursor-pointer group text-left relative overflow-hidden"
+            className="p-4 rounded-xl bg-[#0d0e14] border border-white/[0.06] hover:border-[#8A0A9D]/50 hover:bg-[#12131c] transition-all cursor-pointer group text-left relative overflow-hidden"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-[#71717a] group-hover:text-[#c4b5fd] transition-colors">Departments</span>
-              <Layers className="w-3.5 h-3.5 text-[#7c5cfc]" />
+              <Layers className="w-3.5 h-3.5 text-[#8A0A9D]" />
             </div>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-2xl font-bold text-white group-hover:text-[#c4b5fd]">{departments.length}</span>
               <span className="text-xs text-[#9b9cae]">disciplines</span>
             </div>
-            <div className="mt-1 text-[11px] text-[#7c5cfc] font-semibold flex items-center gap-1">
+            <div className="mt-1 text-[11px] text-[#8A0A9D] font-semibold flex items-center gap-1">
               <span>Manage & Edit</span>
               <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </div>
@@ -476,17 +476,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <button
             type="button"
             onClick={() => setActiveView('settings')}
-            className="p-4 rounded-xl bg-[#0d0e14] border border-white/[0.06] hover:border-[#7c5cfc]/50 hover:bg-[#12131c] transition-all cursor-pointer group text-left relative overflow-hidden"
+            className="p-4 rounded-xl bg-[#0d0e14] border border-white/[0.06] hover:border-[#8A0A9D]/50 hover:bg-[#12131c] transition-all cursor-pointer group text-left relative overflow-hidden"
           >
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-[#71717a] group-hover:text-[#c4b5fd] transition-colors">Site Settings</span>
-              <Sliders className="w-3.5 h-3.5 text-[#7c5cfc]" />
+              <Sliders className="w-3.5 h-3.5 text-[#8A0A9D]" />
             </div>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-2xl font-bold text-white group-hover:text-[#c4b5fd]">SMTP</span>
               <span className="text-xs text-emerald-400 font-medium">Gateway</span>
             </div>
-            <div className="mt-1 text-[11px] text-[#7c5cfc] font-semibold flex items-center gap-1">
+            <div className="mt-1 text-[11px] text-[#8A0A9D] font-semibold flex items-center gap-1">
               <span>Configure & Test</span>
               <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </div>
@@ -502,7 +502,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               onClick={() => setFilterTab('all')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer ${
                 filterTab === 'all'
-                  ? 'bg-[#7c5cfc] text-white shadow-sm'
+                  ? 'bg-[#8A0A9D] text-white shadow-sm'
                   : 'text-[#9b9cae] hover:text-white'
               }`}
             >
@@ -513,7 +513,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               onClick={() => setFilterTab('active')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer ${
                 filterTab === 'active'
-                  ? 'bg-[#7c5cfc] text-white shadow-sm'
+                  ? 'bg-[#8A0A9D] text-white shadow-sm'
                   : 'text-[#9b9cae] hover:text-white'
               }`}
             >
@@ -524,7 +524,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               onClick={() => setFilterTab('hidden')}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all cursor-pointer ${
                 filterTab === 'hidden'
-                  ? 'bg-[#7c5cfc] text-white shadow-sm'
+                  ? 'bg-[#8A0A9D] text-white shadow-sm'
                   : 'text-[#9b9cae] hover:text-white'
               }`}
             >
@@ -540,7 +540,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by name or discipline..."
-              className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-lg pl-9 pr-4 py-1.5 text-xs text-white placeholder-white/40 outline-none transition-colors"
+              className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-lg pl-9 pr-4 py-1.5 text-xs text-white placeholder-white/40 outline-none transition-colors"
             />
           </div>
         </div>
@@ -548,7 +548,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         {/* Member Cards / Table */}
         {loading ? (
           <div className="py-24 flex flex-col items-center justify-center text-center">
-            <div className="w-8 h-8 rounded-full border-2 border-[#7c5cfc] border-t-transparent animate-spin mb-4" />
+            <div className="w-8 h-8 rounded-full border-2 border-[#8A0A9D] border-t-transparent animate-spin mb-4" />
             <p className="text-sm font-medium text-[#9b9cae]">
               Synchronizing with Supabase database...
             </p>
@@ -568,7 +568,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <button
                 type="button"
                 onClick={handleOpenAddMember}
-                className="px-5 py-2.5 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] text-white text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[#7c5cfc]/25"
+                className="px-5 py-2.5 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[#8A0A9D]/25"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add First Member</span>
@@ -619,7 +619,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
 
                     {/* Member Portrait */}
-                    <div className="relative w-14 h-16 rounded-xl bg-[#13141c] border border-white/[0.08] overflow-hidden flex-shrink-0 flex items-center justify-center group-hover:border-[#7c5cfc]/40 transition-colors">
+                    <div className="relative w-14 h-16 rounded-xl bg-[#13141c] border border-white/[0.08] overflow-hidden flex-shrink-0 flex items-center justify-center group-hover:border-[#8A0A9D]/40 transition-colors">
                       {member.photo_url ? (
                         <img
                           src={member.photo_url}
@@ -640,7 +640,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         </h4>
 
                         {member.department && (
-                          <span className="px-2 py-0.5 rounded-md bg-[#7c5cfc]/15 text-[#c4b5fd] text-xs font-semibold border border-[#7c5cfc]/20">
+                          <span className="px-2 py-0.5 rounded-md bg-[#8A0A9D]/15 text-[#c4b5fd] text-xs font-semibold border border-[#8A0A9D]/20">
                             {member.department}
                           </span>
                         )}
@@ -659,7 +659,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       </div>
 
                       <div className="flex items-center gap-2 flex-wrap mt-0.5">
-                        <p className="text-sm text-[#7c5cfc] font-medium">
+                        <p className="text-sm text-[#8A0A9D] font-medium">
                           {member.role}
                         </p>
                         {member.experience && (
@@ -727,7 +727,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               href={member.social_links.website}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[#71717a] hover:text-[#7c5cfc] transition-colors"
+                              className="text-[#71717a] hover:text-[#8A0A9D] transition-colors"
                               title="Website"
                             >
                               <Globe className="w-3.5 h-3.5" />
@@ -768,7 +768,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <button
                       type="button"
                       onClick={() => handleOpenEditMember(member)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#7c5cfc]/20 border border-white/[0.08] hover:border-[#7c5cfc]/40 text-[#c4c6d0] hover:text-[#c4b5fd] text-xs font-medium transition-all cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#8A0A9D]/20 border border-white/[0.08] hover:border-[#8A0A9D]/40 text-[#c4c6d0] hover:text-[#c4b5fd] text-xs font-medium transition-all cursor-pointer"
                       title="Edit Member Profile"
                     >
                       <Edit3 className="w-3.5 h-3.5" />

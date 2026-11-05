@@ -81,14 +81,14 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
       aria-label={`${service.name}: ${priceDisplay} ${unitText}. ${isSelected ? 'Selected' : 'Not selected'}`}
       className={`group relative flex flex-col justify-between p-4 sm:p-5 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden border ${
         isSelected
-          ? 'bg-gradient-to-b from-[#1c1735]/95 via-[#131124]/95 to-[#0d0c18]/95 border-[#7c5cfc]/70 shadow-[0_12px_32px_-12px_rgba(124,92,252,0.25)] ring-1 ring-[#7c5cfc]/40'
+          ? 'bg-gradient-to-b from-[#240d2f]/95 via-[#16091e]/95 to-[#0e0714]/95 border-[#8A0A9D]/75 shadow-[0_12px_32px_-12px_rgba(138,10,157,0.35)] ring-1 ring-[#8A0A9D]/50'
           : 'bg-[#0e1017]/80 hover:bg-[#131520]/90 border-white/[0.08] hover:border-white/[0.2] shadow-[0_8px_24px_-12px_rgba(0,0,0,0.5)]'
       }`}
     >
       {/* Top subtle highlight when selected */}
       {isSelected && (
         <div
-          className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#a78bfa] to-transparent pointer-events-none"
+          className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#e9d5ff] to-transparent pointer-events-none"
           aria-hidden="true"
         />
       )}
@@ -103,7 +103,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
           <div
             className={`w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
               isSelected
-                ? 'bg-[#7c5cfc] text-white shadow-[0_0_10px_rgba(124,92,252,0.6)]'
+                ? 'bg-[#8A0A9D] text-white shadow-[0_0_10px_rgba(138,10,157,0.7)]'
                 : 'border border-white/20 text-transparent group-hover:border-white/40'
             }`}
           >
@@ -118,7 +118,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
 
         {/* Special Note if applicable */}
         {service.note && (
-          <div className="text-[10px] sm:text-[11px] font-body text-[#c4b5fd] bg-[#7c5cfc]/10 border border-[#7c5cfc]/20 px-2 py-0.5 rounded-md mb-2.5 inline-block">
+          <div className="text-[10px] sm:text-[11px] font-body text-[#e9d5ff] bg-[#8A0A9D]/15 border border-[#8A0A9D]/30 px-2 py-0.5 rounded-md mb-2.5 inline-block">
             {service.note}
           </div>
         )}

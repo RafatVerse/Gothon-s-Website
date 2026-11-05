@@ -6,6 +6,7 @@ import { GothonLogo } from '../components/GothonLogo';
 import { DarkVeil } from '../components/DarkVeil';
 import { MagneticButton } from '../components/MagneticButton';
 import { HeroAnimatedCanvas } from '../components/HeroAnimatedCanvas';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -279,6 +280,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         id="hero-pinned-stage"
         className="relative w-full h-screen min-h-[580px] max-h-[1080px] flex items-center justify-center overflow-hidden px-4 sm:px-8 lg:px-12 xl:px-16 z-10"
       >
+        <GlowingBlobs variant="hero" />
 
         {/* Parallax Background Plane: Fine Architectural Coordinate Grid */}
         <div
@@ -291,17 +293,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           }}
         />
 
-        {/* Ambient Top-Left Depth Glow */}
+        {/* Ambient Top-Left Depth Glow with #8A0A9D & #4C0560 */}
         <div
           aria-hidden="true"
-          className="absolute top-1/4 -left-20 w-[420px] h-[420px] rounded-full bg-[#7c5cfc]/[0.10] blur-[140px] pointer-events-none z-0"
+          className="absolute top-1/4 -left-20 w-[440px] h-[440px] rounded-full pointer-events-none z-0 animate-blob-1"
+          style={{
+            background:
+              'radial-gradient(circle at 45% 45%, rgba(138, 10, 157, 0.18) 0%, rgba(76, 5, 96, 0.12) 50%, transparent 72%)',
+            filter: 'blur(130px)',
+          }}
         />
 
         {/* Parallax Depth Plane: Ambient Purple Aura Behind Visual */}
         <div
           ref={ambientHaloRef}
           aria-hidden="true"
-          className="absolute right-10 lg:right-1/4 top-1/2 -translate-y-1/2 pointer-events-none w-[520px] h-[520px] md:w-[650px] md:h-[650px] rounded-full bg-[#7c5cfc]/[0.12] blur-[160px] will-change-transform z-0"
+          className="absolute right-10 lg:right-1/4 top-1/2 -translate-y-1/2 pointer-events-none w-[520px] h-[520px] md:w-[650px] md:h-[650px] rounded-full will-change-transform z-0 animate-blob-2"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.20) 0%, rgba(76, 5, 96, 0.14) 48%, transparent 70%)',
+            filter: 'blur(150px)',
+          }}
         />
 
         {/* Right-Edge Parallax Milestone Tracker on Desktop */}
@@ -321,7 +333,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div
                 className={`h-[2px] transition-all duration-300 ${
                   activeMilestone === item.idx
-                    ? 'w-6 bg-[#7c5cfc]'
+                    ? 'w-6 bg-[#8A0A9D]'
                     : 'w-2 bg-white/20'
                 }`}
               />
@@ -343,7 +355,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             - Desktop (lg:): 2-Column Asymmetric Grid:
               * Left: Left-aligned Logo, Headlines, Story layers & CTA buttons
               * Right: Immersive WebGL <DarkVeil /> Component
-            - Mobile (< lg): Centered Single-Column with Subtle WebGL Background
+              * Mobile (< lg): Centered Single-Column with Subtle WebGL Background
             ========================================================================= */}
         <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
           
@@ -355,7 +367,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             
             {/* Practice Marker / Eyebrow (Desktop) */}
             <div className="hidden lg:flex items-center gap-2.5 text-xs text-[#a1a1aa] font-medium tracking-[0.18em] uppercase mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] shadow-sm shadow-[#8A0A9D]" />
               <span>Independent Creative Studio</span>
             </div>
 
@@ -402,7 +414,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     strength={0.32}
                     innerStrength={0.16}
                     onClick={onContactClick}
-                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#7c5cfc] hover:bg-[#6c48f2] active:bg-[#5b36e8] text-white font-medium text-xs sm:text-[13px] tracking-wide transition-[background-color,box-shadow] duration-200 shadow-lg shadow-[#7c5cfc]/25 hover:shadow-[#7c5cfc]/40 cursor-pointer active:scale-95 group"
+                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] text-white font-medium text-xs sm:text-[13px] tracking-wide transition-[background-color,box-shadow] duration-200 shadow-lg shadow-[#8A0A9D]/30 hover:shadow-[#8A0A9D]/50 cursor-pointer active:scale-95 group"
                   >
                     <span>Initiate Project</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -419,7 +431,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         if (servicesEl) servicesEl.scrollIntoView({ behavior: 'smooth' });
                       }
                     }}
-                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#7c5cfc]/50 text-[#f5f5f7] hover:text-white text-xs sm:text-[13px] font-medium transition-[background-color,border-color,color] duration-200 cursor-pointer active:scale-95"
+                    className="w-full sm:w-auto px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#8A0A9D]/50 text-[#f5f5f7] hover:text-white text-xs sm:text-[13px] font-medium transition-[background-color,border-color,color] duration-200 cursor-pointer active:scale-95"
                   >
                     <span>Explore Practice</span>
                   </MagneticButton>
@@ -432,7 +444,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 id="hero-transformation-layer-1"
                 className="absolute inset-0 w-full flex flex-col items-center lg:items-start justify-center pointer-events-none opacity-0 will-change-transform will-change-opacity"
               >
-                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#7c5cfc] font-mono font-medium mb-2 sm:mb-2.5">
+                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#8A0A9D] font-mono font-medium mb-2 sm:mb-2.5">
                   Strategic Velocity
                 </div>
                 <h2 className="text-lg sm:text-2xl md:text-3xl lg:text-[1.85rem] xl:text-[2.15rem] font-bold tracking-tight uppercase max-w-sm sm:max-w-md xl:max-w-lg leading-[1.15] text-[#f5f5f7]">
@@ -475,7 +487,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {/* React Bits <DarkVeil /> WebGL Component */}
               <DarkVeil
                 className="w-full h-full"
-                color="#7c5cfc"
+                color="#8A0A9D"
                 speed={0.38}
                 scale={1.05}
                 flow={1.0}

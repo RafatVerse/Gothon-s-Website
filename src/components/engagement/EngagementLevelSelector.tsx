@@ -57,13 +57,13 @@ export const EngagementLevelSelector: React.FC<EngagementLevelSelectorProps> = (
               onClick={() => onTierChange(t.id)}
               className={`text-left p-3.5 sm:p-4.5 rounded-2xl transition-all duration-300 border cursor-pointer relative overflow-hidden group ${
                 isSelected
-                  ? 'bg-gradient-to-b from-[#1b1730]/90 to-[#121124]/90 border-[#7c5cfc]/60 shadow-[0_12px_28px_-10px_rgba(124,92,252,0.3)]'
+                  ? 'bg-gradient-to-b from-[#250d30]/90 to-[#14081c]/90 border-[#8A0A9D]/65 shadow-[0_12px_28px_-10px_rgba(138,10,157,0.4)]'
                   : 'bg-white/[0.02] hover:bg-white/[0.04] border-white/[0.08] hover:border-white/[0.2]'
               }`}
             >
               {isSelected && (
                 <div
-                  className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#a78bfa] to-transparent pointer-events-none"
+                  className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#e9d5ff] to-transparent pointer-events-none"
                   aria-hidden="true"
                 />
               )}
@@ -71,14 +71,14 @@ export const EngagementLevelSelector: React.FC<EngagementLevelSelectorProps> = (
               <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                 <span
                   className={`text-xs font-sans font-bold tabular-nums tracking-widest ${
-                    isSelected ? 'text-[#a78bfa]' : 'text-[#71717a] group-hover:text-[#a1a1aa]'
+                    isSelected ? 'text-[#e9d5ff]' : 'text-[#71717a] group-hover:text-[#a1a1aa]'
                   }`}
                 >
                   {t.number}
                 </span>
 
                 {t.id === 'startup' && (
-                  <span className="text-[9px] sm:text-[10px] font-body font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#7c5cfc]/15 text-[#c4b5fd] border border-[#7c5cfc]/30">
+                  <span className="text-[9px] sm:text-[10px] font-body font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#8A0A9D]/20 text-[#e9d5ff] border border-[#8A0A9D]/40">
                     Recommended
                   </span>
                 )}

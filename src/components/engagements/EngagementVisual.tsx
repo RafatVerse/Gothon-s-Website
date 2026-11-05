@@ -23,16 +23,16 @@ export const EngagementVisual: React.FC<EngagementVisualProps> = ({ stage, isAct
           <defs>
             {/* Ambient base glow */}
             <radialGradient id="v1-ambient" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.25' : '0.14'} />
-              <stop offset="60%" stopColor="#4338ca" stopOpacity={isActive ? '0.1' : '0.04'} />
+              <stop offset="0%" stopColor="#8A0A9D" stopOpacity={isActive ? '0.3' : '0.18'} />
+              <stop offset="60%" stopColor="#4C0560" stopOpacity={isActive ? '0.15' : '0.06'} />
               <stop offset="100%" stopColor="#08080a" stopOpacity="0" />
             </radialGradient>
 
             {/* Top platform facet */}
             <linearGradient id="v1-top" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.14" />
-              <stop offset="50%" stopColor="#7c5cfc" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#1e1b4b" stopOpacity="0.4" />
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
+              <stop offset="50%" stopColor="#8A0A9D" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#250d30" stopOpacity="0.4" />
             </linearGradient>
 
             {/* Left shade facet */}
@@ -140,8 +140,8 @@ export const EngagementVisual: React.FC<EngagementVisualProps> = ({ stage, isAct
           <defs>
             {/* Rich ambient purple-to-cyan aura */}
             <radialGradient id="v2-ambient" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.3' : '0.2'} />
-              <stop offset="50%" stopColor="#6366f1" stopOpacity={isActive ? '0.15' : '0.08'} />
+              <stop offset="0%" stopColor="#8A0A9D" stopOpacity={isActive ? '0.35' : '0.22'} />
+              <stop offset="50%" stopColor="#4C0560" stopOpacity={isActive ? '0.2' : '0.1'} />
               <stop offset="100%" stopColor="#08080a" stopOpacity="0" />
             </radialGradient>
 
@@ -158,7 +158,7 @@ export const EngagementVisual: React.FC<EngagementVisualProps> = ({ stage, isAct
             {/* Elevated Focal Tier Plinth */}
             <linearGradient id="v2-tier2-top" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#ffffff" stopOpacity="0.3" />
-              <stop offset="40%" stopColor="#a78bfa" stopOpacity="0.45" />
+              <stop offset="40%" stopColor="#e9d5ff" stopOpacity="0.45" />
               <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.25" />
             </linearGradient>
             <linearGradient id="v2-tier2-side" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -172,8 +172,8 @@ export const EngagementVisual: React.FC<EngagementVisualProps> = ({ stage, isAct
 
             {/* Progression trajectory vector glow */}
             <linearGradient id="v2-trajectory" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.2" />
-              <stop offset="70%" stopColor="#a78bfa" stopOpacity="0.8" />
+              <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.25" />
+              <stop offset="70%" stopColor="#8A0A9D" stopOpacity="0.85" />
               <stop offset="100%" stopColor="#38bdf8" stopOpacity="1" />
             </linearGradient>
           </defs>
@@ -275,8 +275,8 @@ export const EngagementVisual: React.FC<EngagementVisualProps> = ({ stage, isAct
           <defs>
             {/* Grand atmospheric indigo-violet glow */}
             <radialGradient id="v3-ambient" cx="50%" cy="50%" r="55%">
-              <stop offset="0%" stopColor="#7c5cfc" stopOpacity={isActive ? '0.32' : '0.22'} />
-              <stop offset="45%" stopColor="#4338ca" stopOpacity={isActive ? '0.18' : '0.1'} />
+              <stop offset="0%" stopColor="#8A0A9D" stopOpacity={isActive ? '0.35' : '0.24'} />
+              <stop offset="45%" stopColor="#4C0560" stopOpacity={isActive ? '0.2' : '0.1'} />
               <stop offset="100%" stopColor="#08080a" stopOpacity="0" />
             </radialGradient>
 
@@ -294,7 +294,7 @@ export const EngagementVisual: React.FC<EngagementVisualProps> = ({ stage, isAct
 
             {/* Central Monolith Core */}
             <linearGradient id="v3-core-face" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#4338ca" stopOpacity="0.8" />
+              <stop offset="0%" stopColor="#4C0560" stopOpacity="0.85" />
               <stop offset="100%" stopColor="#17152b" stopOpacity="0.9" />
             </linearGradient>
 
@@ -357,7 +357,7 @@ export const EngagementVisual: React.FC<EngagementVisualProps> = ({ stage, isAct
           <polygon
             points="106,64 134,50 134,104 106,118"
             fill="url(#v3-core-face)"
-            stroke="rgba(124, 92, 252, 0.35)"
+            stroke="rgba(138, 10, 157, 0.45)"
             strokeWidth="1"
           />
 

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AboutVisual } from '../components/AboutVisual';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -85,26 +86,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateAbout }) =
       id="about"
       className="relative z-20 w-full min-h-screen bg-[#08080a] text-[#f5f5f7] py-24 sm:py-32 md:py-36 lg:py-40 px-6 sm:px-10 lg:px-16 flex items-center justify-center border-t border-white/[0.06] overflow-hidden"
     >
-      {/* Subtle atmospheric ambient glow composition */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-12 -left-12 w-[420px] h-[420px] bg-[#5b2bb5]/[0.035] blur-[130px] rounded-full pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[560px] h-[560px] bg-[#7c5cfc]/[0.055] blur-[150px] rounded-full pointer-events-none"
-      />
+      {/* Dynamic Glowing Ambient Blobs with #8A0A9D & #4C0560 */}
+      <GlowingBlobs variant="about" />
 
-      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
         {/* Left Column: Editorial Introduction & Core Positioning */}
         <div className="lg:col-span-7 flex flex-col justify-center">
           {/* Eyebrow: Understated & intentional */}
           <div
             ref={eyebrowRef}
             id="about-eyebrow"
-            className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-6 sm:mb-8"
+            className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-6 sm:mb-8"
           >
-            <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
+            <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
             <span>ABOUT GOTHON</span>
           </div>
 
@@ -158,18 +152,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateAbout }) =
                   onNavigateAbout();
                 }
               }}
-              className="group inline-flex items-center gap-3 text-sm sm:text-base font-semibold tracking-wide text-[#f5f5f7] hover:text-[#7c5cfc] transition-colors duration-300 w-fit cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] py-2"
+              className="group inline-flex items-center gap-3 text-sm sm:text-base font-semibold tracking-wide text-[#f5f5f7] hover:text-[#8A0A9D] transition-colors duration-300 w-fit cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A0A9D] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08080a] py-2"
               aria-label="Discover Gothon and learn more about our strategic approach"
             >
               <span className="relative">
                 Discover Gothon
                 {/* Minimal animated underline indicating forward momentum */}
-                <span className="absolute left-0 -bottom-1 w-full h-[1px] bg-white/20 group-hover:bg-[#7c5cfc] transition-colors duration-300" />
-                <span className="absolute left-0 -bottom-1 w-0 h-[1px] bg-[#7c5cfc] group-hover:w-full transition-all duration-300 ease-out" />
+                <span className="absolute left-0 -bottom-1 w-full h-[1px] bg-white/20 group-hover:bg-[#8A0A9D] transition-colors duration-300" />
+                <span className="absolute left-0 -bottom-1 w-0 h-[1px] bg-[#8A0A9D] group-hover:w-full transition-all duration-300 ease-out" />
               </span>
               <span
                 aria-hidden="true"
-                className="inline-block transform transition-transform duration-300 ease-out group-hover:translate-x-1.5 text-base sm:text-lg text-[#7c5cfc]"
+                className="inline-block transform transition-transform duration-300 ease-out group-hover:translate-x-1.5 text-base sm:text-lg text-[#8A0A9D]"
               >
                 →
               </span>

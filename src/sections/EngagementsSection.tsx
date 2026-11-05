@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { EngagementCard } from '../components/engagements/EngagementCard';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 import {
   ENGAGEMENTS_DATA,
   EngagementBillingMode,
@@ -119,12 +120,15 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
       aria-labelledby="engagements-heading"
       className="relative w-full bg-[#08080a] text-[#f5f5f7] py-24 sm:py-28 md:py-32 lg:py-36 px-6 sm:px-10 lg:px-16 border-t border-white/[0.05] overflow-hidden"
     >
+      {/* Dynamic Glowing Ambient Blobs */}
+      <GlowingBlobs variant="process" />
+
       <div className="relative max-w-7xl mx-auto flex flex-col">
         {/* Section Header & Restrained One-time / Monthly Control */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 md:mb-20">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-body font-semibold text-[#7c5cfc] mb-3 sm:mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc]" />
+            <div className="flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-body font-semibold text-[#8A0A9D] mb-3 sm:mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D]" />
               <span>Engagement Models</span>
             </div>
 
@@ -250,10 +254,10 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
             id="engagements-explore-all-btn"
             type="button"
             onClick={handleExploreAll}
-            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider text-[#f5f5f7] border border-white/10 hover:border-white/30 hover:bg-white/[0.04] transition-all duration-300 cursor-pointer group flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc]"
+            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider text-[#f5f5f7] border border-white/10 hover:border-white/30 hover:bg-white/[0.04] transition-all duration-300 cursor-pointer group flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A0A9D]"
           >
             <span>Explore all engagements</span>
-            <ArrowRight className="w-4 h-4 text-[#7c5cfc] group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
+            <ArrowRight className="w-4 h-4 text-[#8A0A9D] group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />
           </button>
         </div>
       </div>

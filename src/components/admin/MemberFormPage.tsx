@@ -227,7 +227,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#7c5cfc]/30 selection:text-white">
+    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#8A0A9D]/30 selection:text-white">
       {/* Top Header Bar */}
       <header className="sticky top-0 z-40 bg-[#0a0b10]/95 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-8 py-3.5 flex items-center justify-between relative">
         <div className="flex items-center z-10">
@@ -254,7 +254,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
             type="button"
             onClick={handleSubmit}
             disabled={saving || uploading}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] text-white text-xs font-semibold transition-all cursor-pointer shadow-md shadow-[#7c5cfc]/25 hover:shadow-[#7c5cfc]/40 disabled:opacity-50 whitespace-nowrap"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-xs font-semibold transition-all cursor-pointer shadow-md shadow-[#8A0A9D]/25 hover:shadow-[#8A0A9D]/40 disabled:opacity-50 whitespace-nowrap"
           >
             <Check className="w-3.5 h-3.5" />
             <span>{saving ? 'Saving...' : 'Save'}</span>
@@ -277,7 +277,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
              ========================================================================= */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
             <div className="flex items-center justify-between text-xs text-[#9b9cae] font-medium px-1">
-              <span className="flex items-center gap-1.5 text-[#7c5cfc] font-semibold">
+              <span className="flex items-center gap-1.5 text-[#8A0A9D] font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
                 Live Card Preview
               </span>
@@ -326,16 +326,16 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                       <span className="text-white/40 italic">Member Full Name</span>
                     )}
                   </h3>
-                  <p className="text-sm font-medium text-[#7c5cfc] mt-0.5 drop-shadow">
+                  <p className="text-sm font-medium text-[#8A0A9D] mt-0.5 drop-shadow">
                     {role.trim() || (
-                      <span className="text-[#7c5cfc]/40 italic">Role / Discipline</span>
+                      <span className="text-[#8A0A9D]/40 italic">Role / Discipline</span>
                     )}
                   </p>
 
                   {/* Optional Experience tag in preview if provided */}
                   {experience.trim() && (
                     <div className="inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-md bg-white/[0.08] backdrop-blur-md border border-white/[0.1] text-[11px] text-[#c4c6d0]">
-                      <Clock className="w-3 h-3 text-[#7c5cfc]" />
+                      <Clock className="w-3 h-3 text-[#8A0A9D]" />
                       <span>{experience}</span>
                     </div>
                   )}
@@ -375,7 +375,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
             <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] space-y-4 shadow-xl">
               <div className="flex items-center justify-between">
                 <label className="text-sm font-bold text-white flex items-center gap-2">
-                  <Upload className="w-4 h-4 text-[#7c5cfc]" />
+                  <Upload className="w-4 h-4 text-[#8A0A9D]" />
                   <span>Member Portrait *</span>
                 </label>
                 <span className="text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded">
@@ -391,7 +391,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                 onClick={() => fileInputRef.current?.click()}
                 className={`relative border-2 border-dashed rounded-xl p-6 sm:p-8 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 ${
                   isDragging
-                    ? 'border-[#7c5cfc] bg-[#7c5cfc]/15 scale-[1.01]'
+                    ? 'border-[#8A0A9D] bg-[#8A0A9D]/15 scale-[1.01]'
                     : photoUrl
                     ? 'border-emerald-500/30 bg-emerald-500/5 hover:border-emerald-500/50'
                     : 'border-white/[0.12] bg-[#12131c] hover:border-white/[0.25] hover:bg-[#151620]'
@@ -405,13 +405,13 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                   className="hidden"
                 />
 
-                <div className="w-12 h-12 rounded-xl bg-white/[0.06] flex items-center justify-center text-[#7c5cfc] mb-3 shadow-inner">
+                <div className="w-12 h-12 rounded-xl bg-white/[0.06] flex items-center justify-center text-[#8A0A9D] mb-3 shadow-inner">
                   {uploading ? (
-                    <div className="w-5 h-5 border-2 border-[#7c5cfc] border-t-transparent rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-[#8A0A9D] border-t-transparent rounded-full animate-spin" />
                   ) : photoUrl ? (
                     <Check className="w-6 h-6 text-emerald-400" />
                   ) : (
-                    <Upload className="w-6 h-6 text-[#7c5cfc]" />
+                    <Upload className="w-6 h-6 text-[#8A0A9D]" />
                   )}
                 </div>
 
@@ -436,7 +436,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                   value={photoUrl}
                   onChange={(e) => setPhotoUrl(e.target.value)}
                   placeholder="Or enter direct image URL (https://...)"
-                  className="flex-1 bg-[#12131c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/30 outline-none transition-colors"
+                  className="flex-1 bg-[#12131c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/30 outline-none transition-colors"
                 />
                 {photoUrl && (
                   <button
@@ -455,7 +455,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
             <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] space-y-5 shadow-xl">
               <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <User className="w-4 h-4 text-[#7c5cfc]" />
+                  <User className="w-4 h-4 text-[#8A0A9D]" />
                   <span>Personal & Role Information</span>
                 </h3>
                 <span className="text-xs font-semibold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded">
@@ -479,7 +479,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Rafat Hossain"
-                    className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none transition-colors"
+                    className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none transition-colors"
                   />
                 </div>
 
@@ -497,7 +497,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     placeholder="e.g. Founder & Creative Director"
-                    className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none transition-colors"
+                    className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30 outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -506,13 +506,13 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
               <div className="relative" ref={dropdownRef}>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="text-xs font-semibold text-[#c4c6d0] flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                    <Layers className="w-3.5 h-3.5 text-[#8A0A9D]" />
                     <span>Department *</span>
                   </label>
                   <button
                     type="button"
                     onClick={() => setIsAddDeptModalOpen(true)}
-                    className="text-[11px] font-semibold text-[#7c5cfc] hover:text-[#c4b5fd] flex items-center gap-1 cursor-pointer transition-colors"
+                    className="text-[11px] font-semibold text-[#8A0A9D] hover:text-[#c4b5fd] flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     <Plus className="w-3 h-3" />
                     <span>Add New Department</span>
@@ -542,7 +542,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                         }}
                         className={`flex items-center justify-between px-3.5 py-2 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                           department === dept
-                            ? 'bg-[#7c5cfc] text-white'
+                            ? 'bg-[#8A0A9D] text-white'
                             : 'text-[#c4c6d0] hover:bg-white/[0.06] hover:text-white'
                         }`}
                       >
@@ -557,7 +557,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                         setIsDeptDropdownOpen(false);
                         setIsAddDeptModalOpen(true);
                       }}
-                      className="mt-1 pt-1 border-t border-white/[0.06] flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold text-[#7c5cfc] hover:bg-[#7c5cfc]/10 cursor-pointer transition-colors"
+                      className="mt-1 pt-1 border-t border-white/[0.06] flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold text-[#8A0A9D] hover:bg-[#8A0A9D]/10 cursor-pointer transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Create New Department...</span>
@@ -571,7 +571,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
             <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] space-y-4 shadow-xl">
               <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-[#7c5cfc]" />
+                  <FileText className="w-4 h-4 text-[#8A0A9D]" />
                   <span>Bio & Experience (Optional)</span>
                 </h3>
                 <span className="text-xs text-[#71717a]">Skip if not applicable</span>
@@ -588,7 +588,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                     value={experience}
                     onChange={(e) => setExperience(e.target.value)}
                     placeholder="e.g. 6+ Years Leading Digital Craft & Design Systems"
-                    className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/30 outline-none transition-colors"
+                    className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-white/30 outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -602,7 +602,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="Summary of creative craft, leadership, background, and responsibilities at Gothon..."
-                  className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl p-3.5 text-xs text-white placeholder-white/30 outline-none resize-none transition-colors leading-relaxed"
+                  className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl p-3.5 text-xs text-white placeholder-white/30 outline-none resize-none transition-colors leading-relaxed"
                 />
               </div>
             </div>
@@ -611,15 +611,15 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
             <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] space-y-4 shadow-xl">
               <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-[#7c5cfc]" />
+                  <Globe className="w-4 h-4 text-[#8A0A9D]" />
                   <span>Social Accounts (Optional)</span>
                 </h3>
                 <span className="text-xs text-[#71717a]">Skip if not applicable</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#7c5cfc]">
-                  <Linkedin className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+                <div className="flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#8A0A9D]">
+                  <Linkedin className="w-4 h-4 text-[#8A0A9D] flex-shrink-0" />
                   <input
                     type="url"
                     value={linkedin}
@@ -629,8 +629,8 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                   />
                 </div>
 
-                <div className="flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#7c5cfc]">
-                  <Twitter className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+                <div className="flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#8A0A9D]">
+                  <Twitter className="w-4 h-4 text-[#8A0A9D] flex-shrink-0" />
                   <input
                     type="url"
                     value={twitter}
@@ -640,8 +640,8 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                   />
                 </div>
 
-                <div className="flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#7c5cfc]">
-                  <Instagram className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+                <div className="flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#8A0A9D]">
+                  <Instagram className="w-4 h-4 text-[#8A0A9D] flex-shrink-0" />
                   <input
                     type="url"
                     value={instagram}
@@ -651,8 +651,8 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                   />
                 </div>
 
-                <div className="flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#7c5cfc]">
-                  <Github className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+                <div className="flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#8A0A9D]">
+                  <Github className="w-4 h-4 text-[#8A0A9D] flex-shrink-0" />
                   <input
                     type="url"
                     value={github}
@@ -662,8 +662,8 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                   />
                 </div>
 
-                <div className="sm:col-span-2 flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#7c5cfc]">
-                  <Globe className="w-4 h-4 text-[#7c5cfc] flex-shrink-0" />
+                <div className="sm:col-span-2 flex items-center gap-2 bg-[#12131c] border border-white/[0.08] rounded-xl px-3 py-2.5 focus-within:border-[#8A0A9D]">
+                  <Globe className="w-4 h-4 text-[#8A0A9D] flex-shrink-0" />
                   <input
                     type="url"
                     value={website}
@@ -688,7 +688,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                 type="button"
                 onClick={handleSubmit}
                 disabled={saving || uploading}
-                className="px-6 py-2.5 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 shadow-lg shadow-[#7c5cfc]/25 disabled:opacity-50"
+                className="px-6 py-2.5 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 shadow-lg shadow-[#8A0A9D]/25 disabled:opacity-50"
               >
                 <Check className="w-4 h-4" />
                 <span>{saving ? 'Saving...' : 'Save'}</span>
@@ -706,7 +706,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
           <div className="w-full max-w-md bg-[#0d0e14] border border-white/[0.12] rounded-2xl p-6 shadow-2xl relative">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/[0.06]">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-[#7c5cfc]" />
+                <Layers className="w-4 h-4 text-[#8A0A9D]" />
                 <h4 className="text-base font-bold text-white">Add New Department</h4>
               </div>
               <button
@@ -730,7 +730,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                   value={newDeptName}
                   onChange={(e) => setNewDeptName(e.target.value)}
                   placeholder="e.g. Artificial Intelligence & Labs"
-                  className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-white/30 outline-none"
+                  className="w-full bg-[#12131c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-white/30 outline-none"
                 />
               </div>
 
@@ -744,7 +744,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] text-white text-xs font-semibold transition-all shadow-md shadow-[#7c5cfc]/20"
+                  className="px-5 py-2 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-xs font-semibold transition-all shadow-md shadow-[#8A0A9D]/20"
                 >
                   Save Department
                 </button>

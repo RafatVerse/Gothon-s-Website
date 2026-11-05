@@ -6,6 +6,7 @@ import { Navigation } from '../components/Navigation';
 import { Footer } from '../components/Footer';
 import { AboutHeroVisual } from '../components/about/AboutHeroVisual';
 import { AboutNameMeaningVisual } from '../components/about/AboutNameMeaningVisual';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -122,15 +123,17 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#7c5cfc]/30 selection:text-white">
+    <div className="relative min-h-screen w-full bg-[#08080a] text-[#f5f5f7] overflow-x-hidden font-body selection:bg-[#8A0A9D]/30 selection:text-white">
       {/* Universal Navigation */}
       <Navigation
         onContactClick={onNavigateContact}
         onNavigateHome={onNavigateHome}
-        onNavigateContact={onNavigateContact}
       />
 
-      <main id="main-content" className="relative w-full">
+      <main id="main-content" className="relative w-full overflow-hidden">
+        {/* Dynamic Glowing Ambient Blobs */}
+        <GlowingBlobs variant="page" />
+
         {/* =====================================================================
             01 — HERO / WHO WE ARE
             ===================================================================== */}
@@ -138,12 +141,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           id="about-hero"
           className="relative w-full min-h-[90vh] pt-32 sm:pt-36 md:pt-40 lg:pt-44 pb-20 sm:pb-24 lg:pb-32 px-6 sm:px-10 lg:px-16 flex items-center border-b border-white/[0.04]"
         >
-          {/* Subtle Ambient Atmosphere */}
-          <div
-            aria-hidden="true"
-            className="absolute top-1/3 right-1/4 w-[480px] h-[480px] bg-[#7c5cfc]/[0.06] blur-[150px] rounded-full pointer-events-none"
-          />
-
           <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Column: Typography & Story Hook */}
             <div className="lg:col-span-7 flex flex-col justify-center">
@@ -151,9 +148,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div
                 ref={heroEyebrowRef}
                 id="about-hero-eyebrow"
-                className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-6 sm:mb-8"
+                className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-6 sm:mb-8"
               >
-                <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
+                <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
                 <span>ABOUT GOTHON</span>
               </div>
 
@@ -191,10 +188,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   type="button"
                   id="about-hero-cta"
                   onClick={onNavigateContact}
-                  className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#7c5cfc]/60 text-sm sm:text-base font-semibold text-[#f5f5f7] hover:text-white transition-all duration-300 cursor-pointer shadow-lg shadow-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc]"
+                  className="group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#8A0A9D]/60 text-sm sm:text-base font-semibold text-[#f5f5f7] hover:text-white transition-all duration-300 cursor-pointer shadow-lg shadow-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A0A9D]"
                 >
                   <span>Let&apos;s Talk</span>
-                  <ArrowRight className="w-4 h-4 text-[#7c5cfc] group-hover:translate-x-1 transition-transform duration-300" />
+                  <ArrowRight className="w-4 h-4 text-[#8A0A9D] group-hover:translate-x-1 transition-transform duration-300" />
                 </button>
               </div>
             </div>
@@ -213,16 +210,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           id="our-story"
           className="relative w-full py-24 sm:py-32 md:py-36 px-6 sm:px-10 lg:px-16 border-b border-white/[0.04] overflow-hidden"
         >
-          {/* Subtle atmospheric ambient glow */}
-          <div
-            aria-hidden="true"
-            className="absolute top-1/2 -left-24 w-[500px] h-[500px] bg-[#7c5cfc]/[0.045] blur-[150px] rounded-full pointer-events-none"
-          />
-
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Eyebrow */}
-            <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-6 sm:mb-8">
-              <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
+            <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-6 sm:mb-8">
+              <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
               <span>OUR STORY</span>
             </div>
 
@@ -233,7 +224,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   Small Team. Serious Work.
                 </h2>
                 <div className="pt-4 sm:pt-6">
-                  <p className="text-2xl sm:text-3xl lg:text-[2.25rem] font-medium tracking-tight text-[#c4b5fd] leading-[1.25] italic">
+                  <p className="text-2xl sm:text-3xl lg:text-[2.25rem] font-medium tracking-tight text-[#e9d5ff] leading-[1.25] italic">
                     &ldquo;Great work starts with care.&rdquo;
                   </p>
                 </div>
@@ -251,7 +242,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
                 {/* Subtle minimal geometric detail echoing discipline */}
                 <div className="pt-2 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#7c5cfc]" />
+                  <span className="w-2 h-2 rounded-full bg-[#8A0A9D]" />
                   <span className="w-8 h-[1px] bg-white/10" />
                   <span className="text-xs uppercase tracking-widest text-[#71717a] font-mono">
                     Intentional Practice
@@ -269,17 +260,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           id="what-the-name-means"
           className="relative w-full py-24 sm:py-32 md:py-40 px-6 sm:px-10 lg:px-16 border-b border-white/[0.04] overflow-hidden"
         >
-          {/* Ambient Studio Lighting */}
-          <div
-            aria-hidden="true"
-            className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[540px] h-[540px] bg-[#7c5cfc]/[0.05] blur-[160px] rounded-full pointer-events-none"
-          />
-
           <div className="max-w-7xl mx-auto">
             {/* Section Header */}
             <div className="max-w-3xl mb-14 sm:mb-18 lg:mb-20">
-              <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-5 sm:mb-6">
-                <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
+              <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-5 sm:mb-6">
+                <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
                 <span>WHAT THE NAME MEANS</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f5f5f7] leading-tight mb-6">
@@ -295,8 +280,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               {/* Pillars (7 cols) */}
               <div className="lg:col-span-7 space-y-10 sm:space-y-12">
                 {/* 01 — EVERY MOVE */}
-                <div className="group relative pl-6 sm:pl-8 border-l border-white/[0.08] hover:border-[#7c5cfc] transition-colors duration-300">
-                  <div className="text-xs uppercase tracking-[0.2em] font-mono text-[#7c5cfc] font-semibold mb-2">
+                <div className="group relative pl-6 sm:pl-8 border-l border-white/[0.08] hover:border-[#8A0A9D] transition-colors duration-300">
+                  <div className="text-xs uppercase tracking-[0.2em] font-mono text-[#8A0A9D] font-semibold mb-2">
                     01 — EVERY MOVE
                   </div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-[#f5f5f7] mb-2.5">
@@ -308,8 +293,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 </div>
 
                 {/* 02 — EVERY STEP */}
-                <div className="group relative pl-6 sm:pl-8 border-l border-white/[0.08] hover:border-[#7c5cfc] transition-colors duration-300">
-                  <div className="text-xs uppercase tracking-[0.2em] font-mono text-[#7c5cfc] font-semibold mb-2">
+                <div className="group relative pl-6 sm:pl-8 border-l border-white/[0.08] hover:border-[#8A0A9D] transition-colors duration-300">
+                  <div className="text-xs uppercase tracking-[0.2em] font-mono text-[#8A0A9D] font-semibold mb-2">
                     02 — EVERY STEP
                   </div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-[#f5f5f7] mb-2.5">
@@ -335,7 +320,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
                 {/* Conclusion Line */}
                 <div className="pt-2">
-                  <p className="text-base sm:text-lg font-medium text-[#c4b5fd]">
+                  <p className="text-base sm:text-lg font-medium text-[#e9d5ff]">
                     We help brands make their next move count.
                   </p>
                 </div>
@@ -356,17 +341,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           id="what-we-do"
           className="relative w-full py-24 sm:py-32 md:py-36 px-6 sm:px-10 lg:px-16 border-b border-white/[0.04] overflow-hidden"
         >
-          {/* Subtle atmospheric ambient glow */}
-          <div
-            aria-hidden="true"
-            className="absolute top-1/3 -right-24 w-[480px] h-[480px] bg-[#5b2bb5]/[0.04] blur-[140px] rounded-full pointer-events-none"
-          />
-
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Section Header */}
             <div className="max-w-3xl mb-12 sm:mb-16">
-              <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-5 sm:mb-6">
-                <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
+              <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-5 sm:mb-6">
+                <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
                 <span>WHAT WE DO</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f5f5f7] leading-tight mb-6">
@@ -385,7 +364,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   className="group py-6 sm:py-7 flex items-center justify-between transition-all duration-300 hover:pl-3 cursor-default"
                 >
                   <div className="flex items-center gap-5 sm:gap-8">
-                    <span className="font-mono text-xs sm:text-sm text-[#71717a] group-hover:text-[#7c5cfc] transition-colors duration-200">
+                    <span className="font-mono text-xs sm:text-sm text-[#71717a] group-hover:text-[#8A0A9D] transition-colors duration-200">
                       {service.number}
                     </span>
                     <span className="text-lg sm:text-xl md:text-2xl font-medium text-[#f5f5f7] group-hover:text-white transition-colors duration-200">
@@ -394,8 +373,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </div>
 
                   {/* Refined directional indicator */}
-                  <div className="flex items-center text-[#71717a] group-hover:text-[#7c5cfc] transition-colors duration-200">
-                    <span className="w-0 group-hover:w-4 h-[1px] bg-[#7c5cfc] transition-all duration-300 mr-1 hidden sm:inline-block" />
+                  <div className="flex items-center text-[#71717a] group-hover:text-[#8A0A9D] transition-colors duration-200">
+                    <span className="w-0 group-hover:w-4 h-[1px] bg-[#8A0A9D] transition-all duration-300 mr-1 hidden sm:inline-block" />
                     <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
@@ -407,10 +386,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <a
                 href="#services"
                 onClick={handleServicesClick}
-                className="group inline-flex items-center gap-2.5 text-sm sm:text-base font-semibold text-[#f5f5f7] hover:text-[#7c5cfc] transition-colors duration-200"
+                className="group inline-flex items-center gap-2.5 text-sm sm:text-base font-semibold text-[#f5f5f7] hover:text-[#8A0A9D] transition-colors duration-200"
               >
                 <span>Explore Our Services</span>
-                <span className="text-base transform transition-transform duration-300 group-hover:translate-x-1 text-[#7c5cfc]">
+                <span className="text-base transform transition-transform duration-300 group-hover:translate-x-1 text-[#8A0A9D]">
                   →
                 </span>
               </a>
@@ -428,8 +407,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="max-w-7xl mx-auto">
             {/* Section Header */}
             <div className="max-w-3xl mb-12 sm:mb-16">
-              <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-5 sm:mb-6">
-                <span className="w-5 h-[1px] bg-[#7c5cfc]/60" />
+              <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-5 sm:mb-6">
+                <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
                 <span>WHO&apos;S BEHIND IT</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f5f5f7] leading-tight">
@@ -445,7 +424,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   <p className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
                     Different skills.
                   </p>
-                  <p className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#7c5cfc] tracking-tight leading-tight">
+                  <p className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#8A0A9D] tracking-tight leading-tight">
                     One direction.
                   </p>
                 </div>
@@ -453,9 +432,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 {/* Minimal abstract connection geometry */}
                 <div className="mt-8 flex items-center gap-3">
                   <span className="w-3 h-3 rounded-full bg-white/20" />
-                  <span className="w-12 h-[1px] bg-gradient-to-r from-white/20 to-[#7c5cfc]" />
-                  <span className="w-3 h-3 rounded-full bg-[#7c5cfc]" />
-                  <span className="w-12 h-[1px] bg-gradient-to-r from-[#7c5cfc] to-[#38bdf8]" />
+                  <span className="w-12 h-[1px] bg-gradient-to-r from-white/20 to-[#8A0A9D]" />
+                  <span className="w-3 h-3 rounded-full bg-[#8A0A9D]" />
+                  <span className="w-12 h-[1px] bg-gradient-to-r from-[#8A0A9D] to-[#38bdf8]" />
                   <span className="w-3 h-3 rounded-full bg-[#38bdf8]" />
                 </div>
               </div>
@@ -480,16 +459,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           id="the-next-move-is-yours"
           className="relative w-full py-28 sm:py-36 md:py-44 px-6 sm:px-10 lg:px-16 overflow-hidden"
         >
-          {/* Restrained Central Ambient Radiance */}
-          <div
-            aria-hidden="true"
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gradient-to-b from-[#7c5cfc]/[0.08] to-transparent blur-[140px] pointer-events-none"
-          />
-
           <div className="max-w-4xl mx-auto text-left flex flex-col items-start">
             {/* Eyebrow */}
-            <div className="inline-flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#7c5cfc] font-medium mb-6">
-              <span className="w-4 h-[1px] bg-[#7c5cfc]/60" />
+            <div className="inline-flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-6">
+              <span className="w-4 h-[1px] bg-[#8A0A9D]/60" />
               <span>THE NEXT MOVE IS YOURS</span>
             </div>
 
@@ -508,10 +481,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               type="button"
               id="about-final-cta"
               onClick={onNavigateContact}
-              className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 hover:border-[#7c5cfc] text-base font-semibold text-[#f5f5f7] hover:text-white transition-all duration-300 cursor-pointer shadow-xl shadow-black/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7c5cfc]"
+              className="group inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] border border-transparent text-base font-semibold text-white transition-all duration-300 cursor-pointer shadow-xl shadow-[0_10px_30px_-8px_rgba(138,10,157,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowRight className="w-4 h-4 text-[#7c5cfc] group-hover:translate-x-1.5 transition-transform duration-300" />
+              <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1.5 transition-transform duration-300" />
             </button>
 
             {/* Subtle Ascending Step Motif bringing visual sense of completion */}
@@ -520,8 +493,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               className="mt-14 sm:mt-16 flex items-end justify-center gap-1.5 opacity-30 select-none"
             >
               <div className="w-1.5 h-2 rounded-t-sm bg-white" />
-              <div className="w-1.5 h-4 rounded-t-sm bg-[#7c5cfc]" />
-              <div className="w-1.5 h-6 rounded-t-sm bg-[#7c5cfc]" />
+              <div className="w-1.5 h-4 rounded-t-sm bg-[#8A0A9D]" />
+              <div className="w-1.5 h-6 rounded-t-sm bg-[#8A0A9D]" />
               <div className="w-1.5 h-9 rounded-t-sm bg-[#38bdf8]" />
             </div>
           </div>

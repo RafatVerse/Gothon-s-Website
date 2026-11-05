@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -256,15 +257,8 @@ export const ProcessSection: React.FC = () => {
       className="relative w-full h-screen h-[100dvh] min-h-[580px] bg-[#08080a] text-[#f5f5f7] overflow-hidden flex flex-col justify-between border-t border-white/[0.04] select-none"
       aria-label="Gothon Process: From Idea to Impact"
     >
-      {/* Background Architectural Atmosphere: Quiet purple luminescence */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-50"
-        style={{
-          background:
-            'radial-gradient(circle at 25% 45%, rgba(124, 92, 252, 0.075) 0%, transparent 60%), radial-gradient(circle at 80% 75%, rgba(91, 43, 181, 0.045) 0%, transparent 55%)',
-        }}
-        aria-hidden="true"
-      />
+      {/* Dynamic Glowing Ambient Blobs with #8A0A9D & #4C0560 */}
+      <GlowingBlobs variant="process" />
 
       {/* Layer 1: Section Header (Clear of fixed nav, confident, crisp hierarchy) */}
       <header className="relative z-30 w-full pt-24 sm:pt-28 md:pt-32 pb-2 sm:pb-3 md:pb-4 px-5 sm:px-10 md:px-16 max-w-4xl mx-auto flex-shrink-0">
@@ -297,7 +291,7 @@ export const ProcessSection: React.FC = () => {
             {/* Active Progress Fill Line */}
             <div
               ref={progressLineRef}
-              className="absolute left-[16px] sm:left-[18px] md:left-[20px] w-[1.5px] bg-[#7c5cfc] pointer-events-none -translate-x-1/2 z-0 shadow-[0_0_4px_rgba(124,92,252,0.25)] transition-[height] duration-75"
+              className="absolute left-[16px] sm:left-[18px] md:left-[20px] w-[1.5px] bg-[#8A0A9D] pointer-events-none -translate-x-1/2 z-0 shadow-[0_0_8px_rgba(138,10,157,0.45)] transition-[height] duration-75"
               aria-hidden="true"
             />
             {PROCESS_STEPS.map((step, index) => {
@@ -381,22 +375,22 @@ export const ProcessSection: React.FC = () => {
           border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* 2. Current Active Step (High contrast, sharp typography, restrained purple accent) */
+        /* 2. Current Active Step (High contrast, sharp typography, vibrant magenta/royal purple accent) */
         .is-current-step .step-circle {
-          background-color: #0d0c18 !important;
-          border-color: #7c5cfc !important;
+          background-color: #120516 !important;
+          border-color: #8A0A9D !important;
           color: #ffffff !important;
-          box-shadow: 0 0 14px rgba(124, 92, 252, 0.35) !important;
+          box-shadow: 0 0 16px rgba(138, 10, 157, 0.45) !important;
         }
 
         .is-current-step .step-connector {
-          background-color: rgba(124, 92, 252, 0.6);
+          background-color: rgba(138, 10, 157, 0.65);
         }
 
         .is-current-step .step-card {
-          background-color: rgba(16, 17, 26, 0.95);
-          border-color: rgba(124, 92, 252, 0.32);
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+          background-color: rgba(18, 9, 24, 0.95);
+          border-color: rgba(138, 10, 157, 0.35);
+          box-shadow: 0 4px 24px rgba(76, 5, 96, 0.28);
         }
 
         .is-current-step .step-title {

@@ -163,10 +163,15 @@ export const Footer: React.FC<FooterProps> = ({
       id="footer"
       className="relative w-full bg-[#0d0e13] border-t border-white/[0.07] pt-14 sm:pt-16 md:pt-20 pb-10 sm:pb-12 px-6 sm:px-10 lg:px-16 overflow-hidden"
     >
-      {/* Subtle atmospheric ambient glow along top horizon */}
+      {/* Subtle atmospheric ambient glow along top horizon with #8A0A9D & #4C0560 */}
       <div
         aria-hidden="true"
-        className="absolute -top-10 left-1/3 -translate-x-1/2 w-[600px] h-[160px] bg-[#7c5cfc]/[0.03] blur-[120px] rounded-full pointer-events-none"
+        className="absolute -top-10 left-1/3 -translate-x-1/2 w-[600px] h-[160px] rounded-full pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(138, 10, 157, 0.16) 0%, rgba(76, 5, 96, 0.08) 50%, transparent 72%)',
+          filter: 'blur(110px)',
+        }}
       />
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -197,7 +202,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Practice Discipline Marker */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.07] text-[11px] text-[#71717a] font-mono tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] shadow-sm shadow-[#8A0A9D]" />
               <span>Dhaka & Global Practice</span>
             </div>
           </div>
@@ -217,10 +222,10 @@ export const Footer: React.FC<FooterProps> = ({
                   >
                     <span className="relative">
                       {link.label}
-                      <span className="absolute left-0 -bottom-0.5 w-0 h-[1px] bg-[#7c5cfc] transition-all duration-200 group-hover:w-full" />
+                      <span className="absolute left-0 -bottom-0.5 w-0 h-[1px] bg-[#8A0A9D] transition-all duration-200 group-hover:w-full" />
                     </span>
                     {link.action === 'contact' && (
-                      <ArrowUpRight className="w-3.5 h-3.5 ml-1 text-[#7c5cfc] opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
+                      <ArrowUpRight className="w-3.5 h-3.5 ml-1 text-[#8A0A9D] opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
                     )}
                   </a>
                 </li>
@@ -237,7 +242,7 @@ export const Footer: React.FC<FooterProps> = ({
               <ul className="space-y-3 sm:space-y-3.5 text-sm text-[#a1a1aa]">
                 {contactInfo.email && (
                   <li className="flex items-start gap-2.5">
-                    <Mail className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
+                    <Mail className="w-4 h-4 text-[#8A0A9D] flex-shrink-0 mt-0.5" />
                     <a
                       href={`mailto:${contactInfo.email}`}
                       className="hover:text-white transition-colors duration-200"
@@ -248,7 +253,7 @@ export const Footer: React.FC<FooterProps> = ({
                 )}
                 {contactInfo.primaryPhone && contactInfo.primaryPhone.trim() && (
                   <li className="flex items-start gap-2.5">
-                    <Phone className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
+                    <Phone className="w-4 h-4 text-[#8A0A9D] flex-shrink-0 mt-0.5" />
                     <a
                       href={`tel:${contactInfo.primaryPhone.replace(/[^\d+]/g, '')}`}
                       className="hover:text-white transition-colors duration-200"
@@ -259,7 +264,7 @@ export const Footer: React.FC<FooterProps> = ({
                 )}
                 {contactInfo.secondaryPhone && contactInfo.secondaryPhone.trim() && (
                   <li className="flex items-start gap-2.5">
-                    <Phone className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
+                    <Phone className="w-4 h-4 text-[#8A0A9D] flex-shrink-0 mt-0.5" />
                     <a
                       href={`tel:${contactInfo.secondaryPhone.replace(/[^\d+]/g, '')}`}
                       className="hover:text-white transition-colors duration-200"
@@ -270,7 +275,7 @@ export const Footer: React.FC<FooterProps> = ({
                 )}
                 {contactInfo.address && contactInfo.address.trim() && (
                   <li className="flex items-start gap-2.5">
-                    <MapPin className="w-4 h-4 text-[#7c5cfc] flex-shrink-0 mt-0.5" />
+                    <MapPin className="w-4 h-4 text-[#8A0A9D] flex-shrink-0 mt-0.5" />
                     <span className="text-[#a1a1aa]">{contactInfo.address}</span>
                   </li>
                 )}
@@ -313,11 +318,11 @@ export const Footer: React.FC<FooterProps> = ({
                         href={soc.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.07] hover:border-[#7c5cfc]/40 text-xs text-[#a1a1aa] hover:text-white transition-all duration-200 group"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.07] hover:border-[#8A0A9D]/50 text-xs text-[#a1a1aa] hover:text-white transition-all duration-200 group"
                         aria-label={`Visit Gothon on ${soc.name}`}
                       >
                         <span>{soc.name}</span>
-                        <ArrowUpRight className="w-3 h-3 text-[#71717a] group-hover:text-[#7c5cfc] transition-colors" />
+                        <ArrowUpRight className="w-3 h-3 text-[#71717a] group-hover:text-[#8A0A9D] transition-colors" />
                       </a>
                     ))}
                   </div>

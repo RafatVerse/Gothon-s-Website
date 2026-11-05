@@ -146,7 +146,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#7c5cfc]/30 selection:text-white">
+    <div className="min-h-screen bg-[#07080b] text-[#f4f4f7] font-sans antialiased flex flex-col selection:bg-[#8A0A9D]/30 selection:text-white">
       {/* Top Header Bar */}
       <header className="sticky top-0 z-40 bg-[#0a0b10]/95 backdrop-blur-xl border-b border-white/[0.06] px-4 sm:px-8 py-3.5 flex items-center justify-between relative">
         <div className="flex items-center z-10">
@@ -169,7 +169,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
         </div>
 
         <div className="flex items-center gap-2 z-10">
-          <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#7c5cfc]/15 text-[#c4b5fd] border border-[#7c5cfc]/20 flex items-center gap-1.5 whitespace-nowrap">
+          <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#8A0A9D]/15 text-[#c4b5fd] border border-[#8A0A9D]/20 flex items-center gap-1.5 whitespace-nowrap">
             <Shield className="w-3 h-3" />
             <span>Admin Auth</span>
           </span>
@@ -189,7 +189,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
           {/* Section 1: Master PIN Card */}
           <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] shadow-xl">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 rounded-xl bg-[#7c5cfc]/15 text-[#c4b5fd]">
+              <div className="p-2.5 rounded-xl bg-[#8A0A9D]/15 text-[#c4b5fd]">
                 <Key className="w-4 h-4" />
               </div>
               <div>
@@ -205,7 +205,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
                 placeholder="Enter authorization PIN"
-                className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl px-4 py-3 text-base tracking-widest text-white outline-none font-semibold transition-colors"
+                className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-4 py-3 text-base tracking-widest text-white outline-none font-semibold transition-colors"
               />
               <span className="text-[11px] text-[#71717a] block">
                 Enter custom numeric or alphanumeric PIN for admin access.
@@ -217,7 +217,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
           <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] shadow-xl space-y-5">
             <div className="flex items-start sm:items-center justify-between gap-4">
               <div className="flex items-start sm:items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-[#7c5cfc]/15 text-[#c4b5fd] flex-shrink-0 mt-0.5 sm:mt-0">
+                <div className="p-2.5 rounded-xl bg-[#8A0A9D]/15 text-[#c4b5fd] flex-shrink-0 mt-0.5 sm:mt-0">
                   <Smartphone className="w-4 h-4" />
                 </div>
                 <div>
@@ -242,7 +242,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                   }}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-white/[0.1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#7c5cfc]" />
+                <div className="w-11 h-6 bg-white/[0.1] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#8A0A9D]" />
               </label>
             </div>
 
@@ -310,7 +310,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
 
                       <div className="flex-1 w-full space-y-2.5 text-left">
                         <div className="text-xs text-[#9b9cae] flex items-center gap-1.5">
-                          <QrIcon className="w-3.5 h-3.5 text-[#7c5cfc]" />
+                          <QrIcon className="w-3.5 h-3.5 text-[#8A0A9D]" />
                           <span>Scan QR with Google Authenticator or copy secret:</span>
                         </div>
 
@@ -379,12 +379,12 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                           value={testCode}
                           onChange={(e) => setTestCode(e.target.value.replace(/\D/g, ''))}
                           placeholder="6-digit code"
-                          className="w-36 sm:w-44 bg-[#0d0e14] border border-white/[0.08] focus:border-[#7c5cfc] rounded-xl px-3.5 py-2.5 text-sm text-center text-white font-mono tracking-widest font-semibold outline-none transition-colors"
+                          className="w-36 sm:w-44 bg-[#0d0e14] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-3.5 py-2.5 text-sm text-center text-white font-mono tracking-widest font-semibold outline-none transition-colors"
                         />
                         <button
                           type="button"
                           onClick={handleVerifyCode}
-                          className="px-4 py-2.5 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] text-white text-xs font-semibold transition-all cursor-pointer flex-shrink-0 shadow-md shadow-[#7c5cfc]/20"
+                          className="px-4 py-2.5 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-xs font-semibold transition-all cursor-pointer flex-shrink-0 shadow-md shadow-[#8A0A9D]/20"
                         >
                           Verify
                         </button>
@@ -415,7 +415,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
             <button
               type="submit"
               disabled={saving}
-              className="px-7 py-2.5 rounded-xl bg-[#7c5cfc] hover:bg-[#6d46f9] text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[#7c5cfc]/25 hover:shadow-[#7c5cfc]/40 disabled:opacity-50"
+              className="px-7 py-2.5 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[#8A0A9D]/25 hover:shadow-[#8A0A9D]/40 disabled:opacity-50"
             >
               <Check className="w-4 h-4" />
               <span>{saving ? 'Saving...' : 'Save Settings'}</span>

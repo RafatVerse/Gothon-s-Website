@@ -14,7 +14,7 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
   return (
     <section className="w-full mt-14 sm:mt-18 pt-10 sm:pt-14 border-t border-white/[0.08]">
       <div className="max-w-2xl mb-8 sm:mb-10">
-        <span className="text-[10px] sm:text-xs font-body uppercase tracking-[0.2em] font-semibold text-[#7c5cfc]">
+        <span className="text-[10px] sm:text-xs font-body uppercase tracking-[0.2em] font-semibold text-[#8A0A9D]">
           05 — Specialized Add-Ons
         </span>
         <h2 className="mt-1.5 text-xl sm:text-2xl md:text-3xl font-display font-bold uppercase tracking-tight text-[#f5f5f7]">
@@ -51,7 +51,7 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
                       aria-pressed={isSelected}
                       className={`w-full flex items-center justify-between p-2 sm:p-2.5 rounded-xl text-left text-xs font-body transition-all duration-200 cursor-pointer ${
                         isSelected
-                          ? 'bg-[#7c5cfc]/20 border border-[#7c5cfc]/50 text-white font-medium shadow-sm'
+                          ? 'bg-[#8A0A9D]/20 border border-[#8A0A9D]/50 text-white font-medium shadow-sm'
                           : 'hover:bg-white/[0.04] text-[#a4a6b8] hover:text-white border border-transparent'
                       }`}
                     >
@@ -60,7 +60,7 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
                       <div
                         className={`w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-md flex items-center justify-center flex-shrink-0 transition-colors ${
                           isSelected
-                            ? 'bg-[#7c5cfc] text-white'
+                            ? 'bg-[#8A0A9D] text-white'
                             : 'border border-white/20 text-[#71717a]'
                         }`}
                       >

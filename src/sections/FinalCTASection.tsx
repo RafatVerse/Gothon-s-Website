@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
+import { GlowingBlobs } from '../components/GlowingBlobs';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -114,19 +115,12 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
       aria-label="Final Call to Action"
       className="relative w-full bg-[#08080a] text-[#f5f5f7] overflow-hidden"
     >
-      {/* Subtle atmospheric ambient glow composition */}
-      <div
-        aria-hidden="true"
-        className="absolute -top-16 -left-16 w-[520px] h-[520px] rounded-full bg-[#7c5cfc]/[0.06] blur-[150px] pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 right-10 w-[480px] h-[480px] rounded-full bg-[#5b2bb5]/[0.045] blur-[140px] pointer-events-none"
-      />
+      {/* Dynamic Glowing Ambient Blobs with #8A0A9D & #4C0560 */}
+      <GlowingBlobs variant="cta" />
 
       <div
         ref={ctaContainerRef}
-        className="relative w-full pt-20 sm:pt-24 md:pt-28 lg:pt-32 pb-16 sm:pb-20 md:pb-24 px-6 sm:px-10 lg:px-16"
+        className="relative w-full pt-20 sm:pt-24 md:pt-28 lg:pt-32 pb-16 sm:pb-20 md:pb-24 px-6 sm:px-10 lg:px-16 z-10"
       >
         <div className="max-w-7xl mx-auto relative">
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -135,9 +129,9 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
               {/* Subtle status eyebrow */}
               <div
                 ref={ctaBadgeRef}
-                className="flex items-center gap-2.5 text-xs tracking-widest uppercase font-mono text-[#7c5cfc] mb-4 sm:mb-5"
+                className="flex items-center gap-2.5 text-xs tracking-widest uppercase font-mono text-[#8A0A9D] mb-4 sm:mb-5"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#7c5cfc] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] animate-pulse shadow-sm shadow-[#8A0A9D]" />
                 <span>Let’s Build Together</span>
               </div>
 
@@ -166,7 +160,7 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
                 id="cta-contact-btn"
                 type="button"
                 onClick={onContactClick}
-                className="group relative inline-flex items-center gap-3 px-7 sm:px-8 py-4 rounded-full bg-[#7c5cfc] text-white font-medium text-sm sm:text-base tracking-wide transition-all duration-300 hover:bg-[#6e4ce0] active:scale-[0.98] shadow-[0_8px_30px_-8px_rgba(124,92,252,0.5)] hover:shadow-[0_12px_40px_-6px_rgba(124,92,252,0.65)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer select-none will-change-transform"
+                className="group relative inline-flex items-center gap-3 px-7 sm:px-8 py-4 rounded-full bg-[#8A0A9D] text-white font-medium text-sm sm:text-base tracking-wide transition-all duration-300 hover:bg-[#770887] active:bg-[#4C0560] active:scale-[0.98] shadow-[0_8px_30px_-8px_rgba(138,10,157,0.55)] hover:shadow-[0_12px_40px_-6px_rgba(138,10,157,0.7)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer select-none will-change-transform"
                 aria-label="Get in Touch with Gothon"
               >
                 <span className="relative z-10 font-medium">Get in Touch</span>
@@ -186,7 +180,7 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
                   className="absolute inset-4 rounded-full opacity-60"
                   style={{
                     background:
-                      'radial-gradient(circle at 40% 40%, rgba(124, 92, 252, 0.22) 0%, rgba(124, 92, 252, 0.05) 50%, transparent 75%)',
+                      'radial-gradient(circle at 40% 40%, rgba(138, 10, 157, 0.28) 0%, rgba(76, 5, 96, 0.12) 50%, transparent 75%)',
                   }}
                 />
 
@@ -218,8 +212,8 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
                     cx="180"
                     cy="180"
                     r="85"
-                    stroke="#7c5cfc"
-                    strokeOpacity="0.32"
+                    stroke="#8A0A9D"
+                    strokeOpacity="0.38"
                     strokeWidth="1.2"
                   />
 
@@ -244,8 +238,8 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
                     y1="168"
                     x2="180"
                     y2="192"
-                    stroke="#7c5cfc"
-                    strokeOpacity="0.55"
+                    stroke="#8A0A9D"
+                    strokeOpacity="0.65"
                     strokeWidth="1"
                   />
                   <line
@@ -253,15 +247,15 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
                     y1="180"
                     x2="192"
                     y2="180"
-                    stroke="#7c5cfc"
-                    strokeOpacity="0.55"
+                    stroke="#8A0A9D"
+                    strokeOpacity="0.65"
                     strokeWidth="1"
                   />
-                  <circle cx="180" cy="180" r="2.5" fill="#7c5cfc" />
+                  <circle cx="180" cy="180" r="2.5" fill="#8A0A9D" />
 
                   {/* Satellite registration markers */}
                   <circle cx="260" cy="130" r="3" fill="#ffffff" fillOpacity="0.3" />
-                  <circle cx="100" cy="240" r="2.5" fill="#7c5cfc" fillOpacity="0.6" />
+                  <circle cx="100" cy="240" r="2.5" fill="#8A0A9D" fillOpacity="0.6" />
 
                   <defs>
                     <linearGradient
@@ -272,9 +266,9 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
                       y2="120"
                       gradientUnits="userSpaceOnUse"
                     >
-                      <stop stopColor="#7c5cfc" stopOpacity="0.8" />
-                      <stop offset="0.6" stopColor="#9d84ff" stopOpacity="0.5" />
-                      <stop offset="1" stopColor="#7c5cfc" stopOpacity="0.1" />
+                      <stop stopColor="#8A0A9D" stopOpacity="0.9" />
+                      <stop offset="0.6" stopColor="#c084fc" stopOpacity="0.5" />
+                      <stop offset="1" stopColor="#4C0560" stopOpacity="0.1" />
                     </linearGradient>
                     <linearGradient
                       id="finalCtaAccentGrad2"
@@ -285,7 +279,7 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
                       gradientUnits="userSpaceOnUse"
                     >
                       <stop stopColor="#ffffff" stopOpacity="0.2" />
-                      <stop offset="1" stopColor="#7c5cfc" stopOpacity="0.35" />
+                      <stop offset="1" stopColor="#8A0A9D" stopOpacity="0.4" />
                     </linearGradient>
                   </defs>
                 </svg>

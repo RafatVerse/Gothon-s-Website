@@ -103,7 +103,7 @@ export const AboutHeroVisual: React.FC = () => {
       {/* Ambient background studio glow */}
       <div
         aria-hidden="true"
-        className="absolute inset-4 bg-gradient-to-tr from-[#7c5cfc]/[0.14] via-[#4f46e5]/[0.08] to-[#38bdf8]/[0.06] blur-[80px] rounded-full pointer-events-none"
+        className="absolute inset-4 bg-gradient-to-tr from-[#8A0A9D]/[0.18] via-[#4C0560]/[0.12] to-[#38bdf8]/[0.06] blur-[80px] rounded-full pointer-events-none"
       />
 
       <svg
@@ -135,22 +135,22 @@ export const AboutHeroVisual: React.FC = () => {
 
           {/* Active Accent Gradient for Progress Monolith */}
           <linearGradient id="monolithActiveFace" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.3" />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.35" />
             <stop offset="45%" stopColor="#26213f" stopOpacity="0.9" />
             <stop offset="100%" stopColor="#11121d" stopOpacity="1" />
           </linearGradient>
 
           <linearGradient id="beaconGlowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="35%" stopColor="#c4b5fd" stopOpacity="0.9" />
-            <stop offset="70%" stopColor="#7c5cfc" stopOpacity="0.6" />
+            <stop offset="35%" stopColor="#e9d5ff" stopOpacity="0.9" />
+            <stop offset="70%" stopColor="#8A0A9D" stopOpacity="0.7" />
             <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
           </linearGradient>
 
           <radialGradient id="heroCenterRadial" cx="260" cy="250" r="180" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7c5cfc" stopOpacity="0.18" />
-            <stop offset="55%" stopColor="#4f46e5" stopOpacity="0.06" />
-            <stop offset="100%" stopColor="#7c5cfc" stopOpacity="0" />
+            <stop offset="0%" stopColor="#8A0A9D" stopOpacity="0.22" />
+            <stop offset="55%" stopColor="#4C0560" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#8A0A9D" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -167,7 +167,7 @@ export const AboutHeroVisual: React.FC = () => {
             y1="430"
             x2="420"
             y2="100"
-            stroke="rgba(124, 92, 252, 0.12)"
+            stroke="rgba(138, 10, 157, 0.18)"
             strokeWidth="1"
             strokeDasharray="4 6"
           />
@@ -219,7 +219,7 @@ export const AboutHeroVisual: React.FC = () => {
             strokeWidth="1"
           />
           {/* Tactical coordinate pin */}
-          <circle cx="180" cy="410" r="3" fill="#7c5cfc" opacity="0.7" />
+          <circle cx="180" cy="410" r="3" fill="#8A0A9D" opacity="0.75" />
         </g>
 
         {/* ============================================================ */}
@@ -244,7 +244,7 @@ export const AboutHeroVisual: React.FC = () => {
           <polygon
             points="250,300 330,335 250,370 170,335"
             fill="url(#monolithActiveFace)"
-            stroke="rgba(124, 92, 252, 0.45)"
+            stroke="rgba(138, 10, 157, 0.55)"
             strokeWidth="1.2"
           />
           {/* Precision Alignment Hatch */}
@@ -291,7 +291,7 @@ export const AboutHeroVisual: React.FC = () => {
           <polygon
             points="220,175 258,160 296,175 258,188"
             fill="#1c1d2a"
-            stroke="rgba(124, 92, 252, 0.6)"
+            stroke="rgba(138, 10, 157, 0.7)"
             strokeWidth="1"
           />
 
@@ -357,8 +357,8 @@ export const AboutHeroVisual: React.FC = () => {
           />
 
           {/* The High-Precision Zenith Spark */}
-          <circle cx="274" cy="80" r="4" fill="#ffffff" stroke="#7c5cfc" strokeWidth="1.5" />
-          <circle cx="274" cy="80" r="10" fill="none" stroke="rgba(124, 92, 252, 0.4)" strokeWidth="1" />
+          <circle cx="274" cy="80" r="4" fill="#ffffff" stroke="#8A0A9D" strokeWidth="1.5" />
+          <circle cx="274" cy="80" r="10" fill="none" stroke="rgba(138, 10, 157, 0.45)" strokeWidth="1" />
 
           {/* Growth Vector Trajectory Line (Deliberate Move Forward) */}
           <path

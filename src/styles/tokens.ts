@@ -17,11 +17,14 @@ export const TOKENS = {
     textSecondary: '#9496a4',
     textMuted: '#5d606f',
 
-    // Restrained premium purple accents
-    accentPurple: '#7c5cfc',
-    accentPurpleMuted: 'rgba(124, 92, 252, 0.16)',
-    accentPurpleGlow: 'rgba(124, 92, 252, 0.08)',
-    accentPurpleBorder: 'rgba(124, 92, 252, 0.3)',
+    // Luxury vibrant magenta (#8A0A9D) & deep royal purple (#4C0560) palette
+    primary: '#8A0A9D',
+    secondPrimary: '#4C0560',
+    accentPurple: '#8A0A9D',
+    accentPurpleDeep: '#4C0560',
+    accentPurpleMuted: 'rgba(138, 10, 157, 0.18)',
+    accentPurpleGlow: 'rgba(138, 10, 157, 0.12)',
+    accentPurpleBorder: 'rgba(138, 10, 157, 0.35)',
   },
   typography: {
     fontDisplay: 'Arial, "Helvetica Neue", Helvetica, sans-serif',
