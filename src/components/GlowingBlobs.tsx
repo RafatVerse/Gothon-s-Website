@@ -5,6 +5,13 @@ interface GlowingBlobsProps {
   className?: string;
 }
 
+/**
+ * 60FPS OPTIMIZED AMBIENT GLOW COMPONENT
+ *
+ * Provides understated, visible purple ambient glow (#8A0A9D / #4C0560)
+ * without expensive multi-pass Gaussian blur filters that cause frame drops.
+ * Uses hardware-accelerated radial gradient falloffs with translate3d isolation.
+ */
 export const GlowingBlobs: React.FC<GlowingBlobsProps> = ({
   variant = 'about',
   className = '',
@@ -14,232 +21,204 @@ export const GlowingBlobs: React.FC<GlowingBlobsProps> = ({
       className={`absolute inset-0 overflow-hidden pointer-events-none select-none z-0 ${className}`}
       aria-hidden="true"
     >
+      {/* ─────────────────────────────────────────────────────────────
+          HERO: Preserved exactly as requested ("hero ta jemon achhe temoni thakbe")
+          ───────────────────────────────────────────────────────────── */}
       {variant === 'hero' && (
         <>
-          {/* Top-Right Glowing Magenta-Purple Orb */}
           <div
             className="absolute -top-24 -right-24 w-[480px] sm:w-[620px] h-[480px] sm:h-[620px] rounded-full animate-blob-1"
             style={{
               background:
                 'radial-gradient(circle at 45% 45%, rgba(138, 10, 157, 0.22) 0%, rgba(76, 5, 96, 0.16) 42%, transparent 70%)',
               filter: 'blur(130px)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
-          {/* Bottom-Left Deep Royal Purple Ambient Reservoir */}
           <div
             className="absolute -bottom-36 -left-32 w-[520px] sm:w-[680px] h-[520px] sm:h-[680px] rounded-full animate-blob-2"
             style={{
               background:
                 'radial-gradient(circle at 55% 55%, rgba(76, 5, 96, 0.24) 0%, rgba(138, 10, 157, 0.12) 48%, transparent 72%)',
               filter: 'blur(140px)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
-          {/* Mid-Left Radiant Accent Sparkle */}
           <div
             className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[340px] h-[340px] rounded-full animate-blob-glow opacity-80"
             style={{
               background:
                 'radial-gradient(circle, rgba(138, 10, 157, 0.18) 0%, rgba(76, 5, 96, 0.08) 50%, transparent 70%)',
               filter: 'blur(100px)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
         </>
       )}
 
+      {/* ─────────────────────────────────────────────────────────────
+          ABOUT: Subtle, feather-soft atmospheric gradient without heavy blur
+          ───────────────────────────────────────────────────────────── */}
       {variant === 'about' && (
         <>
-          {/* Asymmetric Left Main Glow */}
           <div
-            className="absolute top-1/4 -left-28 w-[500px] sm:w-[640px] h-[500px] sm:h-[640px] rounded-full animate-blob-1"
+            className="absolute top-1/4 -left-20 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] rounded-full animate-blob-1"
             style={{
               background:
-                'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.20) 0%, rgba(76, 5, 96, 0.15) 45%, transparent 70%)',
-              filter: 'blur(135px)',
+                'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.14) 0%, rgba(138, 10, 157, 0.07) 35%, rgba(76, 5, 96, 0.03) 55%, transparent 72%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
-          {/* Right Bottom Complementary Glow */}
           <div
-            className="absolute -bottom-20 -right-24 w-[460px] sm:w-[580px] h-[460px] sm:h-[580px] rounded-full animate-blob-2"
+            className="absolute -bottom-16 -right-16 w-[380px] sm:w-[460px] h-[380px] sm:h-[460px] rounded-full animate-blob-2"
             style={{
               background:
-                'radial-gradient(circle at 45% 45%, rgba(76, 5, 96, 0.22) 0%, rgba(138, 10, 157, 0.14) 40%, transparent 68%)',
-              filter: 'blur(130px)',
-            }}
-          />
-          {/* Center Floating Atmosphere */}
-          <div
-            className="absolute top-2/3 left-1/2 -translate-x-1/2 w-[380px] h-[280px] rounded-full animate-blob-glow opacity-70"
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(138, 10, 157, 0.14) 0%, rgba(76, 5, 96, 0.06) 55%, transparent 75%)',
-              filter: 'blur(110px)',
+                'radial-gradient(circle at 50% 50%, rgba(76, 5, 96, 0.15) 0%, rgba(138, 10, 157, 0.08) 40%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
         </>
       )}
 
+      {/* ─────────────────────────────────────────────────────────────
+          SERVICES: Optimized lightweight glow for 60fps horizontal carousel
+          ───────────────────────────────────────────────────────────── */}
       {variant === 'services' && (
         <>
-          {/* Top Center-Right Wide Aurora Field */}
           <div
-            className="absolute -top-16 right-1/4 w-[560px] sm:w-[720px] h-[440px] sm:h-[540px] rounded-full animate-blob-1"
+            className="absolute -top-10 right-1/4 w-[450px] sm:w-[540px] h-[340px] sm:h-[400px] rounded-full animate-blob-1"
             style={{
               background:
-                'radial-gradient(ellipse at 50% 40%, rgba(138, 10, 157, 0.22) 0%, rgba(76, 5, 96, 0.16) 46%, transparent 72%)',
-              filter: 'blur(140px)',
+                'radial-gradient(ellipse at 50% 40%, rgba(138, 10, 157, 0.13) 0%, rgba(76, 5, 96, 0.06) 45%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
-          {/* Bottom Left Fluid Glow */}
           <div
-            className="absolute -bottom-28 -left-20 w-[520px] sm:w-[660px] h-[520px] sm:h-[660px] rounded-full animate-blob-2"
+            className="absolute -bottom-16 -left-16 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] rounded-full animate-blob-2"
             style={{
               background:
-                'radial-gradient(circle at 60% 60%, rgba(76, 5, 96, 0.25) 0%, rgba(138, 10, 157, 0.13) 48%, transparent 70%)',
-              filter: 'blur(145px)',
+                'radial-gradient(circle at 50% 50%, rgba(76, 5, 96, 0.15) 0%, rgba(138, 10, 157, 0.06) 45%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
-          {/* Service Stage Horizontal Backdrop Luminescence */}
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] max-w-full h-[320px] rounded-full animate-blob-glow opacity-85"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] max-w-full h-[240px] rounded-full opacity-60 pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(138, 10, 157, 0.16) 0%, rgba(76, 5, 96, 0.10) 50%, transparent 75%)',
-              filter: 'blur(120px)',
+                'radial-gradient(ellipse at center, rgba(138, 10, 157, 0.11) 0%, rgba(76, 5, 96, 0.04) 50%, transparent 72%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
         </>
       )}
 
+      {/* ─────────────────────────────────────────────────────────────
+          PROCESS: Soft progression path ambient backlight
+          ───────────────────────────────────────────────────────────── */}
       {variant === 'process' && (
         <>
-          {/* Stepped Process Focal Glow Behind Steps */}
           <div
-            className="absolute top-1/3 left-1/5 w-[520px] sm:w-[680px] h-[480px] sm:h-[620px] rounded-full animate-blob-2"
+            className="absolute top-1/3 left-1/6 w-[420px] sm:w-[500px] h-[400px] sm:h-[480px] rounded-full animate-blob-2"
             style={{
               background:
-                'radial-gradient(circle at 45% 45%, rgba(138, 10, 157, 0.20) 0%, rgba(76, 5, 96, 0.16) 42%, transparent 70%)',
-              filter: 'blur(140px)',
+                'radial-gradient(circle at 45% 45%, rgba(138, 10, 157, 0.13) 0%, rgba(76, 5, 96, 0.06) 45%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
           <div
-            className="absolute bottom-10 right-1/10 w-[480px] sm:w-[620px] h-[480px] sm:h-[620px] rounded-full animate-blob-1"
+            className="absolute bottom-8 right-1/10 w-[380px] sm:w-[460px] h-[380px] sm:h-[460px] rounded-full animate-blob-1"
             style={{
               background:
-                'radial-gradient(circle at 55% 55%, rgba(76, 5, 96, 0.22) 0%, rgba(138, 10, 157, 0.12) 48%, transparent 72%)',
-              filter: 'blur(135px)',
+                'radial-gradient(circle at 55% 55%, rgba(76, 5, 96, 0.15) 0%, rgba(138, 10, 157, 0.06) 45%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
         </>
       )}
 
+      {/* ─────────────────────────────────────────────────────────────
+          WHY GOTHON: Restrained asymmetric purple glow
+          ───────────────────────────────────────────────────────────── */}
       {variant === 'why' && (
         <>
-          {/* Asymmetric Typography Backdrop Glow */}
           <div
-            className="absolute top-1/4 -right-24 w-[540px] sm:w-[700px] h-[540px] sm:h-[700px] rounded-full animate-blob-1"
+            className="absolute top-1/4 -right-16 w-[420px] sm:w-[500px] h-[420px] sm:h-[500px] rounded-full animate-blob-1"
             style={{
               background:
-                'radial-gradient(circle at 45% 45%, rgba(138, 10, 157, 0.22) 0%, rgba(76, 5, 96, 0.16) 44%, transparent 70%)',
-              filter: 'blur(140px)',
+                'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.14) 0%, rgba(76, 5, 96, 0.06) 45%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
           <div
-            className="absolute -bottom-24 -left-20 w-[480px] sm:w-[620px] h-[480px] sm:h-[620px] rounded-full animate-blob-2"
+            className="absolute -bottom-16 -left-16 w-[380px] sm:w-[460px] h-[380px] sm:h-[460px] rounded-full animate-blob-2"
             style={{
               background:
-                'radial-gradient(circle at 55% 55%, rgba(76, 5, 96, 0.24) 0%, rgba(138, 10, 157, 0.12) 50%, transparent 72%)',
-              filter: 'blur(135px)',
-            }}
-          />
-          <div
-            className="absolute top-2/3 right-1/3 w-[360px] h-[360px] rounded-full animate-blob-glow opacity-75"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(138, 10, 157, 0.15) 0%, rgba(76, 5, 96, 0.08) 52%, transparent 70%)',
-              filter: 'blur(110px)',
+                'radial-gradient(circle at 50% 50%, rgba(76, 5, 96, 0.15) 0%, rgba(138, 10, 157, 0.06) 45%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
         </>
       )}
 
+      {/* ─────────────────────────────────────────────────────────────
+          TEAM: Soft upper atmosphere
+          ───────────────────────────────────────────────────────────── */}
       {variant === 'team' && (
         <>
-          {/* Center-Top Ambient Aura */}
           <div
-            className="absolute top-10 left-1/3 w-[520px] sm:w-[660px] h-[460px] sm:h-[580px] rounded-full animate-blob-2"
+            className="absolute top-10 left-1/3 w-[420px] sm:w-[500px] h-[380px] sm:h-[450px] rounded-full animate-blob-2"
             style={{
               background:
-                'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.18) 0%, rgba(76, 5, 96, 0.14) 45%, transparent 70%)',
-              filter: 'blur(135px)',
+                'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.13) 0%, rgba(76, 5, 96, 0.06) 45%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
-          {/* Bottom Right Soft Presence */}
           <div
-            className="absolute -bottom-20 -right-16 w-[480px] sm:w-[600px] h-[480px] sm:h-[600px] rounded-full animate-blob-1"
+            className="absolute -bottom-14 -right-12 w-[380px] sm:w-[450px] h-[380px] sm:h-[450px] rounded-full animate-blob-1"
             style={{
               background:
-                'radial-gradient(circle at 50% 50%, rgba(76, 5, 96, 0.22) 0%, rgba(138, 10, 157, 0.13) 48%, transparent 70%)',
-              filter: 'blur(130px)',
+                'radial-gradient(circle at 50% 50%, rgba(76, 5, 96, 0.14) 0%, rgba(138, 10, 157, 0.06) 45%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
         </>
       )}
 
+      {/* ─────────────────────────────────────────────────────────────
+          FINAL CTA: Luminous but lightweight closing atmosphere
+          ───────────────────────────────────────────────────────────── */}
       {variant === 'cta' && (
         <>
-          {/* Intense Center Radiance for Final Climax */}
           <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] sm:w-[860px] h-[480px] sm:h-[620px] rounded-full animate-blob-glow"
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[680px] h-[380px] sm:h-[480px] rounded-full animate-blob-glow"
             style={{
               background:
-                'radial-gradient(ellipse at 50% 50%, rgba(138, 10, 157, 0.25) 0%, rgba(76, 5, 96, 0.18) 46%, transparent 74%)',
-              filter: 'blur(145px)',
-            }}
-          />
-          <div
-            className="absolute -top-16 -left-20 w-[420px] h-[420px] rounded-full animate-blob-1"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(138, 10, 157, 0.16) 0%, transparent 68%)',
-              filter: 'blur(110px)',
-            }}
-          />
-          <div
-            className="absolute -bottom-16 -right-20 w-[460px] h-[460px] rounded-full animate-blob-2"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(76, 5, 96, 0.22) 0%, transparent 68%)',
-              filter: 'blur(120px)',
+                'radial-gradient(ellipse at 50% 50%, rgba(138, 10, 157, 0.17) 0%, rgba(76, 5, 96, 0.09) 45%, transparent 72%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
         </>
       )}
 
+      {/* ─────────────────────────────────────────────────────────────
+          PAGE / STANDALONE: Fast, zero-lag page depth
+          ───────────────────────────────────────────────────────────── */}
       {variant === 'page' && (
         <>
-          {/* Dedicated Page Atmosphere */}
           <div
-            className="absolute top-20 -left-24 w-[540px] sm:w-[700px] h-[540px] sm:h-[700px] rounded-full animate-blob-1"
+            className="absolute top-20 -left-16 w-[440px] sm:w-[520px] h-[440px] sm:h-[520px] rounded-full animate-blob-1"
             style={{
               background:
-                'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.22) 0%, rgba(76, 5, 96, 0.16) 45%, transparent 72%)',
-              filter: 'blur(140px)',
+                'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.14) 0%, rgba(76, 5, 96, 0.06) 45%, transparent 72%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
           <div
-            className="absolute top-1/2 -right-24 w-[500px] sm:w-[650px] h-[500px] sm:h-[650px] rounded-full animate-blob-2"
+            className="absolute top-1/2 -right-16 w-[400px] sm:w-[480px] h-[400px] sm:h-[480px] rounded-full animate-blob-2"
             style={{
               background:
-                'radial-gradient(circle at 50% 50%, rgba(76, 5, 96, 0.24) 0%, rgba(138, 10, 157, 0.14) 48%, transparent 70%)',
-              filter: 'blur(140px)',
-            }}
-          />
-          <div
-            className="absolute bottom-24 left-1/3 w-[450px] h-[450px] rounded-full animate-blob-glow opacity-80"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(138, 10, 157, 0.16) 0%, rgba(76, 5, 96, 0.08) 50%, transparent 70%)',
-              filter: 'blur(115px)',
+                'radial-gradient(circle at 50% 50%, rgba(76, 5, 96, 0.15) 0%, rgba(138, 10, 157, 0.06) 45%, transparent 70%)',
+              transform: 'translate3d(0,0,0)',
             }}
           />
         </>

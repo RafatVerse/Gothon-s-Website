@@ -77,7 +77,11 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
       {isStartUp ? (
         <>
           <div
-            className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#8A0A9D]/20 rounded-full blur-3xl pointer-events-none"
+            className="absolute -top-20 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle at center, rgba(138, 10, 157, 0.28) 0%, rgba(76, 5, 96, 0.12) 45%, transparent 70%)',
+              transform: 'translate3d(0, 0, 0)',
+            }}
             aria-hidden="true"
           />
           <div

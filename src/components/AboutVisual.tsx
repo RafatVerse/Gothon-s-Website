@@ -201,7 +201,12 @@ export const AboutVisual: React.FC = () => {
       {/* Restrained atmospheric ambient tone behind the upward progression vector */}
       <div
         aria-hidden="true"
-        className="absolute inset-8 bg-gradient-to-tr from-[#8A0A9D]/[0.18] via-[#4C0560]/[0.1] to-[#38bdf8]/[0.05] blur-[70px] rounded-full pointer-events-none"
+        className="absolute inset-8 rounded-full pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.16) 0%, rgba(76, 5, 96, 0.08) 45%, rgba(56, 189, 248, 0.03) 60%, transparent 72%)',
+          transform: 'translate3d(0,0,0)',
+        }}
       />
 
       {/* Custom Brand Artwork: CHESS → MOVE → PROGRESS → GROWTH */}

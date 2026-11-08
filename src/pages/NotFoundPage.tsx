@@ -47,7 +47,11 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
         {/* Subtle atmospheric ambient glow */}
         <div
           aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] bg-[#8A0A9D]/[0.08] blur-[160px] rounded-full pointer-events-none"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle at center, rgba(138, 10, 157, 0.16) 0%, rgba(76, 5, 96, 0.06) 45%, transparent 70%)',
+            transform: 'translate3d(0, 0, 0)',
+          }}
         />
 
         <div className="relative z-10 flex flex-col items-center">

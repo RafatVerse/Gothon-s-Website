@@ -56,6 +56,8 @@ export const ProcessSection: React.FC = () => {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const connectorRefs = useRef<(HTMLDivElement | null)[]>([]);
 
+  const lineMetricsRef = useRef<{ startY: number; totalLineDistance: number }>({ startY: 0, totalLineDistance: 0 });
+
   const [isReducedMotion, setIsReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -69,33 +71,36 @@ export const ProcessSection: React.FC = () => {
     const totalSteps = PROCESS_STEPS.length;
     const maxIndex = totalSteps - 1; // 5
 
+    // Pre-measure line coordinates once to avoid layout thrashing during scroll
+    const measureLineMetrics = () => {
+      const firstCircle = circleRefs.current[0];
+      const lastCircle = circleRefs.current[maxIndex];
+      const firstRow = stepRefs.current[0];
+      const lastRow = stepRefs.current[maxIndex];
+
+      if (firstCircle && lastCircle && firstRow && lastRow) {
+        const startY = firstRow.offsetTop + firstCircle.offsetTop + firstCircle.offsetHeight / 2;
+        const endY = lastRow.offsetTop + lastCircle.offsetTop + lastCircle.offsetHeight / 2;
+        const totalLineDistance = Math.max(1, endY - startY);
+        lineMetricsRef.current = { startY, totalLineDistance };
+
+        if (trackLineRef.current) {
+          trackLineRef.current.style.top = `${startY}px`;
+          trackLineRef.current.style.height = `${totalLineDistance}px`;
+        }
+      }
+    };
+
     // Update function applied on scroll progress (0.0 to 1.0)
     const applyProcessProgress = (progress: number) => {
       const stepFloat = Math.max(0, Math.min(progress * maxIndex, maxIndex));
 
-      // 1. Calculate and update vertical progression line
-      const firstCircle = circleRefs.current[0];
-      const lastCircle = circleRefs.current[maxIndex];
-
-      if (firstCircle && lastCircle && trackLineRef.current && progressLineRef.current && stageListRef.current) {
-        // Measure offset within stageListRef coordinate space
-        const firstRow = stepRefs.current[0];
-        const lastRow = stepRefs.current[maxIndex];
-
-        if (firstRow && lastRow) {
-          const startY = firstRow.offsetTop + firstCircle.offsetTop + firstCircle.offsetHeight / 2;
-          const endY = lastRow.offsetTop + lastCircle.offsetTop + lastCircle.offsetHeight / 2;
-          const totalLineDistance = endY - startY;
-
-          // Position background track line
-          trackLineRef.current.style.top = `${startY}px`;
-          trackLineRef.current.style.height = `${totalLineDistance}px`;
-
-          // Extend animated progress line proportionally
-          const activeLineHeight = (stepFloat / maxIndex) * totalLineDistance;
-          progressLineRef.current.style.top = `${startY}px`;
-          progressLineRef.current.style.height = `${activeLineHeight}px`;
-        }
+      // 1. Update vertical progression line from pre-cached geometry
+      const { startY, totalLineDistance } = lineMetricsRef.current;
+      if (progressLineRef.current && totalLineDistance > 0) {
+        const activeLineHeight = (stepFloat / maxIndex) * totalLineDistance;
+        progressLineRef.current.style.top = `${startY}px`;
+        progressLineRef.current.style.height = `${activeLineHeight.toFixed(1)}px`;
       }
 
       // 2. Stable viewport framing: keep stageList firmly anchored so steps never shift into the header
@@ -195,11 +200,11 @@ export const ProcessSection: React.FC = () => {
         }
 
         cardEl.style.opacity = opacity.toFixed(3);
-        cardEl.style.transform = `translateX(${translateX.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        cardEl.style.transform = `translate3d(${translateX.toFixed(1)}px, 0, 0) scale3d(${scale.toFixed(3)}, ${scale.toFixed(3)}, 1)`;
 
         // CRITICAL FIX: The circle disc is ALWAYS solid 100% opaque (#08080a) so the vertical line behind it NEVER bleeds through the numbers!
         const circleScale = isCurrent ? 1 : 0.93;
-        circleEl.style.transform = `scale(${circleScale})`;
+        circleEl.style.transform = `scale3d(${circleScale}, ${circleScale}, 1)`;
 
         if (connectorEl) {
           connectorEl.style.opacity = isFuture ? '0' : isCurrent ? '0.7' : '0.25';
@@ -220,7 +225,8 @@ export const ProcessSection: React.FC = () => {
     };
 
     const ctx = gsap.context(() => {
-      // Set initial layout at progress 0
+      // Pre-measure geometry and set initial layout at progress 0
+      measureLineMetrics();
       applyProcessProgress(0);
 
       // Setup ScrollTrigger for sticky pinning & normalized progress mapping
@@ -242,12 +248,21 @@ export const ProcessSection: React.FC = () => {
           applyProcessProgress(self.progress);
         },
         onRefresh: (self) => {
+          measureLineMetrics();
           applyProcessProgress(self.progress);
         },
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    const handleResize = () => {
+      measureLineMetrics();
+    };
+    window.addEventListener('resize', handleResize, { passive: true });
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -279,7 +294,7 @@ export const ProcessSection: React.FC = () => {
           {/* Sequential Step List */}
           <div
             ref={stageListRef}
-            className="relative w-full flex flex-col space-y-2 sm:space-y-3 md:space-y-4 will-change-transform transition-transform duration-200 ease-out"
+            className="relative w-full flex flex-col space-y-2 sm:space-y-3 md:space-y-4 will-change-transform"
           >
             {/* Vertical Progression Structural Line (Background Rail) */}
             <div
@@ -291,7 +306,7 @@ export const ProcessSection: React.FC = () => {
             {/* Active Progress Fill Line */}
             <div
               ref={progressLineRef}
-              className="absolute left-[16px] sm:left-[18px] md:left-[20px] w-[1.5px] bg-[#8A0A9D] pointer-events-none -translate-x-1/2 z-0 shadow-[0_0_8px_rgba(138,10,157,0.45)] transition-[height] duration-75"
+              className="absolute left-[16px] sm:left-[18px] md:left-[20px] w-[1.5px] bg-[#8A0A9D] pointer-events-none -translate-x-1/2 z-0 shadow-[0_0_8px_rgba(138,10,157,0.45)]"
               aria-hidden="true"
             />
             {PROCESS_STEPS.map((step, index) => {

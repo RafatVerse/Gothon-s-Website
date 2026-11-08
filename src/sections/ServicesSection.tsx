@@ -64,15 +64,31 @@ export const ServicesSection: React.FC = () => {
   const bgDepthRef = useRef<HTMLDivElement>(null);
   const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const visualRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const accentLineRefs = useRef<(HTMLElement | null)[]>([]);
   
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const currentActiveRef = useRef<number>(0);
+  const metricsRef = useRef<{
+    slideWidth: number;
+    gap: number;
+    pitch: number;
+    initialOffset: number;
+    totalDistance: number;
+    isMobile: boolean;
+  }>({
+    slideWidth: 340,
+    gap: 32,
+    pitch: 372,
+    initialOffset: 0,
+    totalDistance: 2600,
+    isMobile: false,
+  });
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Calculate dynamic responsive layout metrics
-    const getMetrics = () => {
+    const calculateMetrics = () => {
       const w = window.innerWidth;
       const isMobile = w < 768;
       const isTablet = w >= 768 && w < 1024;
@@ -90,14 +106,14 @@ export const ServicesSection: React.FC = () => {
 
       const pitch = slideWidth + gap;
       // Start with slide 0 centered at viewport center:
-      // initialOffset + slideWidth/2 = w/2 => initialOffset = (w - slideWidth) / 2
       const initialOffset = (w - slideWidth) / 2;
       const totalDistance = (SERVICES.length - 1) * pitch;
 
-      return { slideWidth, gap, pitch, initialOffset, totalDistance, isMobile };
+      metricsRef.current = { slideWidth, gap, pitch, initialOffset, totalDistance, isMobile };
+      return metricsRef.current;
     };
 
-    // Fast, GPU-accelerated per-frame state update without React re-renders
+    // Fast, GPU-accelerated per-frame state update with cached refs and zero layout queries
     const updateSlideStates = (progress: number) => {
       const currentIdx = progress * (SERVICES.length - 1);
 
@@ -108,47 +124,50 @@ export const ServicesSection: React.FC = () => {
         // Continuous non-linear opacity falloff
         let opacity: number;
         if (dist <= 1) {
-          opacity = 1.0 - dist * 0.58; // 1.0 down to 0.42
+          opacity = 1.0 - dist * 0.58;
         } else {
-          opacity = Math.max(0.14, 0.42 - (dist - 1) * 0.22); // 0.42 down to 0.20 -> 0.14
+          opacity = Math.max(0.14, 0.42 - (dist - 1) * 0.22);
         }
 
         // Continuous subtle scale reduction for surrounding items
-        const scale = Math.max(0.84, 1.03 - Math.min(dist, 2) * 0.1);
+        const scale = Math.max(0.85, 1.02 - Math.min(dist, 2) * 0.09);
 
         // Intensity value for typography & purple accent
         const intensity = Math.max(0, 1 - Math.min(dist, 1.1) / 1.1);
 
         slideEl.style.opacity = opacity.toFixed(3);
-        slideEl.style.transform = `scale(${scale.toFixed(3)})`;
+        slideEl.style.transform = `scale3d(${scale.toFixed(3)}, ${scale.toFixed(3)}, 1)`;
 
-        // Layer 2: Subtle internal parallax for the abstract visual
+        // Layer 2: Subtle internal parallax for the abstract visual with hardware composite
         const visualEl = visualRefs.current[i];
         if (visualEl) {
-          const parallaxShift = (currentIdx - i) * 32;
-          visualEl.style.transform = `translateX(${parallaxShift.toFixed(1)}px)`;
+          const parallaxShift = (currentIdx - i) * 28;
+          visualEl.style.transform = `translate3d(${parallaxShift.toFixed(1)}px, 0, 0)`;
         }
 
         // Update active class for text contrast & accent
         const isActive = dist < 0.45;
         if (isActive) {
-          slideEl.classList.add('is-focused-service');
+          if (!slideEl.classList.contains('is-focused-service')) {
+            slideEl.classList.add('is-focused-service');
+          }
         } else {
-          slideEl.classList.remove('is-focused-service');
+          if (slideEl.classList.contains('is-focused-service')) {
+            slideEl.classList.remove('is-focused-service');
+          }
         }
 
-        // Restrained purple accent line underneath
-        const accentLine = slideEl.querySelector('.service-accent-line') as HTMLElement | null;
+        // Restrained purple accent line underneath using pre-cached direct ref
+        const accentLine = accentLineRefs.current[i];
         if (accentLine) {
           accentLine.style.opacity = (intensity * 0.9).toFixed(2);
-          accentLine.style.transform = `scaleX(${(0.4 + intensity * 0.6).toFixed(2)})`;
+          accentLine.style.transform = `scale3d(${(0.4 + intensity * 0.6).toFixed(2)}, 1, 1)`;
         }
       });
     };
 
     if (prefersReducedMotion) {
-      // Accessible reduced motion layout: no pinning or aggressive scrub
-      const initialMetrics = getMetrics();
+      calculateMetrics();
       if (trackRef.current) {
         trackRef.current.style.transform = 'none';
       }
@@ -162,48 +181,48 @@ export const ServicesSection: React.FC = () => {
     }
 
     const ctx = gsap.context(() => {
-      const initialMetrics = getMetrics();
+      const initialMetrics = calculateMetrics();
 
       // Set initial position of slide 0 at viewport center
       if (trackRef.current) {
-        gsap.set(trackRef.current, { x: initialMetrics.initialOffset });
+        trackRef.current.style.transform = `translate3d(${initialMetrics.initialOffset}px, 0, 0)`;
       }
       updateSlideStates(0);
 
       // Pin the section and drive horizontal movement via vertical scroll
-      const tl = gsap.timeline({
+      gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
           pin: true,
           start: 'top top',
-          end: () => `+=${Math.max(window.innerHeight * 3.2, 2500)}`,
-          scrub: 0.75,
+          end: () => `+=${Math.max(window.innerHeight * 2.8, 2200)}`,
+          scrub: 0.6,
           anticipatePin: 1,
           snap: {
             snapTo: 1 / (SERVICES.length - 1),
-            duration: { min: 0.2, max: 0.45 },
-            delay: 0.08,
+            duration: { min: 0.18, max: 0.38 },
+            delay: 0.05,
             ease: 'power1.out',
           },
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            const m = getMetrics();
+            const m = metricsRef.current;
             const currentX = m.initialOffset - self.progress * m.totalDistance;
 
-            // Main Track movement (Layer 1)
+            // Main Track movement (Layer 1) with GPU translate3d
             if (trackRef.current) {
-              gsap.set(trackRef.current, { x: currentX });
+              trackRef.current.style.transform = `translate3d(${currentX.toFixed(1)}px, 0, 0)`;
             }
 
             // Layer 3: Ultra-subtle background horizon movement
             if (bgDepthRef.current) {
-              gsap.set(bgDepthRef.current, { x: -self.progress * m.totalDistance * 0.22 });
+              bgDepthRef.current.style.transform = `translate3d(${(-self.progress * m.totalDistance * 0.16).toFixed(1)}px, 0, 0)`;
             }
 
             // Continuous slide focus states
             updateSlideStates(self.progress);
 
-            // Sync discrete active index for state-driven attributes
+            // Sync discrete active index
             const rounded = Math.round(self.progress * (SERVICES.length - 1));
             if (rounded !== currentActiveRef.current) {
               currentActiveRef.current = rounded;
@@ -214,11 +233,12 @@ export const ServicesSection: React.FC = () => {
       });
     }, sectionRef);
 
-    // Refresh ScrollTrigger on window resize to ensure precision coordinate alignment
+    // Refresh ScrollTrigger on window resize
     const handleResize = () => {
+      calculateMetrics();
       ScrollTrigger.refresh();
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
       window.removeEventListener('resize', handleResize);
@@ -298,7 +318,7 @@ export const ServicesSection: React.FC = () => {
               <article
                 key={service.id}
                 ref={(el) => (slideRefs.current[index] = el)}
-                className={`flex-shrink-0 flex flex-col items-center justify-center text-center transition-opacity duration-300 will-change-transform ${
+                className={`flex-shrink-0 flex flex-col items-center justify-center text-center will-change-transform ${
                   isInitiallyActive ? 'is-focused-service' : ''
                 }`}
                 style={{
@@ -320,14 +340,15 @@ export const ServicesSection: React.FC = () => {
 
                 {/* Service Typography (Spatial composition, no cards, no borders) */}
                 <div className="relative z-10 px-4">
-                  <h3 className="service-title text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.04] text-[#71717a] transition-colors duration-500">
+                  <h3 className="service-title text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.04] text-[#71717a] transition-colors duration-300">
                     <span className="block">{service.line1}</span>
                     {service.line2 && <span className="block mt-0.5">{service.line2}</span>}
                   </h3>
 
                   {/* Restrained purple accent line beneath the typography */}
                   <div
-                    className="service-accent-line w-14 sm:w-20 lg:w-24 h-[1.5px] mx-auto mt-2.5 sm:mt-4 bg-gradient-to-r from-transparent via-[#8A0A9D] to-transparent transition-all duration-500 ease-out origin-center"
+                    ref={(el) => (accentLineRefs.current[index] = el)}
+                    className="service-accent-line w-14 sm:w-20 lg:w-24 h-[1.5px] mx-auto mt-2.5 sm:mt-4 bg-gradient-to-r from-transparent via-[#8A0A9D] to-transparent origin-center will-change-transform"
                     style={{ opacity: isInitiallyActive ? 0.9 : 0.15 }}
                   />
                 </div>

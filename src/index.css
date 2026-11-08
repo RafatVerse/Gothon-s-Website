@@ -69,46 +69,49 @@
   color: #ffffff;
 }
 
-/* Glowing background blob animations & utilities */
+/* Glowing background blob animations & utilities — 60fps GPU Composited */
 @keyframes blob-float-1 {
   0%, 100% {
-    transform: translate(0px, 0px) scale(1);
+    transform: translate3d(0px, 0px, 0) scale(1);
   }
   50% {
-    transform: translate(32px, -28px) scale(1.08);
+    transform: translate3d(24px, -20px, 0) scale(1.04);
   }
 }
 
 @keyframes blob-float-2 {
   0%, 100% {
-    transform: translate(0px, 0px) scale(1);
+    transform: translate3d(0px, 0px, 0) scale(1);
   }
   50% {
-    transform: translate(-28px, 34px) scale(0.94);
+    transform: translate3d(-20px, 24px, 0) scale(0.96);
   }
 }
 
 @keyframes blob-pulse-glow {
   0%, 100% {
-    opacity: 0.65;
-    filter: blur(120px);
+    opacity: 0.6;
+    transform: scale3d(1, 1, 1);
   }
   50% {
-    opacity: 0.95;
-    filter: blur(140px);
+    opacity: 0.85;
+    transform: scale3d(1.05, 1.05, 1);
   }
 }
 
 .animate-blob-1 {
   animation: blob-float-1 22s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .animate-blob-2 {
   animation: blob-float-2 26s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .animate-blob-glow {
   animation: blob-pulse-glow 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {

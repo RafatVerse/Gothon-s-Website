@@ -135,7 +135,7 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
             <h2
               ref={headingRef}
               id="engagements-heading"
-              className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-[#f5f5f7]"
+              className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.12] text-[#f5f5f7]"
             >
               Engagements built around your stage.
             </h2>

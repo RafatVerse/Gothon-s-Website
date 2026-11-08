@@ -5,7 +5,11 @@ export const EngagementHero: React.FC = () => {
     <section className="relative w-full pt-28 pb-10 sm:pt-36 sm:pb-16 md:pt-40 md:pb-20 px-4 sm:px-8 lg:px-12 overflow-hidden">
       {/* Ambient background illumination */}
       <div
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[250px] sm:h-[350px] bg-gradient-to-b from-[#8A0A9D]/[0.18] via-[#4C0560]/[0.08] to-transparent blur-[100px] sm:blur-[120px] pointer-events-none"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[600px] h-[250px] sm:h-[350px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(138, 10, 157, 0.22) 0%, rgba(76, 5, 96, 0.1) 45%, transparent 70%)',
+          transform: 'translate3d(0, 0, 0)',
+        }}
         aria-hidden="true"
       />
 
@@ -55,7 +59,13 @@ export const EngagementHero: React.FC = () => {
         <div className="lg:col-span-5 flex items-center justify-center relative select-none pointer-events-none mt-4 lg:mt-0">
           <div className="relative w-full max-w-[220px] sm:max-w-[280px] lg:max-w-[340px] aspect-square flex items-center justify-center">
             {/* Ambient Violet Ring */}
-            <div className="absolute inset-4 rounded-3xl bg-gradient-to-br from-[#8A0A9D]/18 via-[#38bdf8]/5 to-transparent blur-2xl" />
+            <div
+              className="absolute inset-4 rounded-3xl pointer-events-none"
+              style={{
+                background: 'radial-gradient(circle at center, rgba(138, 10, 157, 0.22) 0%, rgba(56, 189, 248, 0.05) 50%, transparent 72%)',
+                transform: 'translate3d(0, 0, 0)',
+              }}
+            />
 
             <svg
               viewBox="0 0 320 320"

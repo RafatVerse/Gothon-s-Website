@@ -128,7 +128,11 @@ export const AboutNameMeaningVisual: React.FC = () => {
       {/* Background Soft Radiant Aura */}
       <div
         aria-hidden="true"
-        className="absolute inset-6 bg-gradient-to-tr from-[#8A0A9D]/[0.18] via-[#4C0560]/[0.1] to-[#38bdf8]/[0.06] blur-[75px] rounded-full pointer-events-none"
+        className="absolute inset-4 rounded-full pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle at center, rgba(138, 10, 157, 0.22) 0%, rgba(76, 5, 96, 0.12) 40%, rgba(56, 189, 248, 0.04) 65%, transparent 75%)',
+          transform: 'translate3d(0, 0, 0)',
+        }}
       />
 
       <svg

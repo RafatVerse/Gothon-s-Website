@@ -184,8 +184,8 @@ export const Footer: React.FC<FooterProps> = ({
         className="absolute -top-10 left-1/3 -translate-x-1/2 w-[600px] h-[160px] rounded-full pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse at center, rgba(138, 10, 157, 0.16) 0%, rgba(76, 5, 96, 0.08) 50%, transparent 72%)',
-          filter: 'blur(110px)',
+            'radial-gradient(ellipse at center, rgba(138, 10, 157, 0.16) 0%, rgba(76, 5, 96, 0.08) 45%, transparent 70%)',
+          transform: 'translate3d(0, 0, 0)',
         }}
       />
 

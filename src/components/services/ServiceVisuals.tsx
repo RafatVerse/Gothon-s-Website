@@ -18,22 +18,22 @@ interface ServiceVisualProps {
  * - Restrained atmospheric ambient core glow
  * - Strictly zero literal icons (no pencils, play buttons, planets, graphs, funnels, bows, code tags, or cubes)
  */
-export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, intensity }) => {
-  const glowOpacity = (0.2 + intensity * 0.65).toFixed(2);
+const ServiceVisualComponent: React.FC<ServiceVisualProps> = ({ index, isActive, intensity }) => {
   const strokeHighlight = isActive ? 'rgba(255, 255, 255, 0.32)' : 'rgba(255, 255, 255, 0.08)';
 
   return (
     <div
-      className="relative w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 lg:w-60 lg:h-60 xl:w-68 xl:h-68 aspect-square mx-auto flex items-center justify-center pointer-events-none select-none transition-transform duration-700 ease-out"
+      className="relative w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 lg:w-60 lg:h-60 xl:w-68 xl:h-68 aspect-square mx-auto flex items-center justify-center pointer-events-none select-none"
       aria-hidden="true"
     >
-      {/* Restrained atmospheric purple ambient illumination */}
+      {/* Restrained atmospheric purple ambient illumination — 60fps GPU Composited without heavy filter blur */}
       <div
-        className="service-visual-glow absolute inset-4 rounded-full blur-[60px] sm:blur-[75px] transition-all duration-700 ease-out pointer-events-none"
+        className="service-visual-glow absolute inset-1 sm:inset-2 rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(138, 10, 157, 0.32) 0%, rgba(76, 5, 96, 0.12) 55%, transparent 75%)',
-          opacity: glowOpacity,
-          transform: isActive ? 'scale(1.05)' : 'scale(0.92)',
+          background: 'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.24) 0%, rgba(138, 10, 157, 0.10) 40%, rgba(76, 5, 96, 0.03) 60%, transparent 75%)',
+          opacity: 0.25 + intensity * 0.7,
+          transform: isActive ? 'scale3d(1.05, 1.05, 1)' : 'scale3d(0.94, 0.94, 1)',
+          transition: 'transform 0.35s ease-out, opacity 0.35s ease-out',
         }}
       />
 
@@ -41,7 +41,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
         viewBox="0 0 400 400"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="relative z-10 w-full h-full overflow-visible will-change-transform transition-all duration-700 ease-out"
+        className="relative z-10 w-full h-full overflow-visible will-change-transform"
       >
         <defs>
           {/* Shared Material 1: Architectural Monolith Dark Facet */}
@@ -102,7 +102,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
         {index === 0 && (
           /* 1. GRAPHIC DESIGN: Layered Dimensional Planes & Compositional Tension */
-          <g className="transition-transform duration-700 ease-out" transform={isActive ? 'scale(1.02) translate(-4, -4)' : 'scale(1)'}>
+          <g className="transition-transform duration-300 ease-out" transform={isActive ? 'scale(1.02) translate(-4, -4)' : 'scale(1)'}>
             {/* Rear obsidian plane */}
             <rect
               x="125"
@@ -149,7 +149,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
         {index === 1 && (
           /* 2. VIDEO EDITING: Sequential Spatial Depth & Temporal Rhythm */
-          <g className="transition-transform duration-700 ease-out" transform={isActive ? 'scale(1.02) translate(-2, -3)' : 'scale(1)'}>
+          <g className="transition-transform duration-300 ease-out" transform={isActive ? 'scale(1.02) translate(-2, -3)' : 'scale(1)'}>
             {/* Tier 1 (Rear Cadence Plane) */}
             <rect
               x="95"
@@ -199,7 +199,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
         {index === 2 && (
           /* 3. SOCIAL MEDIA MANAGEMENT: Modular Interlocking Planes & Coordinated Symmetry */
-          <g className="transition-transform duration-700 ease-out" transform={isActive ? 'scale(1.02)' : 'scale(1)'}>
+          <g className="transition-transform duration-300 ease-out" transform={isActive ? 'scale(1.02)' : 'scale(1)'}>
             {/* Balanced 4-facet modular array in dynamic tension */}
             {/* Facet Top-Left */}
             <rect
@@ -271,7 +271,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
         {index === 3 && (
           /* 4. DIGITAL MARKETING: Ascending Structural Monolith & Upward Velocity */
-          <g className="transition-transform duration-700 ease-out" transform={isActive ? 'scale(1.02) translate(0, -4)' : 'scale(1)'}>
+          <g className="transition-transform duration-300 ease-out" transform={isActive ? 'scale(1.02) translate(0, -4)' : 'scale(1)'}>
             {/* Ascending Architectural Base Monolith (Rising from bottom-left to top-right) */}
             <polygon
               points="100,290 160,310 295,130 255,95 185,185 125,235"
@@ -312,7 +312,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
         {index === 4 && (
           /* 5. LEAD GENERATION: Convergent Spatial Nexus & Magnetic Focal Architecture */
-          <g className="transition-transform duration-700 ease-out" transform={isActive ? 'scale(1.02)' : 'scale(1)'}>
+          <g className="transition-transform duration-300 ease-out" transform={isActive ? 'scale(1.02)' : 'scale(1)'}>
             {/* Left Cantilevered Inward Wedge */}
             <polygon
               points="75,120 175,170 175,230 75,280"
@@ -351,7 +351,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
         {index === 5 && (
           /* 6. WEB DESIGN & DEVELOPMENT: Architectural Tectonic Framework & Interlocking Slabs */
-          <g className="transition-transform duration-700 ease-out" transform={isActive ? 'scale(1.02) translate(-2, -2)' : 'scale(1)'}>
+          <g className="transition-transform duration-300 ease-out" transform={isActive ? 'scale(1.02) translate(-2, -2)' : 'scale(1)'}>
             {/* Primary Vertical Obsidian Monolith Column */}
             <rect
               x="170"
@@ -402,7 +402,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
         {index === 6 && (
           /* 7. 3D DESIGN: Spatial Volumetric Polyhedron & Intersecting Dimensional Slices */
-          <g className="transition-transform duration-700 ease-out" transform={isActive ? 'scale(1.02)' : 'scale(1)'}>
+          <g className="transition-transform duration-300 ease-out" transform={isActive ? 'scale(1.02)' : 'scale(1)'}>
             {/* Top Light-Catching Violet Facet */}
             <polygon
               points="200,85 295,135 200,185 105,135"
@@ -440,7 +440,7 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
 
         {index === 7 && (
           /* 8. BRANDING: Monolithic Identity Totem & Harmonious Synthesis */
-          <g className="transition-transform duration-700 ease-out" transform={isActive ? 'scale(1.02) translate(0, -2)' : 'scale(1)'}>
+          <g className="transition-transform duration-300 ease-out" transform={isActive ? 'scale(1.02) translate(0, -2)' : 'scale(1)'}>
             {/* Left Pillar Facet */}
             <polygon
               points="180,75 200,65 200,320 180,330"
@@ -495,3 +495,5 @@ export const ServiceVisual: React.FC<ServiceVisualProps> = ({ index, isActive, i
     </div>
   );
 };
+
+export const ServiceVisual = React.memo(ServiceVisualComponent);
