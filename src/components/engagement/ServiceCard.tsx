@@ -96,7 +96,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
       <div>
         {/* Header: Service Name & Select Checkmark */}
         <div className="flex items-start justify-between gap-2.5 mb-1.5">
-          <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-tight text-[#f5f5f7] group-hover:text-white transition-colors">
+          <h3 className="font-display text-sm sm:text-base font-bold tracking-tight text-[#f5f5f7] group-hover:text-white transition-colors">
             {service.name}
           </h3>
 
@@ -180,7 +180,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
             </button>
           </div>
         ) : (
-          <span className="text-[10px] sm:text-[11px] font-body tracking-wider uppercase font-semibold text-[#71717a] group-hover:text-[#a48aff] transition-colors whitespace-nowrap">
+          <span className="text-[10px] sm:text-[11px] font-body tracking-wider font-semibold text-[#71717a] group-hover:text-[#a48aff] transition-colors whitespace-nowrap">
             {isSelected ? 'Included' : 'Select'}
           </span>
         )}

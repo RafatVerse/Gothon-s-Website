@@ -154,7 +154,7 @@ export const EngagementPage: React.FC<EngagementPageProps> = ({
                     <div key={category.id} className="space-y-3.5 sm:space-y-4">
                       {/* Category Header */}
                       <div className="pb-2.5 sm:pb-3 border-b border-white/[0.08]">
-                        <h3 className="font-display text-lg sm:text-xl md:text-2xl font-bold uppercase tracking-tight text-white">
+                        <h3 className="font-display text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white">
                           {category.name}
                         </h3>
                         <p className="text-xs sm:text-sm text-[#8b8e9e] font-body mt-0.5">
@@ -191,14 +191,14 @@ export const EngagementPage: React.FC<EngagementPageProps> = ({
               {estimate.itemCount > 0 && (
                 <div className="mt-12 sm:mt-16 p-5 sm:p-7 md:p-9 rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#220c2a]/80 to-[#120716]/80 border border-[#8A0A9D]/40 shadow-[0_16px_40px_-15px_rgba(138,10,157,0.35)] flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6">
                   <div className="space-y-1.5 sm:space-y-2 min-w-0">
-                    <div className="flex items-center gap-2 text-[10px] sm:text-xs font-body uppercase tracking-[0.2em] font-semibold text-[#e9d5ff]">
+                    <div className="flex items-center gap-2 text-[10px] sm:text-xs font-body tracking-wider font-semibold text-[#e9d5ff]">
                       <Sparkles className="w-3.5 h-3.5 flex-shrink-0" />
-                      <span>Engagement Summary</span>
+                      <span>Engagement summary</span>
                     </div>
 
                     <div className="flex items-baseline flex-wrap gap-2 text-white">
-                      <span className="text-xs sm:text-sm font-body uppercase tracking-wider text-[#8b8e9e]">
-                        Estimated Investment:
+                      <span className="text-xs sm:text-sm font-body tracking-wider text-[#8b8e9e]">
+                        Estimated investment:
                       </span>
                       <span className="font-sans font-bold text-xl sm:text-2xl md:text-3xl text-white tracking-tight tabular-nums">
                         {investmentDisplay}
@@ -216,9 +216,9 @@ export const EngagementPage: React.FC<EngagementPageProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(true)}
-                    className="py-3 px-6 sm:py-3.5 sm:px-7 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#8A0A9D] via-[#770887] to-[#4C0560] hover:opacity-95 shadow-[0_10px_25px_-5px_rgba(138,10,157,0.5)] transition-all flex items-center justify-center gap-2 cursor-pointer flex-shrink-0 self-start md:self-center group"
+                    className="py-3 px-6 sm:py-3.5 sm:px-7 rounded-full font-body font-semibold text-xs tracking-wider text-white bg-gradient-to-r from-[#8A0A9D] via-[#770887] to-[#4C0560] hover:opacity-95 shadow-[0_10px_25px_-5px_rgba(138,10,157,0.5)] transition-all flex items-center justify-center gap-2 cursor-pointer flex-shrink-0 self-start md:self-center group"
                   >
-                    <span>Request an Estimate</span>
+                    <span>Request an estimate</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>

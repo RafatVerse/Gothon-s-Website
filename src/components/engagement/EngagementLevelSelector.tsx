@@ -35,10 +35,10 @@ export const EngagementLevelSelector: React.FC<EngagementLevelSelectorProps> = (
     <div className="w-full mb-8 sm:mb-10">
       <div className="flex items-center justify-between mb-3 sm:mb-4">
         <div>
-          <span className="text-[10px] sm:text-xs font-body uppercase tracking-[0.18em] font-semibold text-[#8b8e9e]">
-            Stage Calibration
+          <span className="text-[10px] sm:text-xs font-body tracking-wider font-semibold text-[#8b8e9e]">
+            Stage calibration
           </span>
-          <h2 className="text-base sm:text-lg md:text-xl font-display font-bold uppercase tracking-tight text-[#f5f5f7]">
+          <h2 className="text-base sm:text-lg md:text-xl font-display font-bold tracking-tight text-[#f5f5f7]">
             Select your operational scale
           </h2>
         </div>
@@ -78,13 +78,13 @@ export const EngagementLevelSelector: React.FC<EngagementLevelSelectorProps> = (
                 </span>
 
                 {t.id === 'startup' && (
-                  <span className="text-[9px] sm:text-[10px] font-body font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#8A0A9D]/20 text-[#e9d5ff] border border-[#8A0A9D]/40">
+                  <span className="text-[9px] sm:text-[10px] font-body font-semibold tracking-wider px-2 py-0.5 rounded-full bg-[#8A0A9D]/20 text-[#e9d5ff] border border-[#8A0A9D]/40">
                     Recommended
                   </span>
                 )}
               </div>
 
-              <div className="text-sm sm:text-base font-display font-bold uppercase tracking-tight text-white mb-0.5 sm:mb-1">
+              <div className="text-sm sm:text-base font-display font-bold tracking-tight text-white mb-0.5 sm:mb-1">
                 {t.title}
               </div>
 

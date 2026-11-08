@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export type AppRoute = 'home' | 'about' | 'engagement' | 'contact' | 'admin' | 'not-found';
+export type AppRoute = 'home' | 'about' | 'engagement' | 'works' | 'contact' | 'admin' | 'not-found';
 
 interface RouteMetadataConfig {
   title: string;
@@ -29,6 +29,13 @@ const ROUTE_CONFIGS: Record<AppRoute, RouteMetadataConfig> = {
     title: 'Engagements & Partnership Models — Gothon',
     description: 'Explore our partnership structures: Dedicated Retainers, High-Impact Sprints, and Strategic Growth Advisory for ambitious businesses.',
     canonicalPath: '/engagement',
+    robots: 'index, follow',
+    ogType: 'website',
+  },
+  works: {
+    title: 'Selected Works & Case Studies — Gothon Creative Agency',
+    description: 'Explore selected works, brand architectures, WebGL platforms, and digital products engineered by Gothon.',
+    canonicalPath: '/works',
     robots: 'index, follow',
     ogType: 'website',
   },

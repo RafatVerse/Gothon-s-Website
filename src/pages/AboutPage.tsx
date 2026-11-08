@@ -148,10 +148,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               <div
                 ref={heroEyebrowRef}
                 id="about-hero-eyebrow"
-                className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-6 sm:mb-8"
+                className="flex items-center space-x-3 text-xs tracking-wider text-[#8A0A9D] font-medium mb-6 sm:mb-8"
               >
                 <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
-                <span>ABOUT GOTHON</span>
+                <span>About Gothon</span>
               </div>
 
               {/* Main Heading (H1) */}
@@ -212,16 +212,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         >
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Eyebrow */}
-            <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-6 sm:mb-8">
+            <div className="flex items-center space-x-3 text-xs tracking-wider text-[#8A0A9D] font-medium mb-6 sm:mb-8">
               <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
-              <span>OUR STORY</span>
+              <span>Our story</span>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               {/* Left Column: Heading & Large Typographic Statement */}
               <div className="lg:col-span-6 space-y-6">
                 <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-[#f5f5f7] leading-tight">
-                  Small Team. Serious Work.
+                  Small team. Serious work.
                 </h2>
                 <div className="pt-4 sm:pt-6">
                   <p className="text-2xl sm:text-3xl lg:text-[2.25rem] font-medium tracking-tight text-[#e9d5ff] leading-[1.25] italic">
@@ -244,8 +244,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="pt-2 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#8A0A9D]" />
                   <span className="w-8 h-[1px] bg-white/10" />
-                  <span className="text-xs uppercase tracking-widest text-[#71717a] font-mono">
-                    Intentional Practice
+                  <span className="text-xs tracking-wider text-[#71717a] font-mono">
+                    Intentional practice
                   </span>
                 </div>
               </div>
@@ -263,12 +263,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="max-w-7xl mx-auto">
             {/* Section Header */}
             <div className="max-w-3xl mb-14 sm:mb-18 lg:mb-20">
-              <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-5 sm:mb-6">
+              <div className="flex items-center space-x-3 text-xs tracking-wider text-[#8A0A9D] font-medium mb-5 sm:mb-6">
                 <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
-                <span>WHAT THE NAME MEANS</span>
+                <span>What the name means</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f5f5f7] leading-tight mb-6">
-                Every Move Has a Purpose.
+                Every move has a purpose.
               </h2>
               <p className="text-base sm:text-lg md:text-xl text-[#9496a4] font-normal leading-relaxed">
                 Our branding isn&apos;t just decoration. It reflects the idea at the core of everything we do: growth isn&apos;t luck, it&apos;s strategy.
@@ -279,10 +279,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               {/* Pillars (7 cols) */}
               <div className="lg:col-span-7 space-y-10 sm:space-y-12">
-                {/* 01 — EVERY MOVE */}
+                {/* 01 — Every move */}
                 <div className="group relative pl-6 sm:pl-8 border-l border-white/[0.08] hover:border-[#8A0A9D] transition-colors duration-300">
-                  <div className="text-xs uppercase tracking-[0.2em] font-mono text-[#8A0A9D] font-semibold mb-2">
-                    01 — EVERY MOVE
+                  <div className="text-xs tracking-wider font-mono text-[#8A0A9D] font-semibold mb-2">
+                    01 — Every move
                   </div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-[#f5f5f7] mb-2.5">
                     Chess represents deliberate decisions.
@@ -292,10 +292,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </p>
                 </div>
 
-                {/* 02 — EVERY STEP */}
+                {/* 02 — Every step */}
                 <div className="group relative pl-6 sm:pl-8 border-l border-white/[0.08] hover:border-[#8A0A9D] transition-colors duration-300">
-                  <div className="text-xs uppercase tracking-[0.2em] font-mono text-[#8A0A9D] font-semibold mb-2">
-                    02 — EVERY STEP
+                  <div className="text-xs tracking-wider font-mono text-[#8A0A9D] font-semibold mb-2">
+                    02 — Every step
                   </div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-[#f5f5f7] mb-2.5">
                     Ascending structures represent progress.
@@ -305,10 +305,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </p>
                 </div>
 
-                {/* 03 — MAKE IT COUNT */}
+                {/* 03 — Make it count */}
                 <div className="group relative pl-6 sm:pl-8 border-l border-white/[0.08] hover:border-[#38bdf8] transition-colors duration-300">
-                  <div className="text-xs uppercase tracking-[0.2em] font-mono text-[#38bdf8] font-semibold mb-2">
-                    03 — MAKE IT COUNT
+                  <div className="text-xs tracking-wider font-mono text-[#38bdf8] font-semibold mb-2">
+                    03 — Make it count
                   </div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-[#f5f5f7] mb-2.5">
                     Growth represents direction.
@@ -344,12 +344,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Section Header */}
             <div className="max-w-3xl mb-12 sm:mb-16">
-              <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-5 sm:mb-6">
+              <div className="flex items-center space-x-3 text-xs tracking-wider text-[#8A0A9D] font-medium mb-5 sm:mb-6">
                 <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
-                <span>WHAT WE DO</span>
+                <span>What we do</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f5f5f7] leading-tight mb-6">
-                Creative Work. Strategic Thinking. Modern Technology.
+                Creative work. Strategic thinking. Modern technology.
               </h2>
               <p className="text-base sm:text-lg text-[#9496a4] font-normal leading-relaxed">
                 Gothon is a full-service creative and marketing team for businesses that want to look as premium as they perform.
@@ -407,12 +407,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <div className="max-w-7xl mx-auto">
             {/* Section Header */}
             <div className="max-w-3xl mb-12 sm:mb-16">
-              <div className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-5 sm:mb-6">
+              <div className="flex items-center space-x-3 text-xs tracking-wider text-[#8A0A9D] font-medium mb-5 sm:mb-6">
                 <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
-                <span>WHO&apos;S BEHIND IT</span>
+                <span>Who&apos;s behind it</span>
               </div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f5f5f7] leading-tight">
-                A Small Team Building Something Real.
+                A small team building something real.
               </h2>
             </div>
 
@@ -461,14 +461,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         >
           <div className="max-w-4xl mx-auto text-left flex flex-col items-start">
             {/* Eyebrow */}
-            <div className="inline-flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-6">
+            <div className="inline-flex items-center space-x-3 text-xs tracking-wider text-[#8A0A9D] font-medium mb-6">
               <span className="w-4 h-[1px] bg-[#8A0A9D]/60" />
-              <span>THE NEXT MOVE IS YOURS</span>
+              <span>The next move is yours</span>
             </div>
 
             {/* Heading */}
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#f5f5f7] leading-[1.12] mb-6">
-              The Next Move Is Yours.
+              The next move is yours.
             </h2>
 
             {/* Supporting Copy */}

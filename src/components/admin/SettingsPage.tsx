@@ -26,6 +26,7 @@ import {
   Linkedin,
   RotateCcw,
   ArrowUpRight,
+  FolderGit2,
 } from 'lucide-react';
 import { StudioContactInfo, DEFAULT_CONTACT_INFO } from '../../types/contact';
 import {
@@ -37,12 +38,13 @@ import {
   SITE_SETTINGS_SQL,
 } from '../../lib/contact';
 import { ENABLE_ADMIN_SMTP_TAB } from '../../lib/features';
+import { AdminProjectsTab } from './AdminProjectsTab';
 
 interface SettingsPageProps {
   onBack: () => void;
 }
 
-type TabType = 'smtp' | 'contact' | 'faq' | 'general';
+type TabType = 'projects' | 'smtp' | 'contact' | 'faq' | 'general';
 
 interface SmtpConfigState {
   smtpUser: string;
@@ -381,6 +383,21 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
 
         {/* Tab Navigation System */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/[0.08] mb-8 no-scrollbar">
+          {/* Tab: Projects Management */}
+          <button
+            type="button"
+            onClick={() => setActiveTab('projects')}
+            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${
+              activeTab === 'projects'
+                ? 'bg-[#8A0A9D] text-white shadow-[0_4px_20px_-4px_rgba(138,10,157,0.4)]'
+                : 'bg-white/[0.03] text-[#9b9cae] hover:bg-white/[0.06] hover:text-white border border-white/[0.04]'
+            }`}
+          >
+            <FolderGit2 className="w-4 h-4" />
+            <span>Projects</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          </button>
+
           {/* Tab 1: SMTP / Email Gateway (Controlled by code-level ENABLE_ADMIN_SMTP_TAB flag) */}
           {ENABLE_ADMIN_SMTP_TAB && (
             <button
@@ -447,6 +464,13 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBack }) => {
             </span>
           </button>
         </div>
+
+        {/* =========================================================================
+            TAB: PROJECTS (Works Portfolio Management)
+            ========================================================================= */}
+        {activeTab === 'projects' && (
+          <AdminProjectsTab onShowToast={showToast} />
+        )}
 
         {/* =========================================================================
             TAB 1: SMTP & EMAIL GATEWAY (Controlled by code-level ENABLE_ADMIN_SMTP_TAB flag)

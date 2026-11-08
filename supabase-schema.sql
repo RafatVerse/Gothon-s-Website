@@ -185,4 +185,49 @@ VALUES (
 )
 ON CONFLICT (key) DO NOTHING;
 
+-- -------------------------------------------------------------------------
+-- 7. Projects & Portfolio Table (Works System)
+-- -------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.projects (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    title TEXT NOT NULL,
+    slug TEXT NOT NULL UNIQUE,
+    category TEXT NOT NULL,
+    short_description TEXT NOT NULL,
+    content TEXT,
+    thumbnail_url TEXT,
+    main_image_url TEXT NOT NULL,
+    gallery_images JSONB DEFAULT '[]'::jsonb,
+    is_published BOOLEAN DEFAULT true,
+    is_featured BOOLEAN DEFAULT false,
+    display_order INTEGER DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+-- Indexes for performance & query optimization
+CREATE UNIQUE INDEX IF NOT EXISTS idx_projects_slug ON public.projects (slug);
+CREATE INDEX IF NOT EXISTS idx_projects_display_order ON public.projects (display_order ASC);
+CREATE INDEX IF NOT EXISTS idx_projects_published_featured ON public.projects (is_published, is_featured);
+
+-- Row Level Security (RLS)
+ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
+
+-- Public can view only published projects
+CREATE POLICY "Public can view published projects"
+    ON public.projects
+    FOR SELECT
+    USING (is_published = true);
+
+-- Allow operations for authorized admin app
+CREATE POLICY "Allow anon operations on projects"
+    ON public.projects
+    FOR ALL
+    USING (true)
+    WITH CHECK (true);
+
+-- Enable Realtime broadcast across all browsers
+ALTER PUBLICATION supabase_realtime ADD TABLE public.projects;
+
+
 

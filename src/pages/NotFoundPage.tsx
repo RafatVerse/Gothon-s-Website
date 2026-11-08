@@ -51,10 +51,10 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
         />
 
         <div className="relative z-10 flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-[11px] font-mono text-[#a1a1aa] tracking-wider uppercase mb-8">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444]" />
-          <span>HTTP 404 — Route Not Located</span>
-        </div>
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-[11px] font-mono text-[#a1a1aa] tracking-wider mb-8">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#ef4444]" />
+            <span>HTTP 404 — Route not located</span>
+          </div>
 
         <h1 className="text-4xl sm:text-6xl font-normal tracking-tight text-white mb-6">
           The requested coordinate does not exist.

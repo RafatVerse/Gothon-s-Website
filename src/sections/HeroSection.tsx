@@ -322,9 +322,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           className="hidden xl:flex fixed right-8 top-1/2 -translate-y-1/2 flex-col space-y-4 z-20 pointer-events-none"
         >
           {[
-            { label: '01 / IDENTITY', idx: 0 },
-            { label: '02 / VELOCITY', idx: 1 },
-            { label: '03 / MASTERY', idx: 2 },
+            { label: '01 / Identity', idx: 0 },
+            { label: '02 / Velocity', idx: 1 },
+            { label: '03 / Mastery', idx: 2 },
           ].map((item) => (
             <div
               key={item.idx}
@@ -338,7 +338,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 }`}
               />
               <span
-                className={`text-[10px] tracking-[0.2em] font-mono font-medium transition-colors duration-300 ${
+                className={`text-[10px] tracking-wider font-mono font-medium transition-colors duration-300 ${
                   activeMilestone === item.idx
                     ? 'text-white'
                     : 'text-white/30'
@@ -366,9 +366,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left w-full">
             
             {/* Practice Marker / Eyebrow (Desktop) */}
-            <div className="hidden lg:flex items-center gap-2.5 text-xs text-[#a1a1aa] font-medium tracking-[0.18em] uppercase mb-5">
+            <div className="hidden lg:flex items-center gap-2.5 text-xs text-[#a1a1aa] font-medium tracking-wider mb-5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] shadow-sm shadow-[#8A0A9D]" />
-              <span>Independent Creative Studio</span>
+              <span>Independent creative studio</span>
             </div>
 
             {/* Gothon Logo: Left-aligned on desktop, Centered on mobile */}
@@ -391,13 +391,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               >
                 <h1
                   id="hero-main-headline"
-                  className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.35rem] xl:text-[2.65rem] font-bold tracking-tight leading-[1.12] uppercase"
+                  className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.35rem] xl:text-[2.65rem] font-bold tracking-tight leading-[1.12]"
                 >
                   <span className="block text-[#f5f5f7]">
-                    We Build Brands.
+                    We build brands.
                   </span>
                   <span className="block text-[#9496a4] mt-1 sm:mt-1.5">
-                    We Drive Growth.
+                    We drive growth.
                   </span>
                 </h1>
 
@@ -444,10 +444,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 id="hero-transformation-layer-1"
                 className="absolute inset-0 w-full flex flex-col items-center lg:items-start justify-center pointer-events-none opacity-0 will-change-transform will-change-opacity"
               >
-                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#8A0A9D] font-mono font-medium mb-2 sm:mb-2.5">
-                  Strategic Velocity
+                <div className="text-[10px] sm:text-[11px] tracking-wider text-[#8A0A9D] font-mono font-medium mb-2 sm:mb-2.5">
+                  Strategic velocity
                 </div>
-                <h2 className="text-lg sm:text-2xl md:text-3xl lg:text-[1.85rem] xl:text-[2.15rem] font-bold tracking-tight uppercase max-w-sm sm:max-w-md xl:max-w-lg leading-[1.15] text-[#f5f5f7]">
+                <h2 className="text-lg sm:text-2xl md:text-3xl lg:text-[1.85rem] xl:text-[2.15rem] font-bold tracking-tight max-w-sm sm:max-w-md xl:max-w-lg leading-[1.15] text-[#f5f5f7]">
                   Brands that command authority. Growth that redefines categories.
                 </h2>
                 <p className="mt-2.5 sm:mt-3 text-xs sm:text-[13px] md:text-sm text-[#9496a4] max-w-sm sm:max-w-md font-normal leading-relaxed">
@@ -461,10 +461,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 id="hero-transformation-layer-2"
                 className="absolute inset-0 w-full flex flex-col items-center lg:items-start justify-center pointer-events-none opacity-0 will-change-transform will-change-opacity"
               >
-                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#9496a4] font-mono font-medium mb-2 sm:mb-2.5">
-                  Creative Mastery
+                <div className="text-[10px] sm:text-[11px] tracking-wider text-[#9496a4] font-mono font-medium mb-2 sm:mb-2.5">
+                  Creative mastery
                 </div>
-                <h2 className="text-lg sm:text-2xl md:text-3xl lg:text-[1.85rem] xl:text-[2.15rem] font-bold tracking-tight uppercase max-w-sm sm:max-w-md xl:max-w-lg leading-[1.15] text-[#f5f5f7]">
+                <h2 className="text-lg sm:text-2xl md:text-3xl lg:text-[1.85rem] xl:text-[2.15rem] font-bold tracking-tight max-w-sm sm:max-w-md xl:max-w-lg leading-[1.15] text-[#f5f5f7]">
                   Crafting the extraordinary for modern visionaries.
                 </h2>
                 <p className="mt-2.5 sm:mt-3 text-xs sm:text-[13px] md:text-sm text-[#9496a4] max-w-sm sm:max-w-md font-normal leading-relaxed">
@@ -519,7 +519,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           ref={scrollCueRef}
           className="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-1.5 pointer-events-none opacity-40 will-change-transform will-change-opacity"
         >
-          <span className="text-[9px] sm:text-[10px] tracking-[0.25em] uppercase font-mono text-[#9496a4]">
+          <span className="text-[9px] sm:text-[10px] tracking-wider font-mono text-[#9496a4]">
             Scroll to explore
           </span>
           <div className="w-[1px] h-5 sm:h-6 bg-gradient-to-b from-white/30 to-transparent animate-pulse" />

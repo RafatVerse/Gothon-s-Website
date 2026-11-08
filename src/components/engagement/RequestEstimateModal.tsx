@@ -215,7 +215,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div>
-                  <label className="block text-[10px] sm:text-[11px] font-body uppercase tracking-wider text-[#8b8e9e] mb-1 font-medium">
+                  <label className="block text-[10px] sm:text-[11px] font-body tracking-wider text-[#8b8e9e] mb-1 font-medium">
                     Your Name <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -229,7 +229,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[10px] sm:text-[11px] font-body uppercase tracking-wider text-[#8b8e9e] mb-1 font-medium">
+                  <label className="block text-[10px] sm:text-[11px] font-body tracking-wider text-[#8b8e9e] mb-1 font-medium">
                     Email Address <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -244,7 +244,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[10px] sm:text-[11px] font-body uppercase tracking-wider text-[#8b8e9e] mb-1 font-medium">
+                <label className="block text-[10px] sm:text-[11px] font-body tracking-wider text-[#8b8e9e] mb-1 font-medium">
                   Business / Brand (Optional)
                 </label>
                 <input
@@ -257,7 +257,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[10px] sm:text-[11px] font-body uppercase tracking-wider text-[#8b8e9e] mb-1 font-medium">
+                <label className="block text-[10px] sm:text-[11px] font-body tracking-wider text-[#8b8e9e] mb-1 font-medium">
                   Project Notes or Timeline (Optional)
                 </label>
                 <textarea
@@ -273,7 +273,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto px-6 py-3 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-[#8A0A9D] via-[#770887] to-[#4C0560] hover:opacity-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[0_6px_20px_-6px_rgba(138,10,157,0.5)]"
+                  className="w-full sm:w-auto px-6 py-3 rounded-full font-body font-semibold text-xs tracking-wider text-white bg-gradient-to-r from-[#8A0A9D] via-[#770887] to-[#4C0560] hover:opacity-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[0_6px_20px_-6px_rgba(138,10,157,0.5)]"
                 >
                   {isSubmitting ? (
                     <>

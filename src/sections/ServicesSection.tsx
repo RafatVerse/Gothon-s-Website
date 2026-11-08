@@ -10,45 +10,45 @@ gsap.registerPlugin(ScrollTrigger);
 const SERVICES = [
   {
     id: 'graphic-design',
-    title: 'Graphic Design',
+    title: 'Graphic design',
     line1: 'Graphic',
-    line2: 'Design',
+    line2: 'design',
   },
   {
     id: 'video-editing',
-    title: 'Video Editing',
+    title: 'Video editing',
     line1: 'Video',
-    line2: 'Editing',
+    line2: 'editing',
   },
   {
     id: 'social-media-management',
-    title: 'Social Media Management',
-    line1: 'Social Media',
-    line2: 'Management',
+    title: 'Social media management',
+    line1: 'Social media',
+    line2: 'management',
   },
   {
     id: 'digital-marketing',
-    title: 'Digital Marketing',
+    title: 'Digital marketing',
     line1: 'Digital',
-    line2: 'Marketing',
+    line2: 'marketing',
   },
   {
     id: 'lead-generation',
-    title: 'Lead Generation',
+    title: 'Lead generation',
     line1: 'Lead',
-    line2: 'Generation',
+    line2: 'generation',
   },
   {
     id: 'web-design-development',
-    title: 'Web Design & Development',
-    line1: 'Web Design &',
-    line2: 'Development',
+    title: 'Web design & development',
+    line1: 'Web design &',
+    line2: 'development',
   },
   {
     id: '3d-design',
-    title: '3D Design',
+    title: '3D design',
     line1: '3D',
-    line2: 'Design',
+    line2: 'design',
   },
   {
     id: 'branding',
@@ -272,15 +272,15 @@ export const ServicesSection: React.FC = () => {
       {/* Layer A: Section Intro Header (Large, Confident, Editorial like About section, safely below fixed nav) */}
       <header className="relative z-20 w-full max-w-7xl mx-auto pt-20 sm:pt-24 md:pt-24 lg:pt-28 pb-3 sm:pb-4 md:pb-5 px-6 sm:px-10 lg:px-16 text-left pointer-events-none flex-shrink-0">
         {/* Category Marker matching About & Studio design discipline */}
-        <div className="flex items-center justify-start space-x-3 text-[11px] sm:text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-2.5 sm:mb-3">
+        <div className="flex items-center justify-start space-x-3 text-[11px] sm:text-xs tracking-wider text-[#8A0A9D] font-medium mb-2.5 sm:mb-3">
           <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
-          <span>Our Capabilities</span>
+          <span>Our capabilities</span>
         </div>
 
         {/* Large Editorial Heading matching About section scale */}
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#9496a4]">
-          <span className="text-[#f5f5f7]">Everything Your Brand</span>{' '}
-          <span className="block sm:inline text-[#8A0A9D]">Needs to Grow.</span>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.12] text-[#9496a4]">
+          <span className="text-[#f5f5f7]">Everything your brand</span>{' '}
+          <span className="block sm:inline text-[#8A0A9D]">needs to grow.</span>
         </h2>
       </header>
 
@@ -320,7 +320,7 @@ export const ServicesSection: React.FC = () => {
 
                 {/* Service Typography (Spatial composition, no cards, no borders) */}
                 <div className="relative z-10 px-4">
-                  <h3 className="service-title text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold uppercase tracking-[-0.03em] leading-[1.04] text-[#71717a] transition-colors duration-500">
+                  <h3 className="service-title text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.04] text-[#71717a] transition-colors duration-500">
                     <span className="block">{service.line1}</span>
                     {service.line2 && <span className="block mt-0.5">{service.line2}</span>}
                   </h3>

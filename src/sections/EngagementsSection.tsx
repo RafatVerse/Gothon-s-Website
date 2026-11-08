@@ -127,17 +127,17 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
         {/* Section Header & Restrained One-time / Monthly Control */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 md:mb-20">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-body font-semibold text-[#8A0A9D] mb-3 sm:mb-4">
+            <div className="flex items-center gap-3 text-xs tracking-wider font-body font-semibold text-[#8A0A9D] mb-3 sm:mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D]" />
-              <span>Engagement Models</span>
+              <span>Engagement models</span>
             </div>
 
             <h2
               ref={headingRef}
               id="engagements-heading"
-              className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-[-0.03em] leading-[1.08] text-[#f5f5f7]"
+              className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-[#f5f5f7]"
             >
-              Engagements Built Around Your Stage.
+              Engagements built around your stage.
             </h2>
 
             <p
@@ -161,13 +161,13 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
                 role="radio"
                 aria-checked={billingMode === 'one-time'}
                 onClick={() => setBillingMode('one-time')}
-                className={`text-xs font-body tracking-[0.18em] uppercase transition-colors duration-200 cursor-pointer ${
+                className={`text-xs font-body tracking-wider transition-colors duration-200 cursor-pointer ${
                   billingMode === 'one-time'
                     ? 'text-white font-bold'
                     : 'text-[#71717a] font-medium hover:text-[#a1a1aa]'
                 }`}
               >
-                ONE-TIME
+                One-time
               </button>
               <span className="text-white/20 select-none text-xs">|</span>
               <button
@@ -175,13 +175,13 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
                 role="radio"
                 aria-checked={billingMode === 'monthly'}
                 onClick={() => setBillingMode('monthly')}
-                className={`text-xs font-body tracking-[0.18em] uppercase transition-colors duration-200 cursor-pointer flex items-center gap-1.5 ${
+                className={`text-xs font-body tracking-wider transition-colors duration-200 cursor-pointer flex items-center gap-1.5 ${
                   billingMode === 'monthly'
                     ? 'text-white font-bold'
                     : 'text-[#71717a] font-medium hover:text-[#a1a1aa]'
                 }`}
               >
-                <span>MONTHLY</span>
+                <span>Monthly</span>
                 <span className="text-[11px] text-[#9d84ff] font-body font-semibold tracking-normal normal-case">
                   (10% off)
                 </span>
@@ -254,7 +254,7 @@ export const EngagementsSection: React.FC<EngagementsSectionProps> = ({
             id="engagements-explore-all-btn"
             type="button"
             onClick={handleExploreAll}
-            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full text-xs sm:text-sm uppercase tracking-wider text-[#f5f5f7] border border-white/10 hover:border-white/30 hover:bg-white/[0.04] transition-all duration-300 cursor-pointer group flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A0A9D]"
+            className="inline-flex items-center gap-2.5 px-5 py-3 rounded-full text-xs sm:text-sm tracking-wider text-[#f5f5f7] border border-white/10 hover:border-white/30 hover:bg-white/[0.04] transition-all duration-300 cursor-pointer group flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8A0A9D]"
           >
             <span>Explore all engagements</span>
             <ArrowRight className="w-4 h-4 text-[#8A0A9D] group-hover:text-white group-hover:translate-x-1 transition-all duration-300" />

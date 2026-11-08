@@ -13,12 +13,14 @@ export interface FooterProps {
   onNavigateAdmin?: () => void;
   onNavigateAbout?: () => void;
   onNavigateEngagement?: () => void;
+  onNavigateWorks?: () => void;
 }
 
 // Navigation links matching the real site sections
 const NAV_LINKS = [
   { label: 'Home', href: '#main-content', path: '/' },
   { label: 'About', path: '/about', action: 'about' as const },
+  { label: 'Works', path: '/works', action: 'works' as const },
   { label: 'Services', href: '#services', path: '/' },
   { label: 'Process', href: '#process', path: '/' },
   { label: 'Engagements', path: '/engagement', action: 'engagement' as const },
@@ -32,6 +34,7 @@ export const Footer: React.FC<FooterProps> = ({
   onNavigateAdmin,
   onNavigateAbout,
   onNavigateEngagement,
+  onNavigateWorks,
 }) => {
   const contactInfo = useContactInfo();
   const footerSurfaceRef = useRef<HTMLElement>(null);
@@ -94,7 +97,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   const handleNavClick = (
     e: React.MouseEvent,
-    link: { label: string; href?: string; path?: string; action?: 'contact' | 'about' | 'engagement' }
+    link: { label: string; href?: string; path?: string; action?: 'contact' | 'about' | 'engagement' | 'works' }
   ) => {
     if (link.action === 'contact' || link.label === 'Contact') {
       e.preventDefault();
@@ -126,6 +129,18 @@ export const Footer: React.FC<FooterProps> = ({
         onNavigateEngagement();
       } else {
         window.location.pathname = '/engagement';
+      }
+      return;
+    }
+
+    if (link.action === 'works' || link.label === 'Works') {
+      e.preventDefault();
+      if (window.location.pathname === '/works') {
+        scrollToTop();
+      } else if (onNavigateWorks) {
+        onNavigateWorks();
+      } else {
+        window.location.pathname = '/works';
       }
       return;
     }
@@ -201,7 +216,7 @@ export const Footer: React.FC<FooterProps> = ({
             </p>
 
             {/* Practice Discipline Marker */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.07] text-[11px] text-[#71717a] font-mono tracking-wider uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.07] text-[11px] text-[#71717a] font-mono tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] shadow-sm shadow-[#8A0A9D]" />
               <span>Dhaka & Global Practice</span>
             </div>
@@ -209,7 +224,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Column 2: Navigation (3 cols on md/lg) */}
           <div ref={navColRef} className="md:col-span-3">
-            <h3 className="text-xs uppercase tracking-[0.2em] font-mono text-[#71717a] font-semibold mb-4 sm:mb-5">
+            <h3 className="text-xs tracking-wider font-mono text-[#71717a] font-semibold mb-4 sm:mb-5">
               Navigation
             </h3>
             <ul className="space-y-2.5 sm:space-y-3">
@@ -236,7 +251,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Column 3: Contact & Social Presence (4 cols on md/lg) */}
           <div ref={contactColRef} className="md:col-span-4 flex flex-col justify-between">
             <div>
-              <h3 className="text-xs uppercase tracking-[0.2em] font-mono text-[#71717a] font-semibold mb-4 sm:mb-5">
+              <h3 className="text-xs tracking-wider font-mono text-[#71717a] font-semibold mb-4 sm:mb-5">
                 Contact
               </h3>
               <ul className="space-y-3 sm:space-y-3.5 text-sm text-[#a1a1aa]">
@@ -308,7 +323,7 @@ export const Footer: React.FC<FooterProps> = ({
 
               return (
                 <div className="mt-8 pt-6 border-t border-white/[0.05]">
-                  <h3 className="text-xs uppercase tracking-[0.2em] font-mono text-[#71717a] font-semibold mb-3">
+                  <h3 className="text-xs tracking-wider font-mono text-[#71717a] font-semibold mb-3">
                     Connect
                   </h3>
                   <div className="flex flex-wrap gap-2.5">

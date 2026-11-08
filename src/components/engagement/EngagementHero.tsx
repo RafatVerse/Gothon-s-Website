@@ -12,12 +12,12 @@ export const EngagementHero: React.FC = () => {
       <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
         {/* Left Column: Editorial Headline & Purpose */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          <div className="flex items-center gap-2.5 text-[11px] sm:text-xs tracking-[0.2em] uppercase font-body font-semibold text-[#8A0A9D] mb-3 sm:mb-4">
+          <div className="flex items-center gap-2.5 text-[11px] sm:text-xs tracking-wider font-body font-semibold text-[#8A0A9D] mb-3 sm:mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] animate-pulse" />
             <span>Engagements</span>
           </div>
 
-          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.12] text-[#f5f5f7]">
             Build what your <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-white via-[#e2e3eb] to-[#e9d5ff] bg-clip-text text-transparent">
               business needs.

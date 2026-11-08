@@ -97,7 +97,7 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
               {/* Header: Department pill & Role & Name */}
               <div>
                 {member.department && (
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8A0A9D]/20 border border-[#8A0A9D]/40 text-[#f5d0fe] text-xs font-semibold tracking-wide uppercase mb-3">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8A0A9D]/20 border border-[#8A0A9D]/40 text-[#f5d0fe] text-xs font-semibold tracking-wide mb-3">
                     <Briefcase className="w-3 h-3 text-[#8A0A9D]" />
                     <span>{member.department}</span>
                   </div>
@@ -136,8 +136,8 @@ export const MemberProfileModal: React.FC<MemberProfileModalProps> = ({
             {/* Social Accounts (only if available) */}
             {hasAnySocial && (
               <div className="pt-6 mt-6 border-t border-white/[0.06]">
-                <span className="text-[11px] uppercase tracking-wider text-[#71717a] font-semibold block mb-3">
-                  Connect & Links
+                <span className="text-[11px] tracking-wider text-[#71717a] font-semibold block mb-3">
+                  Connect & links
                 </span>
                 <div className="flex items-center gap-2.5 flex-wrap">
                   {hasLinkedIn && (

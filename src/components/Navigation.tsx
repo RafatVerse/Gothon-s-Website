@@ -8,6 +8,7 @@ export interface NavigationProps {
   onNavigateContact?: () => void;
   onNavigateAbout?: () => void;
   onNavigateEngagement?: () => void;
+  onNavigateWorks?: () => void;
 }
 
 interface NavItem {
@@ -25,6 +26,7 @@ export const Navigation: React.FC<NavigationProps> = ({
   onNavigateContact,
   onNavigateAbout,
   onNavigateEngagement,
+  onNavigateWorks,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -122,9 +124,17 @@ export const Navigation: React.FC<NavigationProps> = ({
       action: () => triggerNavigation('/engagement', onNavigateEngagement),
     },
     {
+      id: 'works',
+      label: 'Works',
+      number: '03',
+      href: '/works',
+      pathMatch: (path) => path === '/works' || path.startsWith('/works'),
+      action: () => triggerNavigation('/works', onNavigateWorks),
+    },
+    {
       id: 'services',
       label: 'Services',
-      number: '03',
+      number: '04',
       href: '#services',
       pathMatch: () => false,
       action: () => {
@@ -143,7 +153,7 @@ export const Navigation: React.FC<NavigationProps> = ({
     {
       id: 'team',
       label: 'Team',
-      number: '04',
+      number: '05',
       href: '#team',
       pathMatch: () => false,
       action: () => {
@@ -162,7 +172,7 @@ export const Navigation: React.FC<NavigationProps> = ({
     {
       id: 'contact',
       label: 'Contact',
-      number: '05',
+      number: '06',
       href: '/contact',
       pathMatch: (path) => path === '/contact' || path.startsWith('/contact'),
       action: () => triggerNavigation('/contact', onNavigateContact),
@@ -215,11 +225,11 @@ export const Navigation: React.FC<NavigationProps> = ({
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#8A0A9D] shadow-sm shadow-[#8A0A9D]" />
             </span>
 
-            <span className="font-display text-sm sm:text-base font-bold uppercase tracking-[0.06em] text-white group-hover:text-[#f5d0fe] transition-colors">
+            <span className="font-display text-sm sm:text-base font-bold tracking-tight text-white group-hover:text-[#f5d0fe] transition-colors">
               Gothon
             </span>
 
-            <span className="hidden sm:inline-block text-[11px] font-body text-[#71717a] tracking-widest uppercase">
+            <span className="hidden sm:inline-block text-[11px] font-body text-[#71717a] tracking-wider">
               / Studio
             </span>
           </a>
@@ -240,7 +250,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                     e.preventDefault();
                     item.action();
                   }}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-body tracking-wider uppercase transition-colors duration-150 cursor-pointer ${
+                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-body tracking-wider transition-colors duration-150 cursor-pointer ${
                     isActive
                       ? 'bg-white/15 text-white font-semibold'
                       : 'text-[#a1a1aa] hover:text-white font-medium hover:bg-white/[0.06]'
@@ -261,9 +271,9 @@ export const Navigation: React.FC<NavigationProps> = ({
               id="desktop-nav-inquire-btn"
               type="button"
               onClick={handleActionClick}
-              className="inline-flex items-center gap-2 px-4.5 py-2 rounded-full text-xs font-body font-semibold uppercase tracking-wider text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-[#8A0A9D]/60 transition-colors duration-150 shadow-sm cursor-pointer active:scale-95 focus:outline-none"
+              className="inline-flex items-center gap-2 px-4.5 py-2 rounded-full text-xs font-body font-semibold tracking-wider text-white bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 hover:border-[#8A0A9D]/60 transition-colors duration-150 shadow-sm cursor-pointer active:scale-95 focus:outline-none"
             >
-              <span>Initiate Project</span>
+              <span>Initiate project</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#e879f9]" />
             </button>
           </div>
@@ -338,7 +348,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <div className="flex items-center justify-between pb-6 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#8A0A9D] shadow-sm shadow-[#8A0A9D]" />
-                    <span className="font-display text-sm font-bold uppercase tracking-wider text-white">
+                    <span className="font-display text-sm font-bold tracking-wider text-white">
                       Gothon
                     </span>
                   </div>
@@ -383,7 +393,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                         </div>
 
                         {isActive ? (
-                          <span className="text-[10px] font-body uppercase tracking-wider px-2 py-0.5 rounded bg-[#8A0A9D]/25 text-[#f5d0fe] border border-[#8A0A9D]/40">
+                          <span className="text-[10px] font-body tracking-wider px-2 py-0.5 rounded bg-[#8A0A9D]/25 text-[#f5d0fe] border border-[#8A0A9D]/40">
                             Current
                           </span>
                         ) : (
@@ -401,9 +411,9 @@ export const Navigation: React.FC<NavigationProps> = ({
                   id="sidebar-cta-btn"
                   type="button"
                   onClick={handleActionClick}
-                  className="w-full py-3.5 px-5 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] transition-colors shadow-lg shadow-[#8A0A9D]/30 flex items-center justify-center gap-2 cursor-pointer select-none"
+                  className="w-full py-3.5 px-5 rounded-full font-body font-semibold text-xs tracking-wider text-white bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] transition-colors shadow-lg shadow-[#8A0A9D]/30 flex items-center justify-center gap-2 cursor-pointer select-none"
                 >
-                  <span>Initiate Project</span>
+                  <span>Initiate project</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 

@@ -129,10 +129,10 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
               {/* Subtle status eyebrow */}
               <div
                 ref={ctaBadgeRef}
-                className="flex items-center gap-2.5 text-xs tracking-widest uppercase font-mono text-[#8A0A9D] mb-4 sm:mb-5"
+                className="flex items-center gap-2.5 text-xs tracking-wider font-mono text-[#8A0A9D] mb-4 sm:mb-5"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#8A0A9D] animate-pulse shadow-sm shadow-[#8A0A9D]" />
-                <span>Let’s Build Together</span>
+                <span>Let’s build together</span>
               </div>
 
               {/* Heading with overflow-hidden mask for crisp upward emergence */}
@@ -142,7 +142,7 @@ export const FinalCTASection: React.FC<FinalCTASectionProps> = ({ onContactClick
                   id="final-cta-heading"
                   className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-[#f5f5f7] leading-[1.12] will-change-transform"
                 >
-                  Ready to Grow Your Business?
+                  Ready to grow your business?
                 </h2>
               </div>
 

@@ -104,7 +104,7 @@ export const TeamSection: React.FC = () => {
           className="max-w-2xl mb-16 sm:mb-20"
         >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white font-display">
-            The People Behind Gothon.
+            The people behind Gothon.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#9496a4] leading-relaxed font-normal">
             Meet the people who turn ideas into strategy, creativity, and meaningful growth.
@@ -145,7 +145,7 @@ export const TeamSection: React.FC = () => {
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <h3 className="text-xs sm:text-sm font-semibold tracking-[0.2em] text-[#9496a4] uppercase font-mono">
+                    <h3 className="text-xs sm:text-sm font-semibold tracking-wider text-[#9496a4] font-mono">
                       {group.name}
                     </h3>
                   </motion.div>

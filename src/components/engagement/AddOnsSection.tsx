@@ -14,10 +14,10 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
   return (
     <section className="w-full mt-14 sm:mt-18 pt-10 sm:pt-14 border-t border-white/[0.08]">
       <div className="max-w-2xl mb-8 sm:mb-10">
-        <span className="text-[10px] sm:text-xs font-body uppercase tracking-[0.2em] font-semibold text-[#8A0A9D]">
-          05 — Specialized Add-Ons
+        <span className="text-[10px] sm:text-xs font-body tracking-wider font-semibold text-[#8A0A9D]">
+          05 — Specialized add-ons
         </span>
-        <h2 className="mt-1.5 text-xl sm:text-2xl md:text-3xl font-display font-bold uppercase tracking-tight text-[#f5f5f7]">
+        <h2 className="mt-1.5 text-xl sm:text-2xl md:text-3xl font-display font-bold tracking-tight text-[#f5f5f7]">
           Need something beyond core services?
         </h2>
         <p className="mt-2.5 text-xs sm:text-sm text-[#9496a4] font-body leading-relaxed">
@@ -32,10 +32,10 @@ export const AddOnsSection: React.FC<AddOnsSectionProps> = ({
             className="flex flex-col p-4 sm:p-5 md:p-6 rounded-2xl bg-white/[0.02] border border-white/[0.07] backdrop-blur-sm"
           >
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/[0.06]">
-              <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-tight text-white">
+              <h3 className="font-display text-sm sm:text-base font-bold tracking-tight text-white">
                 {group.categoryName}
               </h3>
-              <span className="text-[9px] sm:text-[10px] font-body tracking-[0.14em] uppercase text-[#71717a]">
+              <span className="text-[9px] sm:text-[10px] font-body tracking-wider text-[#71717a]">
                 Scope-based
               </span>
             </div>

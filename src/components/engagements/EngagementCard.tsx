@@ -106,13 +106,13 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
           <span className="font-display text-sm sm:text-base font-bold tracking-wider text-[#9d84ff] group-hover:text-white transition-colors duration-300">
             {data.number}
           </span>
-          <span className="text-[10px] font-body tracking-[0.2em] uppercase font-semibold text-[#71717a] group-hover:text-[#a1a1aa] transition-colors">
-            {isBasic ? 'FOUNDATION' : isStartUp ? 'GROWTH' : 'FULL SCALE'}
+          <span className="text-[10px] font-body tracking-wider font-semibold text-[#71717a] group-hover:text-[#a1a1aa] transition-colors">
+            {isBasic ? 'Foundation' : isStartUp ? 'Growth' : 'Full scale'}
           </span>
         </div>
 
         {/* Plan Name */}
-        <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.02em] text-[#f5f5f7] group-hover:text-white transition-colors duration-300">
+        <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#f5f5f7] group-hover:text-white transition-colors duration-300">
           {data.name}
         </h3>
 
@@ -131,7 +131,7 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
           COMPACT SERVICE PREVIEW
           ───────────────────────────────────────────────────────────── */}
       <div className="w-full mt-2 pt-4 border-t border-white/[0.07] flex flex-col">
-        <div className="flex items-center justify-between text-[11px] font-body uppercase tracking-[0.16em] font-medium text-[#71717a] mb-2.5">
+        <div className="flex items-center justify-between text-[11px] font-body tracking-wider font-medium text-[#71717a] mb-2.5">
           <span>Curated preview</span>
           <span className="text-[10px] tracking-[0.12em] text-[#52525b]">
             {activeBillingMode === 'monthly' ? 'monthly' : 'one-time'}
@@ -160,7 +160,7 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
           <button
             type="button"
             onClick={handleSeeMore}
-            className="inline-flex items-center gap-1.5 text-xs font-body tracking-wider uppercase font-semibold text-[#9d84ff] hover:text-[#c4b5fd] transition-colors duration-200 cursor-pointer group/link focus:outline-none"
+            className="inline-flex items-center gap-1.5 text-xs font-body tracking-wider font-semibold text-[#9d84ff] hover:text-[#c4b5fd] transition-colors duration-200 cursor-pointer group/link focus:outline-none"
           >
             <span>See more services</span>
             <span className="group-hover/link:translate-x-1 transition-transform duration-200" aria-hidden="true">
@@ -177,7 +177,7 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
         {/* Approximate Price Indicator */}
         <div className="flex items-baseline justify-between w-full">
           <div className="flex items-baseline gap-2">
-            <span className="text-xs uppercase tracking-[0.18em] text-[#8b8e9e] font-body font-medium">
+            <span className="text-xs tracking-wider text-[#8b8e9e] font-body font-medium">
               From
             </span>
             <span className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight transition-all duration-300">
@@ -197,7 +197,7 @@ export const EngagementCard: React.FC<EngagementCardProps> = ({
 
         {/* Clear CTA Button */}
         <div className="w-full pt-1 flex items-center justify-between text-xs sm:text-sm font-medium text-[#f5f5f7] group-hover:text-white transition-colors duration-300">
-          <span className="tracking-wider text-xs sm:text-sm font-body font-semibold uppercase text-[#d8dae5] group-hover:text-white transition-colors duration-300">
+          <span className="tracking-wider text-xs sm:text-sm font-body font-semibold text-[#d8dae5] group-hover:text-white transition-colors duration-300">
             Explore engagement
           </span>
           <div className="w-8 h-8 rounded-full bg-white/[0.04] group-hover:bg-[#8A0A9D]/25 border border-white/[0.08] group-hover:border-[#8A0A9D]/50 flex items-center justify-center transition-all duration-300">

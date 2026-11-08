@@ -13,7 +13,9 @@ import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
 import { AboutPage } from './pages/AboutPage';
 import { EngagementPage } from './pages/EngagementPage';
+import { WorksPage } from './pages/WorksPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { WorksSection } from './sections/WorksSection';
 import { RouteMetadata, type AppRoute } from './components/RouteMetadata';
 
 // Helper to safely resolve current route from pathname, hash, or query params
@@ -23,7 +25,7 @@ function getEffectiveRoute(): AppRoute {
   const hash = (window.location.hash || '').toLowerCase();
   const search = (window.location.search || '').toLowerCase();
 
-  // 1. Direct pathname matches (e.g. /admin, /contact, /about, /engagement)
+  // 1. Direct pathname matches (e.g. /admin, /contact, /about, /engagement, /works)
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     return 'admin';
   }
@@ -40,6 +42,9 @@ function getEffectiveRoute(): AppRoute {
     pathname.startsWith('/engagements/')
   ) {
     return 'engagement';
+  }
+  if (pathname === '/works' || pathname.startsWith('/works/')) {
+    return 'works';
   }
 
   // 2. Root pathname matches ('', '/', '/index.html')
@@ -76,8 +81,17 @@ function getEffectiveRoute(): AppRoute {
     ) {
       return 'engagement';
     }
+    if (
+      hash === '#works' ||
+      hash === '#/works' ||
+      hash === '#works-page' ||
+      hash.startsWith('#/works') ||
+      hash.startsWith('#works')
+    ) {
+      return 'works';
+    }
 
-    // Query param fallbacks (e.g. ?admin, ?contact, ?about, ?engagement)
+    // Query param fallbacks (e.g. ?admin, ?contact, ?about, ?engagement, ?works)
     if (search.includes('admin') || search.includes('page=admin')) {
       return 'admin';
     }
@@ -89,6 +103,9 @@ function getEffectiveRoute(): AppRoute {
     }
     if (search.includes('engagement') || search.includes('page=engagement')) {
       return 'engagement';
+    }
+    if (search.includes('works') || search.includes('page=works')) {
+      return 'works';
     }
 
     return 'home';
@@ -197,6 +214,21 @@ export default function App() {
     );
   }
 
+  // If path is /works, render dedicated Works Page
+  if (currentRoute === 'works') {
+    return (
+      <>
+        <RouteMetadata route="works" />
+        <WorksPage
+          onNavigateHome={() => navigateTo('/')}
+          onNavigateContact={() => navigateTo('/contact')}
+          onNavigateAbout={() => navigateTo('/about')}
+          onNavigateEngagement={() => navigateTo('/engagement')}
+        />
+      </>
+    );
+  }
+
   // If path is unknown, render dedicated 404 Page
   if (currentRoute === 'not-found') {
     return (
@@ -223,6 +255,7 @@ export default function App() {
         onNavigateHome={() => navigateTo('/')}
         onNavigateAbout={() => navigateTo('/about')}
         onNavigateEngagement={() => navigateTo('/engagement')}
+        onNavigateWorks={() => navigateTo('/works')}
       />
 
       {/* Main Experience: Storytelling Hero pinned with scroll progress */}
@@ -240,6 +273,9 @@ export default function App() {
 
         {/* Editorial Kinetic Services */}
         <ServicesSection />
+
+        {/* Selected Works (Conditionally rendered when eligible projects exist) */}
+        <WorksSection onExploreAll={() => navigateTo('/works')} />
 
         {/* Sequential Scroll-Driven Process */}
         <ProcessSection />
@@ -259,6 +295,7 @@ export default function App() {
           onNavigateContact={() => navigateTo('/contact')}
           onNavigateAbout={() => navigateTo('/about')}
           onNavigateEngagement={() => navigateTo('/engagement')}
+          onNavigateWorks={() => navigateTo('/works')}
         />
       </main>
 

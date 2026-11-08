@@ -92,7 +92,7 @@ export const WhyGothonSection: React.FC = () => {
             <h2
               ref={headingRef}
               id="why-gothon-heading"
-              className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]"
+              className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-[1.12] text-[#f5f5f7]"
             >
               Why Gothon?
             </h2>
@@ -107,11 +107,11 @@ export const WhyGothonSection: React.FC = () => {
 
             {/* Subtle editorial cadence line */}
             <div
-              className="hidden lg:flex items-center gap-3 mt-10 text-xs tracking-widest uppercase font-mono text-[#8A0A9D]/90 pointer-events-none"
+              className="hidden lg:flex items-center gap-3 mt-10 text-xs tracking-wider font-mono text-[#8A0A9D]/90 pointer-events-none"
               aria-hidden="true"
             >
               <span className="w-8 h-[1px] bg-[#8A0A9D]/50" />
-              <span>Working Philosophy</span>
+              <span>Working philosophy</span>
             </div>
           </div>
 

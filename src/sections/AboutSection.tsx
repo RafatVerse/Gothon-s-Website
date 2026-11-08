@@ -96,25 +96,25 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigateAbout }) =
           <div
             ref={eyebrowRef}
             id="about-eyebrow"
-            className="flex items-center space-x-3 text-xs tracking-[0.25em] uppercase text-[#8A0A9D] font-medium mb-6 sm:mb-8"
+            className="flex items-center space-x-3 text-xs tracking-wider text-[#8A0A9D] font-medium mb-6 sm:mb-8"
           >
             <span className="w-5 h-[1px] bg-[#8A0A9D]/60" />
-            <span>ABOUT GOTHON</span>
+            <span>About Gothon</span>
           </div>
 
           {/* Main Heading: Confident, high-contrast, controlled 2-line break */}
           <h2
             id="about-main-heading"
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-bold uppercase tracking-[-0.03em] leading-[1.12] text-[#f5f5f7]"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.75rem] font-bold tracking-tight leading-[1.12] text-[#f5f5f7]"
           >
             <span className="block overflow-hidden">
               <span ref={headingLine1Ref} className="block text-[#f5f5f7]">
-                Built to Look Premium.
+                Built to look premium.
               </span>
             </span>
             <span className="block overflow-hidden mt-1 sm:mt-2">
               <span ref={headingLine2Ref} className="block text-[#9496a4]">
-                Built to Perform.
+                Built to perform.
               </span>
             </span>
           </h2>
