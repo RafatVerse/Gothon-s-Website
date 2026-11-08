@@ -333,6 +333,8 @@ export const ServicesSection: React.FC = () => {
                 >
                   <ServiceVisual
                     index={index}
+                    serviceId={service.id}
+                    serviceTitle={service.title}
                     isActive={activeIndex === index}
                     intensity={activeIndex === index ? 1 : Math.max(0.18, 1 - Math.abs(activeIndex - index) * 0.45)}
                   />

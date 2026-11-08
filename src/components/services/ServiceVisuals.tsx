@@ -1,48 +1,145 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
-interface ServiceVisualProps {
+// Direct static Vite asset imports for guaranteed 100% resolution & bundling
+import graphicDesignImg from '../../assets/graphic-design.png';
+import videoEditingImg from '../../assets/video-editing.png';
+import socialMediaManagementImg from '../../assets/social-media-management.png';
+import digitalMarketingImg from '../../assets/digital-marketing.png';
+import leadGenerationImg from '../../assets/lead-generation.png';
+import webDesignDevelopmentImg from '../../assets/web-design-development.png';
+import threeDDesignImg from '../../assets/3d-design.png';
+import brandingImg from '../../assets/branding.png';
+
+export interface ServiceVisualProps {
   index: number;
   isActive: boolean;
   intensity: number; // 0 (far) to 1 (active center)
+  serviceId?: string;
+  serviceTitle?: string;
 }
 
+export const SERVICE_ID_ORDER = [
+  'graphic-design',
+  'video-editing',
+  'social-media-management',
+  'digital-marketing',
+  'lead-generation',
+  'web-design-development',
+  '3d-design',
+  'branding',
+];
+
+export const SERVICE_IMAGES_BY_ID: Record<string, string> = {
+  'graphic-design': graphicDesignImg,
+  'video-editing': videoEditingImg,
+  'social-media-management': socialMediaManagementImg,
+  'digital-marketing': digitalMarketingImg,
+  'lead-generation': leadGenerationImg,
+  'web-design-development': webDesignDevelopmentImg,
+  '3d-design': threeDDesignImg,
+  'branding': brandingImg,
+};
+
+export const SERVICE_IMAGES_BY_INDEX: string[] = [
+  graphicDesignImg,
+  videoEditingImg,
+  socialMediaManagementImg,
+  digitalMarketingImg,
+  leadGenerationImg,
+  webDesignDevelopmentImg,
+  threeDDesignImg,
+  brandingImg,
+];
+
 /**
- * UNIFIED ABSTRACT VISUAL SYSTEM FOR GOTHON SERVICES
+ * 1:1 SERVICE VISUAL SYSTEM
  *
- * One Coherent Architectural & Spatial Visual Language → 8 Distinct Expressions.
- * Shared Aesthetic DNA:
- * - Architectural obsidian facets (#1e2029, #14151c, #0a0a0e) with light-catching beveled sheens
- * - Translucent violet transformation planes (#8A0A9D with controlled gradient opacities)
- * - Razor-sharp luminous directional accent edges (#8A0A9D to #ffffff)
- * - Crisp 1px hairline coordinate frames & registration corner brackets
- * - Restrained atmospheric ambient core glow
- * - Strictly zero literal icons (no pencils, play buttons, planets, graphs, funnels, bows, code tags, or cubes)
+ * Uses direct bundled PNG artwork for the 8 services with guaranteed resolution.
+ * Also supports public fallback paths if custom assets are dropped into /assets/services/.
  */
-const ServiceVisualComponent: React.FC<ServiceVisualProps> = ({ index, isActive, intensity }) => {
+const ServiceVisualComponent: React.FC<ServiceVisualProps> = ({
+  index,
+  isActive,
+  intensity,
+  serviceId,
+  serviceTitle,
+}) => {
+  const currentId = serviceId || SERVICE_ID_ORDER[index] || 'service';
+  const bundledAsset = SERVICE_IMAGES_BY_ID[currentId] || SERVICE_IMAGES_BY_INDEX[index];
+  const primarySrc = bundledAsset || `/assets/services/${currentId}.png`;
+  const alternateSrc = `/assets/services/${currentId}.png`;
+
+  const [imgSrc, setImgSrc] = useState<string>(primarySrc);
+  const [hasImageLoaded, setHasImageLoaded] = useState<boolean>(true);
+  const [hasFailedAll, setHasFailedAll] = useState<boolean>(false);
+
+  useEffect(() => {
+    const src = bundledAsset || `/assets/services/${currentId}.png`;
+    setImgSrc(src);
+    setHasImageLoaded(true);
+    setHasFailedAll(false);
+  }, [bundledAsset, currentId]);
+
+  const handleImgLoad = () => {
+    setHasImageLoaded(true);
+    setHasFailedAll(false);
+  };
+
+  const handleImgError = () => {
+    if (imgSrc !== alternateSrc) {
+      setImgSrc(alternateSrc);
+    } else {
+      setHasFailedAll(true);
+      setHasImageLoaded(false);
+    }
+  };
+
   const strokeHighlight = isActive ? 'rgba(255, 255, 255, 0.32)' : 'rgba(255, 255, 255, 0.08)';
 
   return (
     <div
-      className="relative w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 lg:w-60 lg:h-60 xl:w-68 xl:h-68 aspect-square mx-auto flex items-center justify-center pointer-events-none select-none"
+      className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52 lg:w-60 lg:h-60 xl:w-64 xl:h-64 aspect-square mx-auto flex items-center justify-center select-none"
       aria-hidden="true"
     >
       {/* Restrained atmospheric purple ambient illumination — 60fps GPU Composited without heavy filter blur */}
       <div
         className="service-visual-glow absolute inset-1 sm:inset-2 rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.24) 0%, rgba(138, 10, 157, 0.10) 40%, rgba(76, 5, 96, 0.03) 60%, transparent 75%)',
-          opacity: 0.25 + intensity * 0.7,
-          transform: isActive ? 'scale3d(1.05, 1.05, 1)' : 'scale3d(0.94, 0.94, 1)',
+          background: 'radial-gradient(circle at 50% 50%, rgba(138, 10, 157, 0.28) 0%, rgba(138, 10, 157, 0.12) 40%, rgba(76, 5, 96, 0.04) 60%, transparent 75%)',
+          opacity: 0.3 + intensity * 0.7,
+          transform: isActive ? 'scale3d(1.06, 1.06, 1)' : 'scale3d(0.94, 0.94, 1)',
           transition: 'transform 0.35s ease-out, opacity 0.35s ease-out',
         }}
       />
 
-      <svg
-        viewBox="0 0 400 400"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="relative z-10 w-full h-full overflow-visible will-change-transform"
-      >
+      {/* 1:1 PNG Service Artwork Layer */}
+      {!hasFailedAll && (
+        <img
+          src={imgSrc}
+          alt={serviceTitle || currentId}
+          onLoad={handleImgLoad}
+          onError={handleImgError}
+          className={`relative z-10 w-full h-full object-contain p-2 transition-all duration-300 will-change-transform ${
+            hasImageLoaded ? 'opacity-100' : 'opacity-0 absolute pointer-events-none'
+          }`}
+          style={{
+            transform: isActive ? 'scale3d(1.04, 1.04, 1)' : 'scale3d(0.95, 0.95, 1)',
+            filter: isActive
+              ? 'drop-shadow(0 16px 30px rgba(138, 10, 157, 0.35)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8))'
+              : 'drop-shadow(0 6px 16px rgba(0, 0, 0, 0.7))',
+          }}
+          loading="eager"
+        />
+      )}
+
+      {/* Fallback to SVG abstract artwork when PNG is loading or not yet provided */}
+      {(!hasImageLoaded || hasFailedAll) && (
+        <svg
+          viewBox="0 0 400 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="relative z-10 w-full h-full overflow-visible will-change-transform"
+        >
         <defs>
           {/* Shared Material 1: Architectural Monolith Dark Facet */}
           <linearGradient id={`monoDark-${index}`} x1="120" y1="90" x2="280" y2="330" gradientUnits="userSpaceOnUse">
@@ -492,6 +589,7 @@ const ServiceVisualComponent: React.FC<ServiceVisualProps> = ({ index, isActive,
           </g>
         )}
       </svg>
+      )}
     </div>
   );
 };
