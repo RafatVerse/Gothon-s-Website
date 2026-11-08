@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Sparkles, ArrowUpRight } from 'lucide-react';
 import { Project } from '../types/project';
 import { fetchFeaturedProjects } from '../lib/projects';
+import { cacheSingleImageUrl } from '../lib/cacheManager';
 import { ProjectPreviewModal } from '../components/works/ProjectPreviewModal';
 import { GlowingBlobs } from '../components/GlowingBlobs';
 
@@ -26,6 +27,12 @@ export const WorksSection: React.FC<WorksSectionProps> = ({ onExploreAll }) => {
             .filter((p) => p.is_published && p.is_featured)
             .slice(0, 4);
           setProjects(eligible);
+
+          // Background pre-cache images for zero-latency preview
+          eligible.forEach((p) => {
+            if (p.thumbnail_url) cacheSingleImageUrl(p.thumbnail_url);
+            if (p.main_image_url) cacheSingleImageUrl(p.main_image_url);
+          });
         }
       } catch (err) {
         console.warn('Could not load featured works for homepage:', err);

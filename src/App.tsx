@@ -17,6 +17,7 @@ import { WorksPage } from './pages/WorksPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { WorksSection } from './sections/WorksSection';
 import { RouteMetadata, type AppRoute } from './components/RouteMetadata';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 
 // Helper to safely resolve current route from pathname, hash, or query params
 function getEffectiveRoute(): AppRoute {
@@ -174,6 +175,7 @@ export default function App() {
           onOpenAdmin={() => navigateTo('/admin')}
           onNavigateAbout={() => navigateTo('/about')}
         />
+        <CookieConsentBanner />
       </>
     );
   }
@@ -195,6 +197,7 @@ export default function App() {
             }, 150);
           }}
         />
+        <CookieConsentBanner />
       </>
     );
   }
@@ -210,6 +213,7 @@ export default function App() {
           onNavigateAbout={() => navigateTo('/about')}
           onNavigateAdmin={() => navigateTo('/admin')}
         />
+        <CookieConsentBanner />
       </>
     );
   }
@@ -225,6 +229,7 @@ export default function App() {
           onNavigateAbout={() => navigateTo('/about')}
           onNavigateEngagement={() => navigateTo('/engagement')}
         />
+        <CookieConsentBanner />
       </>
     );
   }
@@ -239,6 +244,7 @@ export default function App() {
           onNavigateContact={() => navigateTo('/contact')}
           onNavigateAbout={() => navigateTo('/about')}
         />
+        <CookieConsentBanner />
       </>
     );
   }
@@ -304,6 +310,9 @@ export default function App() {
         isOpen={isInquiryOpen}
         onClose={() => setIsInquiryOpen(false)}
       />
+
+      {/* Experience & Performance Preferences Cookie Banner */}
+      <CookieConsentBanner />
     </div>
   );
 }

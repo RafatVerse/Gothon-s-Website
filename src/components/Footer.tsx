@@ -356,7 +356,18 @@ export const Footer: React.FC<FooterProps> = ({
             © {new Date().getFullYear()} Gothon. All rights reserved.
           </p>
 
-          <div className="order-1 sm:order-2 flex items-center gap-6">
+          <div className="order-1 sm:order-2 flex items-center gap-5 sm:gap-6">
+            <button
+              type="button"
+              onClick={() => {
+                localStorage.removeItem('gothon_experience_consent');
+                window.location.reload();
+              }}
+              className="hover:text-white transition-colors cursor-pointer text-xs"
+              title="Reset experience & caching preferences"
+            >
+              Preferences
+            </button>
             <button
               type="button"
               onClick={scrollToTop}

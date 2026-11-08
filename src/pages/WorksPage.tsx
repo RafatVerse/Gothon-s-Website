@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Sparkles, FolderGit2, AlertCircle, RefreshCw, ArrowUpRight } from 'lucide-react';
 import { Project } from '../types/project';
 import { fetchPublicProjects } from '../lib/projects';
+import { cacheSingleImageUrl } from '../lib/cacheManager';
 import { ProjectPreviewModal } from '../components/works/ProjectPreviewModal';
 import { Navigation } from '../components/Navigation';
 import { Footer } from '../components/Footer';
@@ -31,7 +32,17 @@ export const WorksPage: React.FC<WorksPageProps> = ({
     try {
       const data = await fetchPublicProjects();
       // Only published projects
-      setProjects(data.filter((p) => p.is_published));
+      const published = data.filter((p) => p.is_published);
+      setProjects(published);
+
+      // Pre-cache all project assets for instant editorial previews
+      published.forEach((p) => {
+        if (p.thumbnail_url) cacheSingleImageUrl(p.thumbnail_url);
+        if (p.main_image_url) cacheSingleImageUrl(p.main_image_url);
+        if (Array.isArray(p.gallery_images)) {
+          p.gallery_images.forEach((img) => img && cacheSingleImageUrl(img));
+        }
+      });
     } catch (err: any) {
       console.error('Error fetching public projects:', err);
       setError('Unable to load portfolio projects at this time. Please try refreshing.');
