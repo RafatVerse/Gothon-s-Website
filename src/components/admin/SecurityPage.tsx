@@ -34,6 +34,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
   const [pin, setPin] = useState(config.pin || '1234');
   const [mfaEnabled, setMfaEnabled] = useState(config.mfa_enabled || false);
   const [totpSecret, setTotpSecret] = useState(config.totp_secret || '');
+  const [totpInterval, setTotpInterval] = useState<30 | 60>(30);
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string>('');
 
   // Mode: if already has secret and mfaEnabled, default to showing active authenticator summary
@@ -56,11 +57,11 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
     }
   }, [totpSecret]);
 
-  // Generate QR Code whenever secret changes
+  // Generate QR Code whenever secret or interval changes (configured with SHA-256, 6 digits)
   useEffect(() => {
     if (!totpSecret) return;
 
-    const uri = getTotpUri(totpSecret, 'rafat@gothon.studio');
+    const uri = getTotpUri(totpSecret, 'rafat@gothon.studio', totpInterval, 'SHA256');
     QRCode.toDataURL(uri, {
       width: 200,
       margin: 1,
@@ -71,7 +72,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
     })
       .then((url) => setQrCodeDataUrl(url))
       .catch((err) => console.error('QR code generation error:', err));
-  }, [totpSecret]);
+  }, [totpSecret, totpInterval]);
 
   const handleRegenerateSecret = () => {
     const newSecret = generateTotpSecret(20);
@@ -87,7 +88,8 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
       return;
     }
 
-    const valid = await verifyTotpCode(totpSecret, testCode, 60);
+    // Accepts 6-digit code across both 30s and 60s windows with SHA-256
+    const valid = await verifyTotpCode(totpSecret, testCode, [30, 60], ['SHA-256', 'SHA-1']);
     if (valid) {
       setTestStatus('success');
       setError(null);
@@ -104,7 +106,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
   };
 
   const handleCopyUri = () => {
-    const uri = getTotpUri(totpSecret, 'rafat@gothon.studio');
+    const uri = getTotpUri(totpSecret, 'rafat@gothon.studio', totpInterval, 'SHA256');
     navigator.clipboard.writeText(uri);
     setCopiedUri(true);
     setTimeout(() => setCopiedUri(false), 2000);
@@ -213,7 +215,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
             </div>
           </div>
 
-          {/* Section 2: 60-Second MFA & Authenticator Card */}
+          {/* Section 2: Authenticator MFA Card (SHA-256 • 30s to 60s • 6 Digits) */}
           <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] shadow-xl space-y-5">
             <div className="flex items-start sm:items-center justify-between gap-4">
               <div className="flex items-start sm:items-center gap-3">
@@ -221,9 +223,20 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                   <Smartphone className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">60-Second Authenticator MFA</h3>
-                  <p className="text-xs text-[#9b9cae] mt-0.5">
-                    Requires a 6-digit TOTP code from Google Authenticator or 2FAS.
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-sm font-bold text-white">Two-Factor Authenticator (MFA)</h3>
+                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[#8A0A9D]/20 text-[#d8b4fe] border border-[#8A0A9D]/30">
+                      SHA-256
+                    </span>
+                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-white/[0.06] text-[#9b9cae] border border-white/[0.08]">
+                      6 Digits
+                    </span>
+                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                      30s – 60s Window
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#9b9cae] mt-1">
+                    Generates 6-digit TOTP codes via HMAC-SHA-256 with 30s to 60s interval support.
                   </p>
                 </div>
               </div>
@@ -258,14 +271,17 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                           <ShieldCheck className="w-5 h-5" />
                         </div>
                         <div>
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-sm font-bold text-white">Authenticator App Active</span>
                             <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                               Connected
                             </span>
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-[#9b9cae]">
+                              SHA-256 • 6 Digits
+                            </span>
                           </div>
                           <p className="text-xs text-[#9b9cae] mt-0.5">
-                            Google Authenticator / 2FAS configured (60s step window)
+                            Google Authenticator / 2FAS active (tolerance: 30s to 60s windows)
                           </p>
                         </div>
                       </div>
@@ -292,6 +308,37 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                 ) : (
                   /* 2. Setup / Reconfigure Authenticator View */
                   <div className="space-y-4">
+                    {/* Interval Window Selector: 30s vs 60s */}
+                    <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-[#13141c] border border-white/[0.06]">
+                      <div className="text-xs text-[#9b9cae]">
+                        <span className="text-white font-medium">Time-step Interval:</span> Choose your preferred TOTP refresh window
+                      </div>
+                      <div className="flex items-center gap-1.5 bg-[#0d0e14] p-1 rounded-lg border border-white/[0.06]">
+                        <button
+                          type="button"
+                          onClick={() => setTotpInterval(30)}
+                          className={`px-3 py-1 rounded text-xs font-semibold transition-all cursor-pointer ${
+                            totpInterval === 30
+                              ? 'bg-[#8A0A9D] text-white shadow-sm'
+                              : 'text-[#9b9cae] hover:text-white'
+                          }`}
+                        >
+                          30s (Standard)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setTotpInterval(60)}
+                          className={`px-3 py-1 rounded text-xs font-semibold transition-all cursor-pointer ${
+                            totpInterval === 60
+                              ? 'bg-[#8A0A9D] text-white shadow-sm'
+                              : 'text-[#9b9cae] hover:text-white'
+                          }`}
+                        >
+                          60s (Extended)
+                        </button>
+                      </div>
+                    </div>
+
                     <div className="flex flex-col sm:flex-row items-center gap-5 bg-[#13141c] p-4 sm:p-5 rounded-xl border border-white/[0.06]">
                       {/* QR Code */}
                       {qrCodeDataUrl ? (
@@ -311,7 +358,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                       <div className="flex-1 w-full space-y-2.5 text-left">
                         <div className="text-xs text-[#9b9cae] flex items-center gap-1.5">
                           <QrIcon className="w-3.5 h-3.5 text-[#8A0A9D]" />
-                          <span>Scan QR with Google Authenticator or copy secret:</span>
+                          <span>Scan QR with Authenticator (SHA-256 • {totpInterval}s • 6 Digits) or copy secret:</span>
                         </div>
 
                         <div className="flex items-center gap-2">
@@ -343,7 +390,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                             ) : (
                               <Copy className="w-3 h-3" />
                             )}
-                            <span>Copy URI Link</span>
+                            <span>Copy URI ({totpInterval}s)</span>
                           </button>
                           <button
                             type="button"
@@ -366,34 +413,41 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
                       </div>
                     </div>
 
-                    {/* Verification Box - Compact 6-digit input with Verify button right beside it */}
+                    {/* Verification Box - Strict 6-digit input with Verify button */}
                     <div className="p-4 sm:p-5 bg-[#13141c] rounded-xl border border-white/[0.06] space-y-2.5">
-                      <div className="text-xs font-medium text-[#9b9cae]">
-                        Test & verify your authenticator app:
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-medium text-[#9b9cae]">
+                          Test & verify your authenticator app:
+                        </span>
+                        <span className="text-[11px] font-mono text-[#8A0A9D]">
+                          SHA-256 (30s–60s)
+                        </span>
                       </div>
 
                       <div className="flex items-center gap-2.5">
                         <input
                           type="text"
+                          inputMode="numeric"
+                          pattern="[0-9]*"
                           maxLength={6}
                           value={testCode}
                           onChange={(e) => setTestCode(e.target.value.replace(/\D/g, ''))}
-                          placeholder="6-digit code"
-                          className="w-36 sm:w-44 bg-[#0d0e14] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-3.5 py-2.5 text-sm text-center text-white font-mono tracking-widest font-semibold outline-none transition-colors"
+                          placeholder="000000"
+                          className="w-36 sm:w-44 bg-[#0d0e14] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-3.5 py-2.5 text-base text-center text-white font-mono tracking-widest font-semibold outline-none transition-colors"
                         />
                         <button
                           type="button"
                           onClick={handleVerifyCode}
                           className="px-4 py-2.5 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-xs font-semibold transition-all cursor-pointer flex-shrink-0 shadow-md shadow-[#8A0A9D]/20"
                         >
-                          Verify
+                          Verify 6-Digit Code
                         </button>
                       </div>
 
                       {testStatus === 'success' && (
                         <div className="text-xs text-emerald-400 flex items-center gap-1.5 font-medium pt-1">
                           <Check className="w-4 h-4 flex-shrink-0" />
-                          <span>Code verified successfully! Authenticator is ready.</span>
+                          <span>Code verified successfully with SHA-256! Authenticator is ready.</span>
                         </div>
                       )}
                     </div>

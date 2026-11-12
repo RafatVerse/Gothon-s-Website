@@ -132,12 +132,13 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
 
     setIsVerifying(true);
     try {
-      const isValid = await verifyTotpCode(config.totp_secret, totpCode, 60);
+      // Verifies 6-digit code with SHA-256 (and SHA-1 fallback) across 30s to 60s step intervals
+      const isValid = await verifyTotpCode(config.totp_secret, totpCode, [30, 60], ['SHA-256', 'SHA-1']);
       if (isValid) {
         onAuthenticated();
       } else {
         triggerShake();
-        setError('Invalid or expired token. Please check your authenticator and retry.');
+        setError('Invalid or expired token. Please check your authenticator code and retry.');
         setTotpCode('');
         mfaInputRef.current?.focus();
       }
@@ -216,7 +217,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
           <p className="text-xs sm:text-[13px] text-[#8e90a2] mt-1.5 leading-relaxed">
             {step === 'pin'
               ? 'Enter master authorization PIN to unlock the Gothon Studio management console.'
-              : 'Enter the 6-digit verification code from your authenticator app.'}
+              : 'Enter the 6-digit SHA-256 security code from your authenticator app (supports 30s & 60s windows).'}
           </p>
         </div>
 
@@ -317,14 +318,14 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
         {/* STEP 2: 60s MFA FORM */}
         {step === 'mfa' && (
           <form onSubmit={handleMfaSubmit} className="space-y-6">
-            {/* Live 60s Countdown Bar */}
+            {/* Live 30s-60s Countdown Bar */}
             <div className="bg-[#181a24]/80 p-3 rounded-2xl border border-white/[0.08] flex items-center justify-between text-xs">
               <div className="flex items-center gap-2 text-[#9b9cae]">
                 <RefreshCw
                   className="w-3.5 h-3.5 text-[#8A0A9D] animate-spin"
                   style={{ animationDuration: '4s' }}
                 />
-                <span className="font-medium">60s Token Window</span>
+                <span className="font-medium">SHA-256 • 30s / 60s Window</span>
               </div>
               <span className="text-white font-mono font-semibold">{secondsRemaining}s remaining</span>
             </div>
