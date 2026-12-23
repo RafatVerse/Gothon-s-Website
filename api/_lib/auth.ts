@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import type { ApiRequest, ApiResponse } from './types';
+import type { ApiRequest, ApiResponse } from './types.js';
 
 export const SESSION_COOKIE_NAME = 'gothon_admin_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours

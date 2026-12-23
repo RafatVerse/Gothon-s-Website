@@ -1,7 +1,7 @@
-import type { ApiRequest, ApiResponse } from '../../_lib/types';
-import { getJsonBody, requireAdmin } from '../../_lib/auth';
-import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
-import { removeTeamPhotoByUrl } from '../../_lib/storage';
+import type { ApiRequest, ApiResponse } from '../../_lib/types.js';
+import { getJsonBody, requireAdmin } from '../../_lib/auth.js';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin.js';
+import { removeTeamPhotoByUrl } from '../../_lib/storage.js';
 
 function extractId(req: ApiRequest): string {
   const fromQuery = req.query?.id;
@@ -41,56 +41,56 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   if (req.method === 'PATCH') {
-    if (!requireAdmin(req, res, true)) return;
-
-    const body = getJsonBody<Record<string, unknown>>(req);
-    const updates: Record<string, unknown> = {
-      updated_at: new Date().toISOString(),
-    };
-
-    if (typeof body.name === 'string') {
-      const v = body.name.trim().slice(0, 120);
-      if (!v) return res.status(400).json({ error: 'Name cannot be empty.' });
-      updates.name = v;
-    }
-    if (typeof body.role === 'string') {
-      const v = body.role.trim().slice(0, 120);
-      if (!v) return res.status(400).json({ error: 'Role cannot be empty.' });
-      updates.role = v;
-    }
-    if (typeof body.department === 'string') {
-      const v = body.department.trim().slice(0, 100);
-      if (!v) return res.status(400).json({ error: 'Department cannot be empty.' });
-      updates.department = v;
-    }
-    if ('experience' in body) {
-      updates.experience =
-        typeof body.experience === 'string' && body.experience.trim()
-          ? body.experience.trim().slice(0, 100)
-          : null;
-    }
-    if ('bio' in body) {
-      updates.bio =
-        typeof body.bio === 'string' && body.bio.trim() ? body.bio.trim().slice(0, 1200) : null;
-    }
-    if (typeof body.photo_url === 'string') {
-      const url = body.photo_url.trim().slice(0, 1000);
-      if (!/^(https?:\/\/|\/)/i.test(url)) {
-        return res.status(400).json({ error: 'Invalid photo URL.' });
-      }
-      updates.photo_url = url;
-    }
-    if ('social_links' in body) {
-      updates.social_links = sanitizeSocialLinks(body.social_links);
-    }
-    if (typeof body.display_order === 'number' && Number.isFinite(body.display_order)) {
-      updates.display_order = Math.max(0, Math.floor(body.display_order));
-    }
-    if (typeof body.is_active === 'boolean') {
-      updates.is_active = body.is_active;
-    }
-
     try {
+      if (!requireAdmin(req, res, true)) return;
+
+      const body = getJsonBody<Record<string, unknown>>(req);
+      const updates: Record<string, unknown> = {
+        updated_at: new Date().toISOString(),
+      };
+
+      if (typeof body.name === 'string') {
+        const v = body.name.trim().slice(0, 120);
+        if (!v) return res.status(400).json({ error: 'Name cannot be empty.' });
+        updates.name = v;
+      }
+      if (typeof body.role === 'string') {
+        const v = body.role.trim().slice(0, 120);
+        if (!v) return res.status(400).json({ error: 'Role cannot be empty.' });
+        updates.role = v;
+      }
+      if (typeof body.department === 'string') {
+        const v = body.department.trim().slice(0, 100);
+        if (!v) return res.status(400).json({ error: 'Department cannot be empty.' });
+        updates.department = v;
+      }
+      if ('experience' in body) {
+        updates.experience =
+          typeof body.experience === 'string' && body.experience.trim()
+            ? body.experience.trim().slice(0, 100)
+            : null;
+      }
+      if ('bio' in body) {
+        updates.bio =
+          typeof body.bio === 'string' && body.bio.trim() ? body.bio.trim().slice(0, 1200) : null;
+      }
+      if (typeof body.photo_url === 'string') {
+        const url = body.photo_url.trim().slice(0, 1000);
+        if (!/^(https?:\/\/|\/)/i.test(url)) {
+          return res.status(400).json({ error: 'Invalid photo URL.' });
+        }
+        updates.photo_url = url;
+      }
+      if ('social_links' in body) {
+        updates.social_links = sanitizeSocialLinks(body.social_links);
+      }
+      if (typeof body.display_order === 'number' && Number.isFinite(body.display_order)) {
+        updates.display_order = Math.max(0, Math.floor(body.display_order));
+      }
+      if (typeof body.is_active === 'boolean') {
+        updates.is_active = body.is_active;
+      }
+
       const supabase = getSupabaseAdmin();
       const { data, error } = await supabase
         .from('team_members')
@@ -111,9 +111,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   if (req.method === 'DELETE') {
-    if (!requireAdmin(req, res, true)) return;
-
     try {
+      if (!requireAdmin(req, res, true)) return;
+
       const supabase = getSupabaseAdmin();
 
       // Lookup existing photo URL first for storage cleanup

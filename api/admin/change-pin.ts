@@ -1,4 +1,4 @@
-import type { ApiRequest, ApiResponse } from '../_lib/types';
+import type { ApiRequest, ApiResponse } from '../_lib/types.js';
 import {
   createSessionToken,
   delay,
@@ -7,8 +7,8 @@ import {
   requireAdmin,
   setSessionCookie,
   verifyPinHash,
-} from '../_lib/auth';
-import { getSupabaseAdmin } from '../_lib/supabaseAdmin';
+} from '../_lib/auth.js';
+import { getSupabaseAdmin } from '../_lib/supabaseAdmin.js';
 
 const MIN_PIN_LENGTH = 6;
 const MAX_PIN_LENGTH = 64;
@@ -19,25 +19,25 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: 'Method not allowed.' });
   }
 
-  if (!requireAdmin(req, res, true)) return;
-
-  const body = getJsonBody<{ currentPin?: unknown; newPin?: unknown }>(req);
-  const currentPin = typeof body.currentPin === 'string' ? body.currentPin.trim() : '';
-  const newPin = typeof body.newPin === 'string' ? body.newPin.trim() : '';
-
-  if (!currentPin) {
-    return res.status(400).json({ error: 'Please enter your current PIN.' });
-  }
-  if (!newPin || newPin.length < MIN_PIN_LENGTH) {
-    return res
-      .status(400)
-      .json({ error: `New PIN must be at least ${MIN_PIN_LENGTH} characters.` });
-  }
-  if (newPin.length > MAX_PIN_LENGTH) {
-    return res.status(400).json({ error: 'New PIN is too long.' });
-  }
-
   try {
+    if (!requireAdmin(req, res, true)) return;
+
+    const body = getJsonBody<{ currentPin?: unknown; newPin?: unknown }>(req);
+    const currentPin = typeof body.currentPin === 'string' ? body.currentPin.trim() : '';
+    const newPin = typeof body.newPin === 'string' ? body.newPin.trim() : '';
+
+    if (!currentPin) {
+      return res.status(400).json({ error: 'Please enter your current PIN.' });
+    }
+    if (!newPin || newPin.length < MIN_PIN_LENGTH) {
+      return res
+        .status(400)
+        .json({ error: `New PIN must be at least ${MIN_PIN_LENGTH} characters.` });
+    }
+    if (newPin.length > MAX_PIN_LENGTH) {
+      return res.status(400).json({ error: 'New PIN is too long.' });
+    }
+
     const supabase = getSupabaseAdmin();
 
     const { data, error } = await supabase

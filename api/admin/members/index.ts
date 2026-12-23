@@ -1,6 +1,6 @@
-import type { ApiRequest, ApiResponse } from '../../_lib/types';
-import { getJsonBody, requireAdmin } from '../../_lib/auth';
-import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
+import type { ApiRequest, ApiResponse } from '../../_lib/types.js';
+import { getJsonBody, requireAdmin } from '../../_lib/auth.js';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin.js';
 
 function sanitizeString(value: unknown, maxLen = 500): string {
   if (typeof value !== 'string') return '';
@@ -29,9 +29,9 @@ function sanitizeSocialLinks(raw: unknown): Record<string, string> {
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method === 'GET') {
-    if (!requireAdmin(req, res, false)) return;
-
     try {
+      if (!requireAdmin(req, res, false)) return;
+
       const supabase = getSupabaseAdmin();
       const { data, error } = await supabase
         .from('team_members')
@@ -51,33 +51,33 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   if (req.method === 'POST') {
-    if (!requireAdmin(req, res, true)) return;
-
-    const body = getJsonBody<Record<string, unknown>>(req);
-    const name = sanitizeString(body.name, 120);
-    const role = sanitizeString(body.role, 120);
-    const department = sanitizeString(body.department, 100);
-    const experience = sanitizeString(body.experience, 100) || null;
-    const bio = sanitizeString(body.bio, 1200) || null;
-    const photoUrl = sanitizeString(body.photo_url, 1000);
-    const socialLinks = sanitizeSocialLinks(body.social_links);
-    const displayOrder =
-      typeof body.display_order === 'number' && Number.isFinite(body.display_order)
-        ? Math.max(0, Math.floor(body.display_order))
-        : 0;
-    const isActive = typeof body.is_active === 'boolean' ? body.is_active : true;
-
-    if (!name || !role || !department || !photoUrl) {
-      return res.status(400).json({
-        error: 'Name, role, department, and photo URL are required.',
-      });
-    }
-
-    if (!/^(https?:\/\/|\/)/i.test(photoUrl)) {
-      return res.status(400).json({ error: 'Invalid photo URL.' });
-    }
-
     try {
+      if (!requireAdmin(req, res, true)) return;
+
+      const body = getJsonBody<Record<string, unknown>>(req);
+      const name = sanitizeString(body.name, 120);
+      const role = sanitizeString(body.role, 120);
+      const department = sanitizeString(body.department, 100);
+      const experience = sanitizeString(body.experience, 100) || null;
+      const bio = sanitizeString(body.bio, 1200) || null;
+      const photoUrl = sanitizeString(body.photo_url, 1000);
+      const socialLinks = sanitizeSocialLinks(body.social_links);
+      const displayOrder =
+        typeof body.display_order === 'number' && Number.isFinite(body.display_order)
+          ? Math.max(0, Math.floor(body.display_order))
+          : 0;
+      const isActive = typeof body.is_active === 'boolean' ? body.is_active : true;
+
+      if (!name || !role || !department || !photoUrl) {
+        return res.status(400).json({
+          error: 'Name, role, department, and photo URL are required.',
+        });
+      }
+
+      if (!/^(https?:\/\/|\/)/i.test(photoUrl)) {
+        return res.status(400).json({ error: 'Invalid photo URL.' });
+      }
+
       const supabase = getSupabaseAdmin();
       const { data, error } = await supabase
         .from('team_members')

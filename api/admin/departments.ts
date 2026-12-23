@@ -1,6 +1,6 @@
-import type { ApiRequest, ApiResponse } from '../_lib/types';
-import { getJsonBody, requireAdmin } from '../_lib/auth';
-import { getSupabaseAdmin } from '../_lib/supabaseAdmin';
+import type { ApiRequest, ApiResponse } from '../_lib/types.js';
+import { getJsonBody, requireAdmin } from '../_lib/auth.js';
+import { getSupabaseAdmin } from '../_lib/supabaseAdmin.js';
 
 const DEFAULT_DEPARTMENTS = [
   'Creative & Design',
@@ -26,9 +26,9 @@ async function getOrderedDepartments(supabase: ReturnType<typeof getSupabaseAdmi
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (req.method === 'GET') {
-    if (!requireAdmin(req, res, false)) return;
-
     try {
+      if (!requireAdmin(req, res, false)) return;
+
       const supabase = getSupabaseAdmin();
       const departments = await getOrderedDepartments(supabase);
       res.setHeader('Cache-Control', 'no-store');
@@ -44,19 +44,19 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: 'Method not allowed.' });
   }
 
-  if (!requireAdmin(req, res, true)) return;
-
-  const body = getJsonBody<{
-    action?: unknown;
-    name?: unknown;
-    oldName?: unknown;
-    newName?: unknown;
-    departments?: unknown;
-  }>(req);
-
-  const action = typeof body.action === 'string' ? body.action.trim() : '';
-
   try {
+    if (!requireAdmin(req, res, true)) return;
+
+    const body = getJsonBody<{
+      action?: unknown;
+      name?: unknown;
+      oldName?: unknown;
+      newName?: unknown;
+      departments?: unknown;
+    }>(req);
+
+    const action = typeof body.action === 'string' ? body.action.trim() : '';
+
     const supabase = getSupabaseAdmin();
 
     if (action === 'add') {

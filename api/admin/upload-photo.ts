@@ -1,7 +1,7 @@
 import crypto from 'crypto';
-import type { ApiRequest, ApiResponse } from '../_lib/types';
-import { getJsonBody, requireAdmin } from '../_lib/auth';
-import { getSupabaseAdmin, TEAM_PHOTOS_BUCKET } from '../_lib/supabaseAdmin';
+import type { ApiRequest, ApiResponse } from '../_lib/types.js';
+import { getJsonBody, requireAdmin } from '../_lib/auth.js';
+import { getSupabaseAdmin, TEAM_PHOTOS_BUCKET } from '../_lib/supabaseAdmin.js';
 
 const ALLOWED_TYPES: Record<string, string> = {
   'image/jpeg': 'jpg',
@@ -19,36 +19,36 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: 'Method not allowed.' });
   }
 
-  if (!requireAdmin(req, res, true)) return;
-
-  const body = getJsonBody<{ contentType?: unknown; dataBase64?: unknown }>(req);
-  const contentType =
-    typeof body.contentType === 'string' ? body.contentType.trim().toLowerCase() : '';
-  const dataBase64 = typeof body.dataBase64 === 'string' ? body.dataBase64.trim() : '';
-
-  const ext = ALLOWED_TYPES[contentType];
-  if (!ext) {
-    return res.status(400).json({
-      error: 'Unsupported image type. Allowed formats: JPEG, PNG, WebP, GIF.',
-    });
-  }
-
-  if (!dataBase64) {
-    return res.status(400).json({ error: 'Image data is required.' });
-  }
-
-  // Strip optional data URL prefix safely
-  const cleanBase64 = dataBase64.includes(',') ? dataBase64.split(',')[1] : dataBase64;
-  const buffer = Buffer.from(cleanBase64, 'base64');
-
-  if (buffer.length === 0) {
-    return res.status(400).json({ error: 'Invalid image encoding.' });
-  }
-  if (buffer.length > MAX_BYTES) {
-    return res.status(413).json({ error: 'Image must be 3.5 MB or smaller.' });
-  }
-
   try {
+    if (!requireAdmin(req, res, true)) return;
+
+    const body = getJsonBody<{ contentType?: unknown; dataBase64?: unknown }>(req);
+    const contentType =
+      typeof body.contentType === 'string' ? body.contentType.trim().toLowerCase() : '';
+    const dataBase64 = typeof body.dataBase64 === 'string' ? body.dataBase64.trim() : '';
+
+    const ext = ALLOWED_TYPES[contentType];
+    if (!ext) {
+      return res.status(400).json({
+        error: 'Unsupported image type. Allowed formats: JPEG, PNG, WebP, GIF.',
+      });
+    }
+
+    if (!dataBase64) {
+      return res.status(400).json({ error: 'Image data is required.' });
+    }
+
+    // Strip optional data URL prefix safely
+    const cleanBase64 = dataBase64.includes(',') ? dataBase64.split(',')[1] : dataBase64;
+    const buffer = Buffer.from(cleanBase64, 'base64');
+
+    if (buffer.length === 0) {
+      return res.status(400).json({ error: 'Invalid image encoding.' });
+    }
+    if (buffer.length > MAX_BYTES) {
+      return res.status(413).json({ error: 'Image must be 3.5 MB or smaller.' });
+    }
+
     const supabase = getSupabaseAdmin();
     const randomId = crypto.randomBytes(8).toString('hex');
     const filePath = `members/${Date.now()}-${randomId}.${ext}`;

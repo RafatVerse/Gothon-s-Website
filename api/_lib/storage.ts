@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { TEAM_PHOTOS_BUCKET } from './supabaseAdmin';
+import { TEAM_PHOTOS_BUCKET } from './supabaseAdmin.js';
 
 /**
  * Safely delete a team member's photo object from Supabase Storage if it belongs to our bucket.

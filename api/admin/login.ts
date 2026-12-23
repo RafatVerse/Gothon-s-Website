@@ -1,4 +1,4 @@
-import type { ApiRequest, ApiResponse } from '../_lib/types';
+import type { ApiRequest, ApiResponse } from '../_lib/types.js';
 import {
   checkLoginRateLimit,
   clearLoginFailures,
@@ -12,37 +12,37 @@ import {
   timingSafeEqualString,
   validateCsrf,
   verifyPinHash,
-} from '../_lib/auth';
-import { getSupabaseAdmin } from '../_lib/supabaseAdmin';
+} from '../_lib/auth.js';
+import { getSupabaseAdmin } from '../_lib/supabaseAdmin.js';
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ error: 'Method not allowed.' });
-  }
-
-  if (!validateCsrf(req)) {
-    return res.status(403).json({ error: 'Invalid request origin.' });
-  }
-
-  const clientIp = getClientIp(req);
-  const limit = checkLoginRateLimit(clientIp);
-  if (!limit.allowed) {
-    res.setHeader('Retry-After', String(limit.retryAfterSec));
-    const minutes = Math.ceil(limit.retryAfterSec / 60);
-    return res.status(429).json({
-      error: `Too many failed attempts. Please wait ${minutes} minute${minutes === 1 ? '' : 's'} before trying again.`,
-    });
-  }
-
-  const body = getJsonBody<{ pin?: unknown }>(req);
-  const pin = typeof body.pin === 'string' ? body.pin.trim() : '';
-
-  if (!pin) {
-    return res.status(400).json({ error: 'Please enter your authorization PIN.' });
-  }
-
   try {
+    if (req.method !== 'POST') {
+      res.setHeader('Allow', 'POST');
+      return res.status(405).json({ error: 'Method not allowed.' });
+    }
+
+    if (!validateCsrf(req)) {
+      return res.status(403).json({ error: 'Invalid request origin.' });
+    }
+
+    const clientIp = getClientIp(req);
+    const limit = checkLoginRateLimit(clientIp);
+    if (!limit.allowed) {
+      res.setHeader('Retry-After', String(limit.retryAfterSec));
+      const minutes = Math.ceil(limit.retryAfterSec / 60);
+      return res.status(429).json({
+        error: `Too many failed attempts. Please wait ${minutes} minute${minutes === 1 ? '' : 's'} before trying again.`,
+      });
+    }
+
+    const body = getJsonBody<{ pin?: unknown }>(req);
+    const pin = typeof body.pin === 'string' ? body.pin.trim() : '';
+
+    if (!pin) {
+      return res.status(400).json({ error: 'Please enter your authorization PIN.' });
+    }
+
     const supabase = getSupabaseAdmin();
 
     // Fetch hashed PIN from server-only admin_auth_config table
