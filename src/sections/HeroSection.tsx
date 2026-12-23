@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { GothonLogo } from '../components/GothonLogo';
-import { DarkVeil } from '../components/DarkVeil';
 import { MagneticButton } from '../components/MagneticButton';
 import { HeroAnimatedCanvas } from '../components/HeroAnimatedCanvas';
 import { GlowingBlobs } from '../components/GlowingBlobs';
@@ -25,7 +24,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   // Background layers
   const gridBackgroundRef = useRef<HTMLDivElement>(null);
   const ambientHaloRef = useRef<HTMLDivElement>(null);
-  const desktopVisualFrameRef = useRef<HTMLDivElement>(null);
 
   // Content layers
   const logoWrapperRef = useRef<HTMLDivElement>(null);
@@ -51,7 +49,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         [
           gridBackgroundRef.current,
           ambientHaloRef.current,
-          desktopVisualFrameRef.current,
           logoWrapperRef.current,
           initialLayerRef.current,
           storyLayer1Ref.current,
@@ -117,18 +114,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           yPercent: -20,
           scale: 1.4,
           opacity: 0.75,
-          ease: 'power1.inOut',
-          duration: 2.0,
-        },
-        0
-      );
-
-      // Depth Plane 3: Right-side DarkVeil visual subtle float
-      tl.to(
-        desktopVisualFrameRef.current,
-        {
-          yPercent: -6,
-          scale: 1.02,
           ease: 'power1.inOut',
           duration: 2.0,
         },
@@ -352,10 +337,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* =========================================================================
             RESPONSIVE HERO COMPOSITION:
-            - Desktop (lg:): 2-Column Asymmetric Grid:
+            - Desktop (lg:): Asymmetric Grid:
               * Left: Left-aligned Logo, Headlines, Story layers & CTA buttons
-              * Right: Immersive WebGL <DarkVeil /> Component
-              * Mobile (< lg): Centered Single-Column with Subtle WebGL Background
+              * Mobile (< lg): Centered Single-Column
             ========================================================================= */}
         <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-center">
           
@@ -471,45 +455,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   Every touchpoint engineered with mathematical discipline and uncompromising visual art direction.
                 </p>
               </div>
-            </div>
-          </div>
-
-          {/* ─────────────────────────────────────────────────────────────
-              RIGHT COLUMN: Desktop WebGL <DarkVeil /> Component
-              Active on Desktop (lg:), seamlessly integrated into composition
-              ───────────────────────────────────────────────────────────── */}
-          <div className="hidden lg:flex lg:col-span-6 xl:col-span-6 relative w-full h-[460px] xl:h-[520px] items-center justify-center">
-            {/* Visual Frame */}
-            <div
-              ref={desktopVisualFrameRef}
-              className="relative w-full h-full rounded-[28px] xl:rounded-[32px] overflow-hidden border border-white/[0.08] bg-[#090610] shadow-[0_20px_50px_rgba(0,0,0,0.75)] will-change-transform group"
-            >
-              {/* React Bits <DarkVeil /> WebGL Component */}
-              <DarkVeil
-                className="w-full h-full"
-                color="#8A0A9D"
-                speed={0.38}
-                scale={1.05}
-                flow={1.0}
-                warp={0.3}
-                sheen={0.5}
-                glow={0.5}
-                grain={0.02}
-                quality={0.65}
-                mouseInteraction={true}
-                mouseStrength={1.2}
-                fade={0.12}
-                dpr={1.5}
-              />
-
-              {/* Organic Soft Edge Mask so visual breathes naturally */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background:
-                    'radial-gradient(circle at 50% 50%, transparent 65%, rgba(9,6,16,0.4) 85%, rgba(9,6,16,0.8) 100%)',
-                }}
-              />
             </div>
           </div>
         </div>

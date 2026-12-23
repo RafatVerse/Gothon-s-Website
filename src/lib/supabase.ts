@@ -389,7 +389,7 @@ export async function deleteMemberPhoto(photoUrl: string): Promise<void> {
 }
 
 // -------------------------------------------------------------
-// Admin Security & MFA Config Operations
+// Admin Security Config Operations
 // -------------------------------------------------------------
 
 export async function getAdminAuthConfig(): Promise<AdminAuthConfig> {
@@ -397,15 +397,13 @@ export async function getAdminAuthConfig(): Promise<AdminAuthConfig> {
   try {
     const { data, error } = await supabase
       .from('admin_auth_config')
-      .select('*')
+      .select('pin, updated_at')
       .eq('id', 'primary')
       .single();
 
     if (!error && data) {
       return {
         pin: data.pin || DEFAULT_ADMIN_PIN,
-        mfa_enabled: !!data.mfa_enabled,
-        totp_secret: data.totp_secret,
         updated_at: data.updated_at,
       };
     }
@@ -417,7 +415,11 @@ export async function getAdminAuthConfig(): Promise<AdminAuthConfig> {
   try {
     const local = localStorage.getItem(LOCAL_STORAGE_ADMIN_KEY);
     if (local) {
-      return JSON.parse(local);
+      const parsed = JSON.parse(local);
+      return {
+        pin: parsed?.pin || DEFAULT_ADMIN_PIN,
+        updated_at: parsed?.updated_at,
+      };
     }
   } catch {
     // ignore
@@ -425,26 +427,30 @@ export async function getAdminAuthConfig(): Promise<AdminAuthConfig> {
 
   return {
     pin: DEFAULT_ADMIN_PIN,
-    mfa_enabled: false,
   };
 }
 
 export async function saveAdminAuthConfig(config: AdminAuthConfig): Promise<void> {
+  const sanitized: AdminAuthConfig = {
+    pin: config.pin,
+    updated_at: config.updated_at || new Date().toISOString(),
+  };
+
   // Always update local cache for high reliability
   try {
-    localStorage.setItem(LOCAL_STORAGE_ADMIN_KEY, JSON.stringify(config));
+    localStorage.setItem(LOCAL_STORAGE_ADMIN_KEY, JSON.stringify(sanitized));
   } catch {
     // ignore
   }
 
-  // Attempt to persist in Supabase admin_auth_config table
+  // Attempt to persist in Supabase admin_auth_config table (clearing legacy 2FA fields)
   try {
     await supabase.from('admin_auth_config').upsert({
       id: 'primary',
-      pin: config.pin,
-      mfa_enabled: config.mfa_enabled,
-      totp_secret: config.totp_secret || null,
-      updated_at: new Date().toISOString(),
+      pin: sanitized.pin,
+      mfa_enabled: false,
+      totp_secret: null,
+      updated_at: sanitized.updated_at,
     });
   } catch (err) {
     console.warn('Could not sync admin config to Supabase database (table may not exist yet):', err);

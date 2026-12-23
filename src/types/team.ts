@@ -23,7 +23,5 @@ export interface TeamMember {
 
 export interface AdminAuthConfig {
   pin: string;
-  mfa_enabled: boolean;
-  totp_secret?: string;
   updated_at?: string;
 }

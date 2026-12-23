@@ -69,7 +69,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null);
   const [adminConfig, setAdminConfig] = useState<AdminAuthConfig>({
     pin: '1234',
-    mfa_enabled: false,
   });
 
   // Delete confirmation
@@ -352,17 +351,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <span className="hidden sm:inline">Settings</span>
           </button>
 
-          {/* Security & MFA Button */}
+          {/* Security Button */}
           <button
             type="button"
             onClick={() => setActiveView('security')}
             className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#c4c6d0] hover:text-white transition-all cursor-pointer"
-            title="Configure PIN & 60s MFA"
+            title="Configure Admin PIN"
           >
             <Shield className="w-3.5 h-3.5 text-[#8A0A9D]" />
-            <span className="hidden sm:inline">
-              MFA {adminConfig.mfa_enabled ? 'Active' : 'Off'}
-            </span>
+            <span className="hidden sm:inline">Security</span>
           </button>
 
           {/* View Live Website */}

@@ -4,7 +4,6 @@ import {
   ShieldCheck,
   ArrowRight,
   AlertCircle,
-  RefreshCw,
   KeyRound,
   Eye,
   EyeOff,
@@ -13,7 +12,6 @@ import {
   Fingerprint,
 } from 'lucide-react';
 import { getAdminAuthConfig } from '../../lib/supabase';
-import { verifyTotpCode } from '../../lib/totp';
 import { AdminAuthConfig } from '../../types/team';
 
 interface AdminAuthGateProps {
@@ -27,20 +25,13 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
 }) => {
   const [config, setConfig] = useState<AdminAuthConfig | null>(null);
   const [loading, setLoading] = useState(true);
-  const [step, setStep] = useState<'pin' | 'mfa'>('pin');
 
   const [pin, setPin] = useState('');
   const [showPin, setShowPin] = useState(false);
-  const [totpCode, setTotpCode] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [isVerifying, setIsVerifying] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
 
-  // 60-second window timer state
-  const [secondsRemaining, setSecondsRemaining] = useState(60);
-
   const pinInputRef = useRef<HTMLInputElement>(null);
-  const mfaInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     async function loadConfig() {
@@ -58,27 +49,10 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
 
   // Autofocus input
   useEffect(() => {
-    if (!loading && step === 'pin') {
+    if (!loading) {
       pinInputRef.current?.focus();
-    } else if (step === 'mfa') {
-      mfaInputRef.current?.focus();
     }
-  }, [loading, step]);
-
-  // 60s countdown ticker for TOTP window
-  useEffect(() => {
-    if (step !== 'mfa') return;
-
-    const updateTimer = () => {
-      const now = Math.floor(Date.now() / 1000);
-      const remaining = 60 - (now % 60);
-      setSecondsRemaining(remaining);
-    };
-
-    updateTimer();
-    const interval = setInterval(updateTimer, 1000);
-    return () => clearInterval(interval);
-  }, [step]);
+  }, [loading]);
 
   const triggerShake = () => {
     setIsShaking(true);
@@ -105,50 +79,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
       return;
     }
 
-    // If MFA is enabled and secret exists, go to MFA step
-    if (config?.mfa_enabled && config?.totp_secret) {
-      setStep('mfa');
-      setError(null);
-    } else {
-      onAuthenticated();
-    }
-  };
-
-  const handleMfaSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-
-    if (!totpCode || totpCode.length !== 6) {
-      triggerShake();
-      setError('Please enter the complete 6-digit authenticator code.');
-      mfaInputRef.current?.focus();
-      return;
-    }
-
-    if (!config?.totp_secret) {
-      onAuthenticated();
-      return;
-    }
-
-    setIsVerifying(true);
-    try {
-      // Verifies 6-digit code with SHA-256 (and SHA-1 fallback) across 30s to 60s step intervals
-      const isValid = await verifyTotpCode(config.totp_secret, totpCode, [30, 60], ['SHA-256', 'SHA-1']);
-      if (isValid) {
-        onAuthenticated();
-      } else {
-        triggerShake();
-        setError('Invalid or expired token. Please check your authenticator code and retry.');
-        setTotpCode('');
-        mfaInputRef.current?.focus();
-      }
-    } catch (err) {
-      triggerShake();
-      setError('Security verification failed. Please try again.');
-      console.error(err);
-    } finally {
-      setIsVerifying(false);
-    }
+    onAuthenticated();
   };
 
   if (loading) {
@@ -185,11 +116,7 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
         {/* Top Header: iOS Navigation Pill & Lock Glyph */}
         <div className="flex items-center justify-between mb-8">
           <div className="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/[0.1] shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_6px_16px_rgba(0,0,0,0.4)] flex items-center justify-center text-[#a78bfa] relative group">
-            {step === 'pin' ? (
-              <Lock className="w-5 h-5 text-[#a78bfa] transition-transform duration-300 group-hover:scale-105" />
-            ) : (
-              <ShieldCheck className="w-5 h-5 text-[#a78bfa] transition-transform duration-300 group-hover:scale-105" />
-            )}
+            <Lock className="w-5 h-5 text-[#a78bfa] transition-transform duration-300 group-hover:scale-105" />
             <span className="absolute -bottom-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#12131a]" />
           </div>
 
@@ -207,17 +134,15 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
         <div className="mb-7">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#8A0A9D]/10 border border-[#8A0A9D]/25 text-[11px] font-semibold tracking-wider uppercase text-[#a78bfa] mb-2.5">
             <Shield className="w-3 h-3" />
-            <span>{step === 'pin' ? 'Gothon Studio Admin' : 'Security Verification'}</span>
+            <span>Gothon Studio Admin</span>
           </div>
 
           <h2 className="text-2xl sm:text-[26px] font-bold tracking-tight text-white leading-tight">
-            {step === 'pin' ? 'Admin Access' : 'Two-Factor Token'}
+            Admin Access
           </h2>
 
           <p className="text-xs sm:text-[13px] text-[#8e90a2] mt-1.5 leading-relaxed">
-            {step === 'pin'
-              ? 'Enter master authorization PIN to unlock the Gothon Studio management console.'
-              : 'Enter the 6-digit SHA-256 security code from your authenticator app (supports 30s & 60s windows).'}
+            Enter master authorization PIN to unlock the Gothon Studio management console.
           </p>
         </div>
 
@@ -229,9 +154,8 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
           </div>
         )}
 
-        {/* STEP 1: PIN FORM */}
-        {step === 'pin' && (
-          <form onSubmit={handlePinSubmit} className="space-y-6">
+        {/* PIN FORM */}
+        <form onSubmit={handlePinSubmit} className="space-y-6">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label
@@ -313,79 +237,6 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
               <span>Studio Secure Enclave • Encrypted Session</span>
             </div>
           </form>
-        )}
-
-        {/* STEP 2: 60s MFA FORM */}
-        {step === 'mfa' && (
-          <form onSubmit={handleMfaSubmit} className="space-y-6">
-            {/* Live 30s-60s Countdown Bar */}
-            <div className="bg-[#181a24]/80 p-3 rounded-2xl border border-white/[0.08] flex items-center justify-between text-xs">
-              <div className="flex items-center gap-2 text-[#9b9cae]">
-                <RefreshCw
-                  className="w-3.5 h-3.5 text-[#8A0A9D] animate-spin"
-                  style={{ animationDuration: '4s' }}
-                />
-                <span className="font-medium">SHA-256 • 30s / 60s Window</span>
-              </div>
-              <span className="text-white font-mono font-semibold">{secondsRemaining}s remaining</span>
-            </div>
-
-            <div>
-              <label
-                htmlFor="admin-mfa-input"
-                className="block text-xs font-medium text-[#a1a1aa] mb-2"
-              >
-                6-Digit Authenticator Token
-              </label>
-              <input
-                ref={mfaInputRef}
-                id="admin-mfa-input"
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                maxLength={6}
-                value={totpCode}
-                onChange={(e) => {
-                  setError(null);
-                  setTotpCode(e.target.value.replace(/\D/g, ''));
-                }}
-                placeholder="000000"
-                autoFocus
-                className="w-full bg-[#181a24]/90 border border-white/[0.12] focus:border-[#8A0A9D] rounded-2xl px-4 py-3.5 text-2xl tracking-[0.35em] text-center text-white placeholder-white/20 outline-none transition-all font-mono font-bold shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] focus:ring-2 focus:ring-[#8A0A9D]/20"
-              />
-            </div>
-
-            <div className="flex gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setStep('pin');
-                  setError(null);
-                }}
-                className="w-1/3 py-3.5 rounded-2xl border border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08] active:scale-[0.98] text-xs font-medium text-[#9b9cae] hover:text-white transition-all cursor-pointer"
-              >
-                Back
-              </button>
-              <button
-                type="submit"
-                disabled={isVerifying}
-                className="flex-1 py-3.5 rounded-2xl bg-[#8A0A9D] hover:bg-[#4C0560] active:scale-[0.98] text-white text-sm font-medium tracking-wide transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_24px_-6px_rgba(138,10,157,0.5)] disabled:opacity-50"
-              >
-                {isVerifying ? (
-                  <>
-                    <RefreshCw className="w-4 h-4 animate-spin" />
-                    <span>Verifying...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Verify Token</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
-            </div>
-          </form>
-        )}
       </div>
     </div>
   );
