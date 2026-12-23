@@ -2,32 +2,27 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import {
   ArrowRight,
-  CheckCircle2,
   ChevronDown,
   Shield,
-  Loader2,
-  AlertCircle,
   Mail,
-  Phone,
   Building2,
   Clock,
 } from 'lucide-react';
 import { GOTHON_SERVICES } from '../types/contact';
-import { submitInquiry } from '../lib/supabase';
 import { Footer } from '../components/Footer';
 import { Navigation } from '../components/Navigation';
-import { useContactInfo } from '../lib/contact';
-import { ENABLE_INQUIRY_SUBMISSION } from '../lib/features';
+import { SITE_CONTACT } from '../config/siteContact';
+import { openEmailComposer, type EmailComposeResult } from '../lib/emailComposer';
+import { EmailComposeFallback } from '../components/EmailComposeFallback';
 import { GlowingBlobs } from '../components/GlowingBlobs';
 
 interface ContactPageProps {
   onNavigateHome: () => void;
-  onOpenAdmin?: () => void;
   onNavigateAbout?: () => void;
 }
 
-export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpenAdmin, onNavigateAbout }) => {
-  const contactInfo = useContactInfo();
+export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onNavigateAbout }) => {
+  const contactInfo = SITE_CONTACT;
 
   // Inquiry Form State
   const [formValues, setFormValues] = useState({
@@ -43,10 +38,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
 
   // Form Submission Lifecycle
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [inDevelopmentNotice, setInDevelopmentNotice] = useState<string | null>(null);
+  const [composeResult, setComposeResult] = useState<EmailComposeResult | null>(null);
 
   // Animation Refs
   const pageContainerRef = useRef<HTMLDivElement>(null);
@@ -159,47 +151,34 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
     return Object.keys(errs).length === 0;
   };
 
-  // Form Submission Handler (Clean architecture with Supabase insert & cached fallback)
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Form Submission Handler (Opens pre-filled email addressed to gothon360@gmail.com)
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setErrorMessage(null);
-    setInDevelopmentNotice(null);
-
     if (!validateForm()) return;
 
-    // Code-controlled capability check: Client budget constraint mode
-    if (!ENABLE_INQUIRY_SUBMISSION) {
-      setIsSubmitting(true);
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setInDevelopmentNotice(
-          'This feature is currently in development. Our automated inquiry pipeline is temporarily paused. Please reach out to our team directly via email or phone.'
-        );
-      }, 400);
-      return;
-    }
+    const name = formValues.name.trim();
+    const email = formValues.email.trim();
+    const company = formValues.company.trim() || 'Not specified';
+    const service = formValues.service;
+    const message = formValues.message.trim();
 
-    setIsSubmitting(true);
+    const subject = `New Project Inquiry — ${service} | ${name}`;
+    const body = [
+      'Hello Gothon Studio Team,',
+      '',
+      'I would like to discuss a new project inquiry:',
+      '',
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Company / Business: ${company}`,
+      `Service Needed: ${service}`,
+      '',
+      'Message:',
+      message,
+    ].join('\n');
 
-    try {
-      const res = await submitInquiry({
-        name: formValues.name.trim(),
-        email: formValues.email.trim(),
-        company: formValues.company.trim() || undefined,
-        service: formValues.service,
-        message: formValues.message.trim(),
-      });
-
-      if (res.success) {
-        setIsSuccess(true);
-      } else {
-        setErrorMessage(res.error || 'Failed to submit inquiry. Please try again.');
-      }
-    } catch {
-      setErrorMessage('A network error occurred. Please try again or email us directly.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    const result = openEmailComposer(subject, body);
+    setComposeResult(result);
   };
 
   return (
@@ -396,84 +375,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                   </p>
                 </div>
 
-                {isSuccess ? (
-                  /* Refined Success State */
-                  <div className="py-12 px-6 text-center rounded-xl bg-white/[0.02] border border-white/[0.08]">
-                    <div className="w-12 h-12 rounded-full bg-[#8A0A9D]/20 border border-[#8A0A9D]/40 flex items-center justify-center mx-auto mb-4 text-[#8A0A9D]">
-                      <CheckCircle2 className="w-6 h-6" />
-                    </div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#f5f5f7] mb-2">
-                      Inquiry Received & Confirmed
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#9496a4] max-w-md mx-auto leading-relaxed mb-6">
-                      Thanks — your inquiry is now with the Gothon team. We have sent a confirmation email to <strong className="text-white font-medium">{formValues.email}</strong>, and our leadership will review your project details and reach out within 24 hours.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsSuccess(false);
-                        setFormValues({
-                          name: '',
-                          email: '',
-                          company: '',
-                          service: 'Web Design & Development',
-                          message: '',
-                        });
-                      }}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs sm:text-sm font-medium text-white transition-colors cursor-pointer"
-                    >
-                      <span>Send Another Message</span>
-                    </button>
-                  </div>
-                ) : (
-                  /* Inquiry Form */
-                  <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                    {/* In Development Banner */}
-                    {inDevelopmentNotice && (
-                      <div className="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm flex items-start gap-3.5 shadow-xl shadow-amber-950/20 animate-fadeIn">
-                        <Clock className="w-5 h-5 text-amber-400 mt-0.5 flex-shrink-0" />
-                        <div className="space-y-2 flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="font-semibold text-amber-300 text-sm sm:text-base">
-                              Feature In Development
-                            </span>
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                              Notice
-                            </span>
-                          </div>
-                          <p className="text-amber-200/90 leading-relaxed text-xs sm:text-sm">
-                            {inDevelopmentNotice}
-                          </p>
-                          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-medium border-t border-amber-500/20">
-                            <span className="text-[#a1a1aa]">Direct Contact:</span>
-                            <a
-                              href={`mailto:${contactInfo.email}`}
-                              className="text-white hover:text-[#8A0A9D] underline underline-offset-2 transition-colors inline-flex items-center gap-1.5"
-                            >
-                              <Mail className="w-3.5 h-3.5 text-[#8A0A9D]" />
-                              <span>{contactInfo.email}</span>
-                            </a>
-                            {contactInfo.primaryPhone && (
-                              <a
-                                href={`tel:${contactInfo.primaryPhone.replace(/\s+/g, '')}`}
-                                className="text-white hover:text-[#8A0A9D] underline underline-offset-2 transition-colors inline-flex items-center gap-1.5"
-                              >
-                                <Phone className="w-3.5 h-3.5 text-[#8A0A9D]" />
-                                <span>{contactInfo.primaryPhone}</span>
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Error Banner if submission fails */}
-                    {errorMessage && (
-                      <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs sm:text-sm flex items-start gap-2.5">
-                        <AlertCircle className="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0" />
-                        <span>{errorMessage}</span>
-                      </div>
-                    )}
+                {/* Inquiry Form */}
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  {/* Email Compose Confirmation & Fallback Actions */}
+                  {composeResult && (
+                    <EmailComposeFallback
+                      composeResult={composeResult}
+                      title="Ready to Send in Your Email Client"
+                      description={`We opened a pre-filled inquiry email to ${contactInfo.email}. Just review and hit Send — or use the options below if your mail client did not open.`}
+                    />
+                  )}
 
                     {/* Name & Email (Two columns on tablet/desktop) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -614,31 +525,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
                       <button
                         id="inquiry-submit-btn"
                         type="submit"
-                        disabled={isSubmitting}
-                        className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] text-white font-medium text-sm sm:text-base transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-[0_6px_25px_-6px_rgba(138,10,157,0.55)]"
+                        className="group inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] text-white font-medium text-sm sm:text-base transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-[0_6px_25px_-6px_rgba(138,10,157,0.55)]"
                       >
-                        {isSubmitting ? (
-                          <>
-                            <Loader2 className="w-4 h-4 animate-spin text-white" />
-                            <span>Processing...</span>
-                          </>
-                        ) : (
-                          <>
-                            <span>Send Inquiry</span>
-                            <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-300" />
-                          </>
-                        )}
+                        <span>Send Inquiry</span>
+                        <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform duration-300" />
                       </button>
 
-                      {!ENABLE_INQUIRY_SUBMISSION && (
-                        <div className="inline-flex items-center gap-2 text-xs text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-3 py-2 rounded-xl">
-                          <Clock className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                          <span>Online submission currently in development</span>
-                        </div>
-                      )}
+                      <span className="text-xs text-[#71717a]">
+                        Opens a pre-filled email to {contactInfo.email}
+                      </span>
                     </div>
                   </form>
-                )}
               </div>
             </div>
           </div>
@@ -649,7 +546,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigateHome, onOpen
       <Footer
         onNavigateHome={onNavigateHome}
         onNavigateContact={() => window.scrollTo({ top: 400, behavior: 'smooth' })}
-        onNavigateAdmin={onOpenAdmin}
         onNavigateAbout={onNavigateAbout}
       />
 

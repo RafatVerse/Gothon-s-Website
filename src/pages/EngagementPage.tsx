@@ -22,14 +22,12 @@ interface EngagementPageProps {
   onNavigateHome: () => void;
   onNavigateContact: () => void;
   onNavigateAbout: () => void;
-  onNavigateAdmin?: () => void;
 }
 
 export const EngagementPage: React.FC<EngagementPageProps> = ({
   onNavigateHome,
   onNavigateContact,
   onNavigateAbout,
-  onNavigateAdmin,
 }) => {
   // 1. Cadence & Tier State (Default: One-time, Start-up)
   const [cadence, setCadence] = useState<BillingCadence>('one-time');
@@ -252,7 +250,6 @@ export const EngagementPage: React.FC<EngagementPageProps> = ({
         onNavigateHome={onNavigateHome}
         onNavigateContact={onNavigateContact}
         onNavigateAbout={onNavigateAbout}
-        onNavigateAdmin={onNavigateAdmin}
         onNavigateEngagement={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       />
 

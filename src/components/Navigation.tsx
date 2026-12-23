@@ -8,7 +8,6 @@ export interface NavigationProps {
   onNavigateContact?: () => void;
   onNavigateAbout?: () => void;
   onNavigateEngagement?: () => void;
-  onNavigateWorks?: () => void;
 }
 
 interface NavItem {
@@ -26,7 +25,6 @@ export const Navigation: React.FC<NavigationProps> = ({
   onNavigateContact,
   onNavigateAbout,
   onNavigateEngagement,
-  onNavigateWorks,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -124,17 +122,9 @@ export const Navigation: React.FC<NavigationProps> = ({
       action: () => triggerNavigation('/engagement', onNavigateEngagement),
     },
     {
-      id: 'works',
-      label: 'Works',
-      number: '03',
-      href: '/works',
-      pathMatch: (path) => path === '/works' || path.startsWith('/works'),
-      action: () => triggerNavigation('/works', onNavigateWorks),
-    },
-    {
       id: 'services',
       label: 'Services',
-      number: '04',
+      number: '03',
       href: '#services',
       pathMatch: () => false,
       action: () => {
@@ -153,7 +143,7 @@ export const Navigation: React.FC<NavigationProps> = ({
     {
       id: 'team',
       label: 'Team',
-      number: '05',
+      number: '04',
       href: '#team',
       pathMatch: () => false,
       action: () => {
@@ -172,7 +162,7 @@ export const Navigation: React.FC<NavigationProps> = ({
     {
       id: 'contact',
       label: 'Contact',
-      number: '06',
+      number: '05',
       href: '/contact',
       pathMatch: (path) => path === '/contact' || path.startsWith('/contact'),
       action: () => triggerNavigation('/contact', onNavigateContact),

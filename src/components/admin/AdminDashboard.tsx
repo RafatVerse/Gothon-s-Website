@@ -26,27 +26,23 @@ import {
   ChevronRight,
   Filter,
   Layers,
-  Sliders,
 } from 'lucide-react';
-import { TeamMember, AdminAuthConfig } from '../../types/team';
+import type { TeamMember } from '../../types/team';
 import {
-  fetchTeamMembers,
-  createTeamMember,
-  updateTeamMember,
-  deleteTeamMember,
-  reorderTeamMembers,
-  getAdminAuthConfig,
-  saveAdminAuthConfig,
-  fetchDepartments,
-  saveDepartment,
-  updateDepartmentName,
-  deleteDepartment,
-  reorderDepartments,
-} from '../../lib/supabase';
+  adminFetchMembers,
+  adminCreateMember,
+  adminUpdateMember,
+  adminDeleteMember,
+  adminReorderMembers,
+  adminFetchDepartments,
+  adminAddDepartment,
+  adminRenameDepartment,
+  adminDeleteDepartment,
+  adminReorderDepartments,
+} from '../../lib/adminApi';
 import { MemberFormPage } from './MemberFormPage';
 import { SecurityPage } from './SecurityPage';
 import { DepartmentPage } from './DepartmentPage';
-import { SettingsPage } from './SettingsPage';
 
 interface AdminDashboardProps {
   onLogout: () => void;
@@ -64,32 +60,32 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const [filterTab, setFilterTab] = useState<'all' | 'active' | 'hidden'>('all');
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // Active View: 'list' for main dashboard roster, 'member-form' for dedicated add/edit page, 'departments' for dedicated department management page, 'security' for dedicated security center page, 'settings' for dedicated settings & SMTP page
-  const [activeView, setActiveView] = useState<'list' | 'member-form' | 'departments' | 'security' | 'settings'>('list');
+  // Active View: 'list', 'member-form', 'departments', 'security'
+  const [activeView, setActiveView] = useState<'list' | 'member-form' | 'departments' | 'security'>('list');
   const [editingMember, setEditingMember] = useState<TeamMember | null>(null);
-  const [adminConfig, setAdminConfig] = useState<AdminAuthConfig>({
-    pin: '1234',
-  });
 
   // Delete confirmation
   const [deletingMember, setDeletingMember] = useState<TeamMember | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Load members, departments and admin settings
+  // Load members and departments through authenticated admin API
   const loadData = async () => {
     setLoading(true);
     try {
-      const [membersData, configData, deptsData] = await Promise.all([
-        fetchTeamMembers(),
-        getAdminAuthConfig(),
-        fetchDepartments(),
+      const [membersData, deptsData] = await Promise.all([
+        adminFetchMembers(),
+        adminFetchDepartments(),
       ]);
       setMembers(membersData);
-      setAdminConfig(configData);
       setDepartments(deptsData);
-    } catch (err) {
+    } catch (err: unknown) {
+      const status = (err as { status?: number })?.status;
+      if (status === 401) {
+        onLogout();
+        return;
+      }
       console.error('Error loading data:', err);
-      showToast('error', 'Failed to fetch team data from database.');
+      showToast('error', 'Failed to fetch team data from server.');
     } finally {
       setLoading(false);
     }
@@ -108,15 +104,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   // Department Management Handlers
   const handleAddDepartment = async (name: string) => {
-    const updated = await saveDepartment(name);
+    const updated = await adminAddDepartment(name);
     setDepartments(updated);
     showToast('success', `Department "${name}" added successfully.`);
   };
 
   const handleUpdateDepartment = async (oldName: string, newName: string) => {
-    const updated = await updateDepartmentName(oldName, newName);
+    const updated = await adminRenameDepartment(oldName, newName);
     setDepartments(updated);
-    // Update local member records that had this department
     setMembers((prev) =>
       prev.map((m) => (m.department === oldName ? { ...m, department: newName } : m))
     );
@@ -124,9 +119,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   };
 
   const handleDeleteDepartment = async (deptName: string) => {
-    const { updatedDepartments, affectedMemberCount } = await deleteDepartment(deptName);
+    const { updatedDepartments } = await adminDeleteDepartment(deptName);
     setDepartments(updatedDepartments);
-    // Remove from client side by setting is_active: false for affected members in local state
     setMembers((prev) =>
       prev.map((m) => (m.department === deptName ? { ...m, is_active: false } : m))
     );
@@ -139,11 +133,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const handleReorderDepartments = async (newDepartments: string[]) => {
     setDepartments(newDepartments);
     try {
-      await reorderDepartments(newDepartments);
+      await adminReorderDepartments(newDepartments);
       showToast('success', 'Department order updated successfully.');
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : '';
       console.error('Reorder error:', err);
-      showToast('error', err?.message ? `Failed to sync database: ${err.message}` : 'Failed to save department order.');
+      showToast('error', msg ? `Failed to sync database: ${msg}` : 'Failed to save department order.');
     }
   };
 
@@ -162,13 +157,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     memberData: Omit<TeamMember, 'id' | 'created_at' | 'updated_at'>
   ) => {
     if (editingMember) {
-      const updated = await updateTeamMember(editingMember.id, memberData);
+      const updated = await adminUpdateMember(editingMember.id, memberData);
       setMembers((prev) =>
         prev.map((m) => (m.id === editingMember.id ? updated : m))
       );
       showToast('success', `Updated "${updated.name}" successfully.`);
     } else {
-      const created = await createTeamMember(memberData);
+      const created = await adminCreateMember(memberData);
       setMembers((prev) => [...prev, created]);
       showToast('success', `Added "${created.name}" to team.`);
     }
@@ -178,12 +173,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     if (!deletingMember) return;
     setIsDeleting(true);
     try {
-      await deleteTeamMember(deletingMember.id, deletingMember.photo_url);
+      await adminDeleteMember(deletingMember.id);
       setMembers((prev) => prev.filter((m) => m.id !== deletingMember.id));
       showToast('success', `Removed "${deletingMember.name}" from roster.`);
       setDeletingMember(null);
-    } catch (err: any) {
-      showToast('error', err?.message || 'Failed to delete member.');
+    } catch (err: unknown) {
+      showToast('error', err instanceof Error ? err.message : 'Failed to delete member.');
     } finally {
       setIsDeleting(false);
     }
@@ -191,12 +186,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   const handleToggleActive = async (member: TeamMember) => {
     try {
-      const updated = await updateTeamMember(member.id, { is_active: !member.is_active });
+      const updated = await adminUpdateMember(member.id, { is_active: !member.is_active });
       setMembers((prev) =>
         prev.map((m) => (m.id === member.id ? updated : m))
       );
       showToast('success', `${member.name} is now ${updated.is_active ? 'visible on site' : 'hidden'}.`);
-    } catch (err: any) {
+    } catch {
       showToast('error', 'Failed to update visibility status.');
     }
   };
@@ -224,19 +219,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     );
 
     try {
-      await reorderTeamMembers(updates);
+      await adminReorderMembers(updates);
       showToast('success', 'Team roster order updated.');
-    } catch (err: any) {
+    } catch {
       showToast('error', 'Failed to save new order.');
       loadData();
     }
-  };
-
-  // Security settings handler
-  const handleSaveSecurity = async (newConfig: AdminAuthConfig) => {
-    await saveAdminAuthConfig(newConfig);
-    setAdminConfig(newConfig);
-    showToast('success', 'Security settings saved.');
   };
 
   // Filtering
@@ -291,17 +279,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   if (activeView === 'security') {
     return (
       <SecurityPage
-        config={adminConfig}
         onBack={() => setActiveView('list')}
-        onSave={handleSaveSecurity}
-      />
-    );
-  }
-
-  if (activeView === 'settings') {
-    return (
-      <SettingsPage
-        onBack={() => setActiveView('list')}
+        onPinChanged={() => {
+          setActiveView('list');
+          showToast('success', 'Admin PIN updated successfully.');
+        }}
       />
     );
   }
@@ -340,17 +322,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
 
         <div className="flex items-center gap-2.5">
-          {/* Settings & Configuration Button */}
-          <button
-            type="button"
-            onClick={() => setActiveView('settings')}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-[#c4c6d0] hover:text-white transition-all cursor-pointer"
-            title="Site Settings & SMTP Gateway"
-          >
-            <Sliders className="w-3.5 h-3.5 text-[#8A0A9D]" />
-            <span className="hidden sm:inline">Settings</span>
-          </button>
-
           {/* Security Button */}
           <button
             type="button"
@@ -424,7 +395,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         </div>
 
         {/* Overview Stats Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <div className="p-4 rounded-xl bg-[#0d0e14] border border-white/[0.06]">
             <span className="text-xs font-medium text-[#71717a]">Total Members</span>
             <div className="mt-1 flex items-baseline gap-2">
@@ -465,26 +436,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
             <div className="mt-1 text-[11px] text-[#8A0A9D] font-semibold flex items-center gap-1">
               <span>Manage & Edit</span>
-              <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-            </div>
-          </button>
-
-          {/* Settings & Integrations Card */}
-          <button
-            type="button"
-            onClick={() => setActiveView('settings')}
-            className="p-4 rounded-xl bg-[#0d0e14] border border-white/[0.06] hover:border-[#8A0A9D]/50 hover:bg-[#12131c] transition-all cursor-pointer group text-left relative overflow-hidden"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[#71717a] group-hover:text-[#c4b5fd] transition-colors">Site Settings</span>
-              <Sliders className="w-3.5 h-3.5 text-[#8A0A9D]" />
-            </div>
-            <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-2xl font-bold text-white group-hover:text-[#c4b5fd]">SMTP</span>
-              <span className="text-xs text-emerald-400 font-medium">Gateway</span>
-            </div>
-            <div className="mt-1 text-[11px] text-[#8A0A9D] font-semibold flex items-center gap-1">
-              <span>Configure & Test</span>
               <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </button>

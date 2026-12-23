@@ -13,9 +13,7 @@ import { AdminPage } from './pages/AdminPage';
 import { ContactPage } from './pages/ContactPage';
 import { AboutPage } from './pages/AboutPage';
 import { EngagementPage } from './pages/EngagementPage';
-import { WorksPage } from './pages/WorksPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { WorksSection } from './sections/WorksSection';
 import { RouteMetadata, type AppRoute } from './components/RouteMetadata';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 
@@ -43,9 +41,6 @@ function getEffectiveRoute(): AppRoute {
     pathname.startsWith('/engagements/')
   ) {
     return 'engagement';
-  }
-  if (pathname === '/works' || pathname.startsWith('/works/')) {
-    return 'works';
   }
 
   // 2. Root pathname matches ('', '/', '/index.html')
@@ -82,17 +77,8 @@ function getEffectiveRoute(): AppRoute {
     ) {
       return 'engagement';
     }
-    if (
-      hash === '#works' ||
-      hash === '#/works' ||
-      hash === '#works-page' ||
-      hash.startsWith('#/works') ||
-      hash.startsWith('#works')
-    ) {
-      return 'works';
-    }
 
-    // Query param fallbacks (e.g. ?admin, ?contact, ?about, ?engagement, ?works)
+    // Query param fallbacks (e.g. ?admin, ?contact, ?about, ?engagement)
     if (search.includes('admin') || search.includes('page=admin')) {
       return 'admin';
     }
@@ -104,9 +90,6 @@ function getEffectiveRoute(): AppRoute {
     }
     if (search.includes('engagement') || search.includes('page=engagement')) {
       return 'engagement';
-    }
-    if (search.includes('works') || search.includes('page=works')) {
-      return 'works';
     }
 
     return 'home';
@@ -172,7 +155,6 @@ export default function App() {
         <RouteMetadata route="contact" />
         <ContactPage
           onNavigateHome={() => navigateTo('/')}
-          onOpenAdmin={() => navigateTo('/admin')}
           onNavigateAbout={() => navigateTo('/about')}
         />
         <CookieConsentBanner />
@@ -188,7 +170,6 @@ export default function App() {
         <AboutPage
           onNavigateHome={() => navigateTo('/')}
           onNavigateContact={() => navigateTo('/contact')}
-          onNavigateAdmin={() => navigateTo('/admin')}
           onExploreServices={() => {
             navigateTo('/');
             setTimeout(() => {
@@ -211,23 +192,6 @@ export default function App() {
           onNavigateHome={() => navigateTo('/')}
           onNavigateContact={() => navigateTo('/contact')}
           onNavigateAbout={() => navigateTo('/about')}
-          onNavigateAdmin={() => navigateTo('/admin')}
-        />
-        <CookieConsentBanner />
-      </>
-    );
-  }
-
-  // If path is /works, render dedicated Works Page
-  if (currentRoute === 'works') {
-    return (
-      <>
-        <RouteMetadata route="works" />
-        <WorksPage
-          onNavigateHome={() => navigateTo('/')}
-          onNavigateContact={() => navigateTo('/contact')}
-          onNavigateAbout={() => navigateTo('/about')}
-          onNavigateEngagement={() => navigateTo('/engagement')}
         />
         <CookieConsentBanner />
       </>
@@ -261,7 +225,6 @@ export default function App() {
         onNavigateHome={() => navigateTo('/')}
         onNavigateAbout={() => navigateTo('/about')}
         onNavigateEngagement={() => navigateTo('/engagement')}
-        onNavigateWorks={() => navigateTo('/works')}
       />
 
       {/* Main Experience: Storytelling Hero pinned with scroll progress */}
@@ -279,9 +242,6 @@ export default function App() {
 
         {/* Editorial Kinetic Services */}
         <ServicesSection />
-
-        {/* Selected Works (Conditionally rendered when eligible projects exist) */}
-        <WorksSection onExploreAll={() => navigateTo('/works')} />
 
         {/* Sequential Scroll-Driven Process */}
         <ProcessSection />
@@ -301,7 +261,6 @@ export default function App() {
           onNavigateContact={() => navigateTo('/contact')}
           onNavigateAbout={() => navigateTo('/about')}
           onNavigateEngagement={() => navigateTo('/engagement')}
-          onNavigateWorks={() => navigateTo('/works')}
         />
       </main>
 

@@ -9,10 +9,9 @@ import {
   EyeOff,
   ChevronLeft,
   Shield,
-  Fingerprint,
+  Loader2,
 } from 'lucide-react';
-import { getAdminAuthConfig } from '../../lib/supabase';
-import { AdminAuthConfig } from '../../types/team';
+import { adminLogin } from '../../lib/adminApi';
 
 interface AdminAuthGateProps {
   onAuthenticated: () => void;
@@ -23,97 +22,72 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
   onAuthenticated,
   onCancel,
 }) => {
-  const [config, setConfig] = useState<AdminAuthConfig | null>(null);
-  const [loading, setLoading] = useState(true);
-
   const [pin, setPin] = useState('');
   const [showPin, setShowPin] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
 
   const pinInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    async function loadConfig() {
-      try {
-        const conf = await getAdminAuthConfig();
-        setConfig(conf);
-      } catch (err) {
-        console.error('Failed to load admin auth config:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadConfig();
+    pinInputRef.current?.focus();
   }, []);
-
-  // Autofocus input
-  useEffect(() => {
-    if (!loading) {
-      pinInputRef.current?.focus();
-    }
-  }, [loading]);
 
   const triggerShake = () => {
     setIsShaking(true);
     setTimeout(() => setIsShaking(false), 450);
   };
 
-  const handlePinSubmit = (e: React.FormEvent) => {
+  const handlePinSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
-    if (!pin.trim()) {
+    const trimmed = pin.trim();
+    if (!trimmed) {
       triggerShake();
       setError('Please enter your authorization PIN.');
       pinInputRef.current?.focus();
       return;
     }
 
-    const currentPin = config?.pin || '1234';
-    if (pin.trim() !== currentPin.trim()) {
+    setIsSubmitting(true);
+    try {
+      await adminLogin(trimmed);
+      setPin('');
+      onAuthenticated();
+    } catch (err: unknown) {
       triggerShake();
-      setError('Incorrect authorization PIN. Please verify your credentials.');
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Incorrect authorization PIN. Please verify your credentials.';
+      setError(message);
       setPin('');
       pinInputRef.current?.focus();
-      return;
+    } finally {
+      setIsSubmitting(false);
     }
-
-    onAuthenticated();
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen w-full flex flex-col items-center justify-center p-6 bg-[#07080b] font-sans">
-        <div className="relative flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full border-2 border-[#8A0A9D]/30 border-t-[#8A0A9D] animate-spin" />
-          <Fingerprint className="w-5 h-5 text-[#8A0A9D] absolute" />
-        </div>
-        <p className="text-xs font-medium text-[#8e90a2] tracking-wider uppercase mt-4">
-          Authenticating Enclave...
-        </p>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-[#07080b] text-[#f4f4f7] font-sans antialiased relative overflow-hidden select-none">
-      {/* Background Soft Glow Aura (iOS Depth) */}
+      {/* Background Soft Glow Aura */}
       <div
         className="pointer-events-none absolute w-[500px] h-[500px] rounded-full bg-gradient-to-br from-[#8A0A9D]/15 via-[#6366f1]/10 to-transparent blur-[140px] opacity-70 transform -translate-y-12"
         aria-hidden="true"
       />
 
-      {/* Main iOS Glass Container */}
+      {/* Main Glass Container */}
       <div
         className={`relative w-full max-w-[420px] bg-[#12131a]/85 backdrop-blur-3xl border border-white/[0.12] rounded-[32px] p-7 sm:p-9 shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_24px_64px_-16px_rgba(0,0,0,0.85)] transition-all duration-300 ${
           isShaking ? 'animate-ios-shake border-rose-500/40' : ''
         }`}
       >
-        {/* Specular Edge Highlight (Apple Hardware Aesthetic) */}
+        {/* Specular Edge Highlight */}
         <div className="absolute inset-x-8 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
 
-        {/* Top Header: iOS Navigation Pill & Lock Glyph */}
+        {/* Top Header */}
         <div className="flex items-center justify-between mb-8">
           <div className="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/[0.1] shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_6px_16px_rgba(0,0,0,0.4)] flex items-center justify-center text-[#a78bfa] relative group">
             <Lock className="w-5 h-5 text-[#a78bfa] transition-transform duration-300 group-hover:scale-105" />
@@ -156,87 +130,94 @@ export const AdminAuthGate: React.FC<AdminAuthGateProps> = ({
 
         {/* PIN FORM */}
         <form onSubmit={handlePinSubmit} className="space-y-6">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label
-                  htmlFor="admin-pin-input"
-                  className="text-xs font-medium text-[#a1a1aa] tracking-wide"
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <label
+                htmlFor="admin-pin-input"
+                className="text-xs font-medium text-[#a1a1aa] tracking-wide"
+              >
+                Master PIN Code
+              </label>
+              {pin && (
+                <button
+                  type="button"
+                  onClick={() => setShowPin(!showPin)}
+                  className="text-[11px] text-[#8e90a2] hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer"
                 >
-                  Master PIN Code
-                </label>
-                {pin && (
-                  <button
-                    type="button"
-                    onClick={() => setShowPin(!showPin)}
-                    className="text-[11px] text-[#8e90a2] hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    {showPin ? (
-                      <>
-                        <EyeOff className="w-3 h-3" /> Hide
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="w-3 h-3" /> View
-                      </>
-                    )}
-                  </button>
-                )}
+                  {showPin ? (
+                    <>
+                      <EyeOff className="w-3 h-3" /> Hide
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="w-3 h-3" /> View
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+
+            <div className="relative">
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 pointer-events-none">
+                <KeyRound className="w-4 h-4" />
               </div>
 
-              {/* iOS Glass Input Field */}
-              <div className="relative">
-                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30 pointer-events-none">
-                  <KeyRound className="w-4 h-4" />
-                </div>
+              <input
+                ref={pinInputRef}
+                id="admin-pin-input"
+                type={showPin ? 'text' : 'password'}
+                value={pin}
+                onChange={(e) => {
+                  setError(null);
+                  setPin(e.target.value);
+                }}
+                placeholder={showPin ? 'Enter PIN' : '••••••'}
+                autoFocus
+                autoComplete="current-password"
+                maxLength={64}
+                disabled={isSubmitting}
+                className="w-full bg-[#181a24]/90 border border-white/[0.12] focus:border-[#8A0A9D] rounded-2xl pl-11 pr-11 py-3.5 text-center text-lg tracking-[0.25em] text-white placeholder-white/20 outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] focus:ring-2 focus:ring-[#8A0A9D]/20 font-mono disabled:opacity-60"
+              />
 
-                <input
-                  ref={pinInputRef}
-                  id="admin-pin-input"
-                  type={showPin ? 'text' : 'password'}
-                  inputMode="numeric"
-                  value={pin}
-                  onChange={(e) => {
-                    setError(null);
-                    setPin(e.target.value);
+              {pin && !isSubmitting && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPin('');
+                    pinInputRef.current?.focus();
                   }}
-                  placeholder={showPin ? 'Enter PIN' : '••••'}
-                  autoFocus
-                  autoComplete="current-password"
-                  maxLength={12}
-                  className="w-full bg-[#181a24]/90 border border-white/[0.12] focus:border-[#8A0A9D] rounded-2xl pl-11 pr-11 py-3.5 text-center text-lg tracking-[0.25em] text-white placeholder-white/20 outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)] focus:ring-2 focus:ring-[#8A0A9D]/20 font-mono"
-                />
-
-                {pin && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPin('');
-                      pinInputRef.current?.focus();
-                    }}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white/[0.1] hover:bg-white/[0.2] flex items-center justify-center text-[10px] text-white/70 hover:text-white transition-colors cursor-pointer"
-                    aria-label="Clear PIN"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
+                  className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-white/[0.1] hover:bg-white/[0.2] flex items-center justify-center text-[10px] text-white/70 hover:text-white transition-colors cursor-pointer"
+                  aria-label="Clear PIN"
+                >
+                  ✕
+                </button>
+              )}
             </div>
+          </div>
 
-            {/* iOS Primary Unlock Action Button */}
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-2xl bg-[#8A0A9D] hover:bg-[#4C0560] active:scale-[0.98] text-white text-sm font-medium tracking-wide transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_24px_-6px_rgba(138,10,157,0.5)] hover:shadow-[0_12px_32px_-6px_rgba(138,10,157,0.65)]"
-            >
-              <span>Unlock Admin Panel</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full py-3.5 rounded-2xl bg-[#8A0A9D] hover:bg-[#4C0560] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-medium tracking-wide transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-[0_8px_24px_-6px_rgba(138,10,157,0.5)] hover:shadow-[0_12px_32px_-6px_rgba(138,10,157,0.65)]"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Verifying...</span>
+              </>
+            ) : (
+              <>
+                <span>Unlock Admin Panel</span>
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
+          </button>
 
-            {/* iOS Security Micro-Badge */}
-            <div className="pt-1 flex items-center justify-center gap-1.5 text-[11px] text-[#71717a]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#8A0A9D]/80" />
-              <span>Studio Secure Enclave • Encrypted Session</span>
-            </div>
-          </form>
+          <div className="pt-1 flex items-center justify-center gap-1.5 text-[11px] text-[#71717a]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#8A0A9D]/80" />
+            <span>Studio Secure Enclave • Encrypted Session</span>
+          </div>
+        </form>
       </div>
     </div>
   );

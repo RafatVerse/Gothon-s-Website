@@ -3,24 +3,22 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { GothonLogo } from './GothonLogo';
-import { useContactInfo, normalizeSocialUrl } from '../lib/contact';
+import { SITE_CONTACT } from '../config/siteContact';
+import { normalizeSocialUrl } from '../lib/contact';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export interface FooterProps {
   onNavigateHome?: () => void;
   onNavigateContact?: () => void;
-  onNavigateAdmin?: () => void;
   onNavigateAbout?: () => void;
   onNavigateEngagement?: () => void;
-  onNavigateWorks?: () => void;
 }
 
 // Navigation links matching the real site sections
 const NAV_LINKS = [
   { label: 'Home', href: '#main-content', path: '/' },
   { label: 'About', path: '/about', action: 'about' as const },
-  { label: 'Works', path: '/works', action: 'works' as const },
   { label: 'Services', href: '#services', path: '/' },
   { label: 'Process', href: '#process', path: '/' },
   { label: 'Engagements', path: '/engagement', action: 'engagement' as const },
@@ -31,12 +29,10 @@ const NAV_LINKS = [
 export const Footer: React.FC<FooterProps> = ({
   onNavigateHome,
   onNavigateContact,
-  onNavigateAdmin,
   onNavigateAbout,
   onNavigateEngagement,
-  onNavigateWorks,
 }) => {
-  const contactInfo = useContactInfo();
+  const contactInfo = SITE_CONTACT;
   const footerSurfaceRef = useRef<HTMLElement>(null);
   const brandColRef = useRef<HTMLDivElement>(null);
   const navColRef = useRef<HTMLDivElement>(null);
@@ -97,7 +93,7 @@ export const Footer: React.FC<FooterProps> = ({
 
   const handleNavClick = (
     e: React.MouseEvent,
-    link: { label: string; href?: string; path?: string; action?: 'contact' | 'about' | 'engagement' | 'works' }
+    link: { label: string; href?: string; path?: string; action?: 'contact' | 'about' | 'engagement' }
   ) => {
     if (link.action === 'contact' || link.label === 'Contact') {
       e.preventDefault();
@@ -129,18 +125,6 @@ export const Footer: React.FC<FooterProps> = ({
         onNavigateEngagement();
       } else {
         window.location.pathname = '/engagement';
-      }
-      return;
-    }
-
-    if (link.action === 'works' || link.label === 'Works') {
-      e.preventDefault();
-      if (window.location.pathname === '/works') {
-        scrollToTop();
-      } else if (onNavigateWorks) {
-        onNavigateWorks();
-      } else {
-        window.location.pathname = '/works';
       }
       return;
     }
@@ -231,7 +215,7 @@ export const Footer: React.FC<FooterProps> = ({
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
                   <a
-                    href={link.href || (link.action === 'contact' ? '/contact' : '#')}
+                    href={link.href || link.path || '/'}
                     onClick={(e) => handleNavClick(e, link)}
                     className="group inline-flex items-center text-sm sm:text-[15px] text-[#a1a1aa] hover:text-white transition-colors duration-200 cursor-pointer"
                   >
@@ -303,17 +287,17 @@ export const Footer: React.FC<FooterProps> = ({
                 {
                   name: 'Instagram',
                   raw: contactInfo.socialLinks?.instagram,
-                  href: normalizeSocialUrl(contactInfo.socialLinks?.instagram || '', 'instagram'),
+                  href: normalizeSocialUrl(contactInfo.socialLinks?.instagram),
                 },
                 {
                   name: 'LinkedIn',
                   raw: contactInfo.socialLinks?.linkedin,
-                  href: normalizeSocialUrl(contactInfo.socialLinks?.linkedin || '', 'linkedin'),
+                  href: normalizeSocialUrl(contactInfo.socialLinks?.linkedin),
                 },
                 {
                   name: 'Facebook',
                   raw: contactInfo.socialLinks?.facebook,
-                  href: normalizeSocialUrl(contactInfo.socialLinks?.facebook || '', 'facebook'),
+                  href: normalizeSocialUrl(contactInfo.socialLinks?.facebook),
                 },
               ];
 

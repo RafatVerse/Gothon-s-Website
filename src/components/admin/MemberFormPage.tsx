@@ -21,10 +21,10 @@ import {
 } from 'lucide-react';
 import { TeamMember } from '../../types/team';
 import {
-  uploadMemberPhoto,
-  fetchDepartments,
-  saveDepartment,
-} from '../../lib/supabase';
+  adminUploadPhoto,
+  adminFetchDepartments,
+  adminAddDepartment,
+} from '../../lib/adminApi';
 
 interface MemberFormPageProps {
   member: TeamMember | null; // null if adding new, existing member if editing
@@ -75,11 +75,14 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
   // Load departments
   useEffect(() => {
     async function loadDepts() {
-      const list = await fetchDepartments();
-      setDepartments(list);
-      if (!member?.department && list.length > 0) {
-        // Set first department as initial suggestion if new
-        setDepartment(list[0]);
+      try {
+        const list = await adminFetchDepartments();
+        setDepartments(list);
+        if (!member?.department && list.length > 0) {
+          setDepartment(list[0]);
+        }
+      } catch (err) {
+        console.error('Failed to load departments:', err);
       }
     }
     loadDepts();
@@ -98,13 +101,13 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
 
   // Handle Photo Upload
   const processUploadedFile = async (file: File) => {
-    if (!file.type.startsWith('image/')) {
-      setErrorMessage('Please upload a valid image file (JPG, PNG, WebP).');
+    if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) {
+      setErrorMessage('Please upload a valid image file (JPG, PNG, WebP, or GIF).');
       return;
     }
 
-    if (file.size > 8 * 1024 * 1024) {
-      setErrorMessage('Image size exceeds 8MB. Please choose a smaller file.');
+    if (file.size > 3.5 * 1024 * 1024) {
+      setErrorMessage('Image size exceeds 3.5MB. Please choose a smaller file.');
       return;
     }
 
@@ -112,18 +115,10 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
     setErrorMessage(null);
 
     try {
-      const publicUrl = await uploadMemberPhoto(file);
+      const publicUrl = await adminUploadPhoto(file);
       setPhotoUrl(publicUrl);
-    } catch (err: any) {
-      // If cloud bucket is not initialized, generate a local data preview URL as fallback
-      console.warn('Storage upload note:', err?.message);
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        if (e.target?.result) {
-          setPhotoUrl(e.target.result as string);
-        }
-      };
-      reader.readAsDataURL(file);
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : 'Failed to upload portrait image.');
     } finally {
       setUploading(false);
     }
@@ -166,12 +161,16 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
     const trimmed = newDeptName.trim();
     if (!trimmed) return;
 
-    const updated = await saveDepartment(trimmed);
-    setDepartments(updated);
-    setDepartment(trimmed);
-    setNewDeptName('');
-    setIsAddDeptModalOpen(false);
-    setIsDeptDropdownOpen(false);
+    try {
+      const updated = await adminAddDepartment(trimmed);
+      setDepartments(updated);
+      setDepartment(trimmed);
+      setNewDeptName('');
+      setIsAddDeptModalOpen(false);
+      setIsDeptDropdownOpen(false);
+    } catch (err: unknown) {
+      setErrorMessage(err instanceof Error ? err.message : 'Failed to create department.');
+    }
   };
 
   // Form Submission
@@ -424,7 +423,7 @@ export const MemberFormPage: React.FC<MemberFormPageProps> = ({
                       : 'Drag and drop member photo here, or click to browse'}
                   </p>
                   <p className="text-[11px] text-[#9b9cae]">
-                    Supports JPG, PNG, WebP up to 8MB. Preserves full natural aspect ratio.
+                    Supports JPG, PNG, WebP, GIF up to 3.5MB. Preserves full natural aspect ratio.
                   </p>
                 </div>
               </div>

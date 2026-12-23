@@ -1,4 +1,3 @@
-import { fetchPublicProjects } from './projects';
 import { fetchTeamMembers } from './supabase';
 
 // Direct imports for all 8 service images
@@ -120,27 +119,7 @@ export function triggerBackgroundWarmup(): void {
       await cacheSingleImageUrl(assetUrl);
     }
 
-    // 2. Fetch and cache published works / portfolio projects (including future ones)
-    try {
-      const publishedProjects = await fetchPublicProjects();
-      for (const project of publishedProjects) {
-        if (project.thumbnail_url) {
-          await cacheSingleImageUrl(project.thumbnail_url);
-        }
-        if (project.main_image_url && project.main_image_url !== project.thumbnail_url) {
-          await cacheSingleImageUrl(project.main_image_url);
-        }
-        if (Array.isArray(project.gallery_images)) {
-          for (const galleryImg of project.gallery_images) {
-            if (galleryImg) await cacheSingleImageUrl(galleryImg);
-          }
-        }
-      }
-    } catch (err) {
-      console.debug('Project assets pre-caching notice:', err);
-    }
-
-    // 3. Cache team photos
+    // 2. Cache active public team photos
     try {
       const teamMembers = await fetchTeamMembers();
       for (const member of teamMembers) {

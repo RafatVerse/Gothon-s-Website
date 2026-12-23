@@ -5,42 +5,55 @@ import {
   Key,
   Check,
   AlertCircle,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
-import { AdminAuthConfig } from '../../types/team';
+import { adminChangePin } from '../../lib/adminApi';
 
 interface SecurityPageProps {
-  config: AdminAuthConfig;
   onBack: () => void;
-  onSave: (updatedConfig: AdminAuthConfig) => Promise<void>;
+  onPinChanged: () => void;
 }
 
+const MIN_PIN_LENGTH = 6;
+
 export const SecurityPage: React.FC<SecurityPageProps> = ({
-  config,
   onBack,
-  onSave,
+  onPinChanged,
 }) => {
-  const [pin, setPin] = useState(config.pin || '1234');
+  const [currentPin, setCurrentPin] = useState('');
+  const [newPin, setNewPin] = useState('');
+  const [confirmPin, setConfirmPin] = useState('');
+  const [showPins, setShowPins] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!pin.trim()) {
-      setError('PIN cannot be empty.');
+    setError(null);
+
+    if (!currentPin.trim()) {
+      setError('Please enter your current PIN.');
+      return;
+    }
+    if (!newPin.trim() || newPin.trim().length < MIN_PIN_LENGTH) {
+      setError(`New PIN must be at least ${MIN_PIN_LENGTH} characters.`);
+      return;
+    }
+    if (newPin.trim() !== confirmPin.trim()) {
+      setError('New PIN and confirmation do not match.');
       return;
     }
 
     setSaving(true);
-    setError(null);
-
     try {
-      await onSave({
-        pin: pin.trim(),
-        updated_at: new Date().toISOString(),
-      });
-      onBack();
-    } catch (err: any) {
-      setError(err?.message || 'Failed to save security settings.');
+      await adminChangePin(currentPin.trim(), newPin.trim());
+      setCurrentPin('');
+      setNewPin('');
+      setConfirmPin('');
+      onPinChanged();
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to update admin PIN.');
     } finally {
       setSaving(false);
     }
@@ -87,29 +100,97 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
         )}
 
         <form onSubmit={handleSave} className="space-y-6">
-          {/* Section 1: Master PIN Card */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] shadow-xl">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 rounded-xl bg-[#8A0A9D]/15 text-[#c4b5fd]">
-                <Key className="w-4 h-4" />
+          {/* Master PIN Rotation Card */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#0d0e14] border border-white/[0.08] shadow-xl space-y-5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-xl bg-[#8A0A9D]/15 text-[#c4b5fd]">
+                  <Key className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-white">Change Master Admin PIN</h3>
+                  <p className="text-xs text-[#71717a]">
+                    PINs are hashed securely on the server and never exposed to the browser.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-sm font-bold text-white">Master Admin PIN</h3>
-                <p className="text-xs text-[#71717a]">Primary security key used to unlock Studio Admin</p>
-              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowPins((prev) => !prev)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[11px] font-medium text-[#9b9cae] hover:text-white transition-colors cursor-pointer"
+              >
+                {showPins ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                <span>{showPins ? 'Hide' : 'Show'}</span>
+              </button>
             </div>
 
-            <div className="space-y-2">
-              <input
-                type="text"
-                required
-                value={pin}
-                onChange={(e) => setPin(e.target.value)}
-                placeholder="Enter authorization PIN"
-                className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-4 py-3 text-base tracking-widest text-white outline-none font-semibold transition-colors"
-              />
+            <div className="space-y-4">
+              <div>
+                <label
+                  htmlFor="security-current-pin"
+                  className="block text-xs font-semibold text-[#c4c6d0] mb-1.5"
+                >
+                  Current PIN
+                </label>
+                <input
+                  id="security-current-pin"
+                  type={showPins ? 'text' : 'password'}
+                  required
+                  autoComplete="current-password"
+                  value={currentPin}
+                  onChange={(e) => setCurrentPin(e.target.value)}
+                  placeholder="Enter current PIN"
+                  className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-4 py-3 text-sm tracking-widest text-white outline-none font-mono transition-colors"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="security-new-pin"
+                    className="block text-xs font-semibold text-[#c4c6d0] mb-1.5"
+                  >
+                    New PIN
+                  </label>
+                  <input
+                    id="security-new-pin"
+                    type={showPins ? 'text' : 'password'}
+                    required
+                    minLength={MIN_PIN_LENGTH}
+                    maxLength={64}
+                    autoComplete="new-password"
+                    value={newPin}
+                    onChange={(e) => setNewPin(e.target.value)}
+                    placeholder={`Minimum ${MIN_PIN_LENGTH} characters`}
+                    className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-4 py-3 text-sm tracking-widest text-white outline-none font-mono transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="security-confirm-pin"
+                    className="block text-xs font-semibold text-[#c4c6d0] mb-1.5"
+                  >
+                    Confirm New PIN
+                  </label>
+                  <input
+                    id="security-confirm-pin"
+                    type={showPins ? 'text' : 'password'}
+                    required
+                    minLength={MIN_PIN_LENGTH}
+                    maxLength={64}
+                    autoComplete="new-password"
+                    value={confirmPin}
+                    onChange={(e) => setConfirmPin(e.target.value)}
+                    placeholder="Re-enter new PIN"
+                    className="w-full bg-[#13141c] border border-white/[0.08] focus:border-[#8A0A9D] rounded-xl px-4 py-3 text-sm tracking-widest text-white outline-none font-mono transition-colors"
+                  />
+                </div>
+              </div>
+
               <span className="text-[11px] text-[#71717a] block">
-                Enter custom numeric or alphanumeric PIN for admin access.
+                Use at least {MIN_PIN_LENGTH} numeric or alphanumeric characters for strong protection.
               </span>
             </div>
           </div>
@@ -129,7 +210,7 @@ export const SecurityPage: React.FC<SecurityPageProps> = ({
               className="px-7 py-2.5 rounded-xl bg-[#8A0A9D] hover:bg-[#4C0560] text-white text-xs font-semibold transition-all cursor-pointer flex items-center gap-2 shadow-lg shadow-[#8A0A9D]/25 hover:shadow-[#8A0A9D]/40 disabled:opacity-50"
             >
               <Check className="w-4 h-4" />
-              <span>{saving ? 'Saving...' : 'Save Settings'}</span>
+              <span>{saving ? 'Updating...' : 'Update PIN'}</span>
             </button>
           </div>
         </form>

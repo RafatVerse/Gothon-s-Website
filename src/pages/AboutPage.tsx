@@ -13,14 +13,12 @@ gsap.registerPlugin(ScrollTrigger);
 interface AboutPageProps {
   onNavigateHome: () => void;
   onNavigateContact: () => void;
-  onNavigateAdmin?: () => void;
   onExploreServices?: () => void;
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({
   onNavigateHome,
   onNavigateContact,
-  onNavigateAdmin,
   onExploreServices,
 }) => {
   // Page refs for orchestrated entrance
@@ -506,7 +504,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         <Footer
           onNavigateHome={onNavigateHome}
           onNavigateContact={onNavigateContact}
-          onNavigateAdmin={onNavigateAdmin}
         />
       </main>
     </div>

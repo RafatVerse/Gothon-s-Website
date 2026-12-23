@@ -1,18 +1,26 @@
 -- =========================================================================
--- GOTHON TEAM & ADMIN PANEL SUPABASE MIGRATION
+-- GOTHON STUDIO — HARDENED SUPABASE SCHEMA & RLS MIGRATION
 -- Run this script in your Supabase Project -> SQL Editor -> New Query -> Run
+--
+-- Security Model:
+--   - Public (anon) key can ONLY read active team members, departments,
+--     and public team-photos storage objects.
+--   - ALL admin authentication and writes go exclusively through Vercel
+--     Serverless /api/admin/* endpoints using SUPABASE_SERVICE_ROLE_KEY
+--     (which bypasses RLS on the server side only).
 -- =========================================================================
 
--- 1. Enable UUID Extension (standard in PostgreSQL)
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- -------------------------------------------------------------------------
--- 2. Team Members Table
+-- 1. Team Members Table (Public Read for Active Only; Server-Only Writes)
 -- -------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.team_members (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name TEXT NOT NULL,
     role TEXT NOT NULL,
+    department TEXT NOT NULL DEFAULT 'Creative & Design',
+    experience TEXT,
     bio TEXT,
     photo_url TEXT,
     social_links JSONB DEFAULT '{}'::jsonb,
@@ -22,212 +30,137 @@ CREATE TABLE IF NOT EXISTS public.team_members (
     updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
--- Index for ordering & performance
+-- Safe migrations for existing installations
+ALTER TABLE public.team_members ADD COLUMN IF NOT EXISTS department TEXT NOT NULL DEFAULT 'Creative & Design';
+ALTER TABLE public.team_members ADD COLUMN IF NOT EXISTS experience TEXT;
+
 CREATE INDEX IF NOT EXISTS idx_team_members_display_order ON public.team_members (display_order ASC);
 CREATE INDEX IF NOT EXISTS idx_team_members_active ON public.team_members (is_active);
 
--- Enable Row Level Security (RLS)
 ALTER TABLE public.team_members ENABLE ROW LEVEL SECURITY;
 
--- Drop existing policies if any
+-- Remove any legacy permissive policies
 DROP POLICY IF EXISTS "Public can view active team members" ON public.team_members;
 DROP POLICY IF EXISTS "Allow anon operations on team_members" ON public.team_members;
 
--- Policies: Allow public read of active members, and allow app operations
+-- Strict public read-only policy: ONLY active team members
 CREATE POLICY "Public can view active team members"
     ON public.team_members
     FOR SELECT
-    USING (true);
+    TO anon, authenticated
+    USING (is_active = true);
 
-CREATE POLICY "Allow anon operations on team_members"
-    ON public.team_members
-    FOR ALL
-    USING (true)
-    WITH CHECK (true);
+-- Note: No INSERT/UPDATE/DELETE policies exist for anon/authenticated.
+-- All mutations are executed strictly server-side via SUPABASE_SERVICE_ROLE_KEY.
 
 -- -------------------------------------------------------------------------
--- 3. Admin Security & MFA Configuration Table
+-- 2. Departments Table (Public Read Only; Server-Only Writes)
+-- -------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.departments (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name TEXT NOT NULL UNIQUE,
+    display_order INTEGER DEFAULT 0,
+    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_departments_display_order ON public.departments (display_order ASC);
+
+ALTER TABLE public.departments ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Public can view departments" ON public.departments;
+DROP POLICY IF EXISTS "Allow anon operations on departments" ON public.departments;
+
+CREATE POLICY "Public can view departments"
+    ON public.departments
+    FOR SELECT
+    TO anon, authenticated
+    USING (true);
+
+-- Seed starter departments (safe to re-run)
+INSERT INTO public.departments (name, display_order)
+VALUES
+    ('Creative & Design', 1),
+    ('Engineering & Tech', 2),
+    ('Strategy & Research', 3),
+    ('Motion & 3D', 4),
+    ('Brand & Marketing', 5),
+    ('Executive Leadership', 6)
+ON CONFLICT (name) DO NOTHING;
+
+-- -------------------------------------------------------------------------
+-- 3. Admin Authentication Table (SERVER-ONLY; ZERO PUBLIC ACCESS)
 -- -------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.admin_auth_config (
     id TEXT PRIMARY KEY DEFAULT 'primary',
-    pin TEXT DEFAULT '1234',
-    mfa_enabled BOOLEAN DEFAULT false,
-    totp_secret TEXT,
+    pin_hash TEXT NOT NULL,
     updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
+-- Safe migration from legacy plaintext/2FA schema
+ALTER TABLE public.admin_auth_config ADD COLUMN IF NOT EXISTS pin_hash TEXT;
+ALTER TABLE public.admin_auth_config DROP COLUMN IF EXISTS pin;
+ALTER TABLE public.admin_auth_config DROP COLUMN IF EXISTS mfa_enabled;
+ALTER TABLE public.admin_auth_config DROP COLUMN IF EXISTS totp_secret;
+
 ALTER TABLE public.admin_auth_config ENABLE ROW LEVEL SECURITY;
 
+-- Remove legacy open policies and explicitly revoke anon/public access
 DROP POLICY IF EXISTS "Allow admin config read and write" ON public.admin_auth_config;
-CREATE POLICY "Allow admin config read and write"
-    ON public.admin_auth_config
-    FOR ALL
-    USING (true)
-    WITH CHECK (true);
+DROP POLICY IF EXISTS "Deny all public access to admin_auth_config" ON public.admin_auth_config;
 
--- Insert default admin config if not exists
-INSERT INTO public.admin_auth_config (id, pin, mfa_enabled)
-VALUES ('primary', '1234', false)
-ON CONFLICT (id) DO NOTHING;
+REVOKE ALL ON TABLE public.admin_auth_config FROM anon, authenticated, public;
+
+-- Seed initial hashed PIN (RECOMMENDED — replace '<YOUR_SCRYPT_HASH>' below):
+-- Generate a salted scrypt hash locally with Node.js:
+--   node -e "const c=require('crypto'),s=c.randomBytes(16).toString('hex'),h=c.scryptSync('YOUR_NEW_STRONG_PIN',s,64,{N:16384,r:8,p:1}).toString('hex');console.log('scrypt$'+s+'$'+h)"
+-- Then run:
+--   INSERT INTO public.admin_auth_config (id, pin_hash, updated_at)
+--   VALUES ('primary', '<YOUR_SCRYPT_HASH>', timezone('utc'::text, now()))
+--   ON CONFLICT (id) DO UPDATE SET pin_hash = EXCLUDED.pin_hash, updated_at = EXCLUDED.updated_at;
+--
+-- Alternatively, set INITIAL_ADMIN_PIN in Vercel environment variables and log in once;
+-- POST /api/admin/login will automatically hash and persist it into pin_hash.
 
 -- -------------------------------------------------------------------------
--- 4. Supabase Storage Bucket for Member Photos
+-- 4. Supabase Storage Bucket for Team Photos (Public Read; Server-Only Write)
 -- -------------------------------------------------------------------------
--- Create the public bucket 'team-photos'
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES (
     'team-photos',
     'team-photos',
     true,
-    5242880, -- 5MB limit
-    ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/svg+xml']
+    5242880, -- 5MB bucket cap
+    ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif']
 )
-ON CONFLICT (id) DO UPDATE SET public = true;
+ON CONFLICT (id) DO UPDATE SET
+    public = true,
+    allowed_mime_types = ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
--- Drop storage policies if existing
 DROP POLICY IF EXISTS "Public can view team photos" ON storage.objects;
 DROP POLICY IF EXISTS "Allow anon uploads to team photos" ON storage.objects;
 DROP POLICY IF EXISTS "Allow anon updates to team photos" ON storage.objects;
 DROP POLICY IF EXISTS "Allow anon deletes from team photos" ON storage.objects;
 
--- Storage Policies: Public view, and allow upload/modify/delete for team-photos bucket
 CREATE POLICY "Public can view team photos"
-    ON storage.objects FOR SELECT
+    ON storage.objects
+    FOR SELECT
+    TO anon, authenticated
     USING (bucket_id = 'team-photos');
 
-CREATE POLICY "Allow anon uploads to team photos"
-    ON storage.objects FOR INSERT
-    WITH CHECK (bucket_id = 'team-photos');
-
-CREATE POLICY "Allow anon updates to team photos"
-    ON storage.objects FOR UPDATE
-    USING (bucket_id = 'team-photos');
-
-CREATE POLICY "Allow anon deletes from team photos"
-    ON storage.objects FOR DELETE
-    USING (bucket_id = 'team-photos');
+-- Note: No INSERT/UPDATE/DELETE policies exist for anon/authenticated on storage.objects.
+-- All uploads and deletions are executed via /api/admin/* using SUPABASE_SERVICE_ROLE_KEY.
 
 -- -------------------------------------------------------------------------
--- 5. Seed Starter Members (Optional sample data)
+-- 5. Remove Legacy Open Policies & Unused CMS Objects
+--    (Contact info is now hardcoded in src/config/siteContact.ts;
+--     /works CMS & site_settings tables have been retired.)
 -- -------------------------------------------------------------------------
-INSERT INTO public.team_members (name, role, bio, photo_url, social_links, display_order, is_active)
-VALUES
-    (
-        'Rafat Hossain',
-        'Founder & Design Director',
-        'Directing brand architecture, digital narratives, and kinetic experiences for global partners.',
-        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
-        '{"linkedin": "https://linkedin.com", "twitter": "https://twitter.com", "github": "https://github.com"}'::jsonb,
-        1,
-        true
-    ),
-    (
-        'Elena Vance',
-        'Lead Systems Architect',
-        'Specializing in resilient cloud infrastructures, real-time engines, and scalable digital platforms.',
-        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
-        '{"linkedin": "https://linkedin.com", "twitter": "https://twitter.com", "github": "https://github.com"}'::jsonb,
-        2,
-        true
-    ),
-    (
-        'Julian Thorne',
-        'Creative Technologist',
-        'Bridging spatial design, typography, and interactive motion systems across mobile and web.',
-        'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
-        '{"linkedin": "https://linkedin.com", "instagram": "https://instagram.com"}'::jsonb,
-        3,
-        true
-    )
-ON CONFLICT DO NOTHING;
-
--- -------------------------------------------------------------------------
--- 6. Site Settings & Contact Info Table (Public Cloud Persistence)
--- -------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS public.site_settings (
-    key TEXT PRIMARY KEY,
-    value JSONB NOT NULL,
-    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
-);
-
-ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
-
 DROP POLICY IF EXISTS "Public can view site settings" ON public.site_settings;
 DROP POLICY IF EXISTS "Allow anon operations on site settings" ON public.site_settings;
+DROP POLICY IF EXISTS "Public can view published projects" ON public.projects;
+DROP POLICY IF EXISTS "Allow anon operations on projects" ON public.projects;
 
-CREATE POLICY "Public can view site settings"
-    ON public.site_settings FOR SELECT
-    USING (true);
-
-CREATE POLICY "Allow anon operations on site settings"
-    ON public.site_settings FOR ALL
-    USING (true)
-    WITH CHECK (true);
-
--- Enable Realtime broadcast across all browsers
-ALTER PUBLICATION supabase_realtime ADD TABLE public.site_settings;
-
--- Seed default contact record if not already present
-INSERT INTO public.site_settings (key, value)
-VALUES (
-    'contact_info',
-    '{
-        "primaryPhone": "+880 1819-000000",
-        "secondaryPhone": "",
-        "email": "contact@gothon.agency",
-        "address": "Dhaka, Bangladesh",
-        "socialLinks": {
-            "instagram": "https://instagram.com/gothon.agency",
-            "facebook": "https://facebook.com/gothon",
-            "linkedin": "https://linkedin.com/company/gothon"
-        }
-    }'::jsonb
-)
-ON CONFLICT (key) DO NOTHING;
-
--- -------------------------------------------------------------------------
--- 7. Projects & Portfolio Table (Works System)
--- -------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS public.projects (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    title TEXT NOT NULL,
-    slug TEXT NOT NULL UNIQUE,
-    category TEXT NOT NULL,
-    short_description TEXT NOT NULL,
-    content TEXT,
-    thumbnail_url TEXT,
-    main_image_url TEXT NOT NULL,
-    gallery_images JSONB DEFAULT '[]'::jsonb,
-    is_published BOOLEAN DEFAULT true,
-    is_featured BOOLEAN DEFAULT false,
-    display_order INTEGER DEFAULT 0,
-    created_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL,
-    updated_at TIMESTAMPTZ DEFAULT timezone('utc'::text, now()) NOT NULL
-);
-
--- Indexes for performance & query optimization
-CREATE UNIQUE INDEX IF NOT EXISTS idx_projects_slug ON public.projects (slug);
-CREATE INDEX IF NOT EXISTS idx_projects_display_order ON public.projects (display_order ASC);
-CREATE INDEX IF NOT EXISTS idx_projects_published_featured ON public.projects (is_published, is_featured);
-
--- Row Level Security (RLS)
-ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
-
--- Public can view only published projects
-CREATE POLICY "Public can view published projects"
-    ON public.projects
-    FOR SELECT
-    USING (is_published = true);
-
--- Allow operations for authorized admin app
-CREATE POLICY "Allow anon operations on projects"
-    ON public.projects
-    FOR ALL
-    USING (true)
-    WITH CHECK (true);
-
--- Enable Realtime broadcast across all browsers
-ALTER PUBLICATION supabase_realtime ADD TABLE public.projects;
-
-
-
+-- Optional: Uncomment ONLY when you are ready to permanently drop the unused legacy tables:
+-- DROP TABLE IF EXISTS public.site_settings;
+-- DROP TABLE IF EXISTS public.projects;
+-- DROP TABLE IF EXISTS public.inquiries;

@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { X, CheckCircle2, Loader2, ArrowRight, ShieldCheck, ExternalLink } from 'lucide-react';
+import { X, ArrowRight, ShieldCheck, ExternalLink } from 'lucide-react';
 import {
   CalculatedEstimate,
   BillingCadence,
   EngagementTier,
 } from '../../data/engagementEstimatorData';
-import { submitInquiry } from '../../lib/supabase';
-import { ENABLE_INQUIRY_SUBMISSION } from '../../lib/features';
+import { SITE_CONTACT } from '../../config/siteContact';
+import { openEmailComposer, type EmailComposeResult } from '../../lib/emailComposer';
+import { EmailComposeFallback } from '../EmailComposeFallback';
 
 interface RequestEstimateModalProps {
   isOpen: boolean;
@@ -32,8 +33,7 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
   const [company, setCompany] = useState('');
   const [notes, setNotes] = useState('');
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [composeResult, setComposeResult] = useState<EmailComposeResult | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   if (!isOpen) return null;
@@ -47,10 +47,19 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
   // Build the structured text message that Gothon will receive
   const buildFormattedMessage = () => {
     const lines = [
-      `[ENGAGEMENT ESTIMATE REQUEST]`,
+      `Hello Gothon Studio Team,`,
+      ``,
+      `I would like to request a formal estimate based on the following selection:`,
+      ``,
+      `--- CLIENT DETAILS ---`,
+      `Name: ${name.trim() || 'Not specified'}`,
+      `Email: ${email.trim() || 'Not specified'}`,
+      `Company / Brand: ${company.trim() || 'Not specified'}`,
+      ``,
+      `--- ESTIMATE SUMMARY ---`,
       `Stage Level: ${tier.toUpperCase()}`,
-      `Billing Cadence: ${isMonthly ? 'Monthly (10% discount applied)' : 'One-Time Project'}`,
-      `Estimated Investment: ${investmentDisplay} ${isMonthly ? '/ mo' : ''}`,
+      `Billing Cadence: ${isMonthly ? 'Monthly (-10%)' : 'One-Time'}`,
+      `Estimated Investment: ${investmentDisplay}${isMonthly ? ' / mo' : ''}`,
       ``,
       `--- SELECTED SERVICES ---`,
     ];
@@ -77,48 +86,18 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
     return lines.join('\n');
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) {
       setErrorMsg('Please enter your name and email address.');
       return;
     }
 
-    if (!ENABLE_INQUIRY_SUBMISSION) {
-      setIsSubmitting(true);
-      setTimeout(() => {
-        setIsSubmitting(false);
-        setErrorMsg(
-          'This feature is currently in development. Online estimate requests are temporarily paused. Please reach out to our team directly via email at contact@gothon.agency.'
-        );
-      }, 400);
-      return;
-    }
-
-    setIsSubmitting(true);
     setErrorMsg(null);
-
-    const fullMessage = buildFormattedMessage();
-
-    try {
-      const result = await submitInquiry({
-        name: name.trim(),
-        email: email.trim(),
-        company: company.trim() || undefined,
-        service: `Engagement: ${tier.toUpperCase()} (${investmentDisplay})`,
-        message: fullMessage,
-      });
-
-      if (result.success) {
-        setIsSuccess(true);
-      } else {
-        setErrorMsg(result.error || 'Submission could not be completed. Please try again.');
-      }
-    } catch (err: any) {
-      setErrorMsg(err?.message || 'Network error occurred. Please try again.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    const subject = `Estimate Request — ${tier.toUpperCase()} (${investmentDisplay}) | ${name.trim()}`;
+    const body = buildFormattedMessage();
+    const result = openEmailComposer(subject, body);
+    setComposeResult(result);
   };
 
   const handleOpenContactPage = () => {
@@ -151,36 +130,8 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
           <X className="w-4 h-4" />
         </button>
 
-        {isSuccess ? (
-          /* Success Screen */
-          <div className="py-6 sm:py-8 text-center flex flex-col items-center">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
-              <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8" />
-            </div>
-
-            <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-white mb-2">
-              Estimate Request Received
-            </h3>
-
-            <p className="text-xs sm:text-sm text-[#9496a4] font-body max-w-sm mx-auto leading-relaxed mb-5">
-              Thank you, {name}. Our team has received your custom engagement selection and will review the deliverables to confirm formal scope and pricing.
-            </p>
-
-            <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-[11px] sm:text-xs font-body text-[#71717a] max-w-sm mb-6">
-              We usually respond within 24 business hours to <span className="text-white font-medium">{email}</span>.
-            </div>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="py-2.5 px-7 rounded-full font-body font-semibold text-xs uppercase tracking-wider text-white bg-[#8A0A9D] hover:bg-[#770887] active:bg-[#4C0560] transition-colors cursor-pointer"
-            >
-              Done
-            </button>
-          </div>
-        ) : (
-          /* Form Screen */
-          <div>
+        {/* Form Screen */}
+        <div>
             <div className="mb-4 sm:mb-6 pr-6">
               <span className="text-[10px] sm:text-xs font-body uppercase tracking-[0.2em] font-semibold text-[#8A0A9D]">
                 07 — Request an Estimate
@@ -205,6 +156,17 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
                 {selectedAddOns.length > 0 && ` + ${selectedAddOns.length} specialized add-on(s)`}
               </div>
             </div>
+
+            {composeResult && (
+              <div className="mb-4">
+                <EmailComposeFallback
+                  compact
+                  composeResult={composeResult}
+                  title="Estimate Email Draft Ready"
+                  description={`We opened a pre-filled estimate email addressed to ${SITE_CONTACT.email}. Click Send in your mail client — or use a fallback option below.`}
+                />
+              </div>
+            )}
 
             {errorMsg && (
               <div className="p-3 mb-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs font-body text-rose-300">
@@ -272,20 +234,10 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="w-full sm:w-auto px-6 py-3 rounded-full font-body font-semibold text-xs tracking-wider text-white bg-gradient-to-r from-[#8A0A9D] via-[#770887] to-[#4C0560] hover:opacity-95 disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[0_6px_20px_-6px_rgba(138,10,157,0.5)]"
+                  className="w-full sm:w-auto px-6 py-3 rounded-full font-body font-semibold text-xs tracking-wider text-white bg-gradient-to-r from-[#8A0A9D] via-[#770887] to-[#4C0560] hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-[0_6px_20px_-6px_rgba(138,10,157,0.5)]"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Send Estimate Request</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </>
-                  )}
+                  <span>Send Estimate Request</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 
                 {onNavigateContact && (
@@ -302,11 +254,10 @@ export const RequestEstimateModal: React.FC<RequestEstimateModalProps> = ({
 
               <div className="pt-1 flex items-center gap-1.5 text-[10px] sm:text-[11px] font-body text-[#71717a]">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#8A0A9D] flex-shrink-0" />
-                <span>Zero obligations. All proposals are confirmed via mutual agreement.</span>
+                <span>Zero obligations. Opens a pre-filled email to {SITE_CONTACT.email}.</span>
               </div>
             </form>
           </div>
-        )}
       </div>
     </div>
   );
